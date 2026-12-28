@@ -1,0 +1,45 @@
+/* A shelf of binders, and the one you pulled out lying open. Beside each other from 1200px. */
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.case { display: flex; flex-direction: column; }
+.shelf { display: flex; align-items: flex-end; gap: 3px; height: 17.5rem; padding: 1.6rem 0.5rem 0; border-bottom: 0.9rem solid #153a4c; border-radius: 0 0 6px 6px; background: linear-gradient(#dce6ea, #e9eff2); border-top-left-radius: 6px; border-top-right-radius: 6px; }
+.binder { --cover: #153a4c; --ink: #fff; position: relative; flex: calc(var(--w) * 0.45 + 1.6) 1 0; min-width: 0; height: calc(94% - var(--i) * 0.4rem); display: flex; flex-direction: column; align-items: center; gap: 0.7rem; padding: 0.6rem 0 0.7rem; border: 0; border-radius: 4px 4px 0 0; background: linear-gradient(90deg, rgb(255 255 255 / 0.16), transparent 22% 78%, rgb(0 0 0 / 0.16)), var(--cover); color: var(--ink); font: inherit; cursor: pointer; transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1), box-shadow 0.35s; }
+.binder:nth-child(2) { --cover: #5a8296; height: 88%; }
+.binder:nth-child(3) { --cover: #ffc24b; --ink: #153a4c; height: 92%; }
+.binder:nth-child(4) { --cover: #1f4a5f; height: 97%; }
+.binder:nth-child(5) { --cover: #b7c9d2; --ink: #153a4c; height: 90%; }
+.binder:nth-child(6) { --cover: #ffc24b; --ink: #153a4c; height: 84%; }
+.binder:nth-child(7) { --cover: #153a4c; height: 95%; }
+.count { font-size: 1.2rem; font-weight: 800; line-height: 1; }
+.name { flex: 1; writing-mode: vertical-rl; transform: rotate(180deg); text-align: right; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.binder i { width: 1.15rem; height: 1.15rem; border: 3px solid currentColor; border-radius: 50%; opacity: 0.55; }
+@media (hover: hover) { .binder:hover { transform: translateY(-0.45rem); } }
+.binder[aria-pressed='true'] { transform: translateY(-1.1rem); box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ffc24b; z-index: 1; }
+.binder:focus-visible { outline-color: transparent; box-shadow: 0 0 0 3px #fff, 0 0 0 7px #153a4c; z-index: 2; }
+.sum { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 0; line-height: 1.4; }
+.sum b { font-size: 3.2rem; font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: #153a4c; }
+
+.open { display: grid; align-content: stretch; border-radius: 6px; background: #fff; border: 1px solid #cfd8dc; }
+.pages { grid-area: 1 / 1; min-width: 0; visibility: hidden; display: grid; }
+.pages.on { visibility: visible; animation: turn 0.35s ease-out; }
+.pages:not(.on) * { animation: none !important; }
+.page { min-width: 0; padding: 1.35rem 1.15rem; }
+.page + .page { background: #e9eff2; border-top: 2px dashed #b9cbd4; display: flex; flex-direction: column; justify-content: center; }
+.tab { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 4px; background: #ffc24b; color: #153a4c; font-weight: 700; }
+.page h3 { margin: 0.6rem 0 0; font-size: clamp(1.35rem, 1.1rem + 0.9vw, 2rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
+.page p { margin: 0.6rem 0 0; color: #494949; }
+.page ul { list-style: none; margin: 0.9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.page li { padding: 0.35rem 0.7rem; border-radius: 4px; background: #e9eff2; font-weight: 600; line-height: 1.35; }
+.note { margin-top: 0.6rem; font-size: 0.875rem; color: #4a5a63; }
+.more { padding: 0 1.15rem 1.35rem; }
+@keyframes turn { from { opacity: 0; transform: translateX(-0.75rem); } }
+
+@media (min-width: 600px) { .name { font-size: 1.1rem; } .pages { grid-template-columns: 1fr 1fr; } .page { padding: 1.75rem; } .page + .page { border-top: 0; border-left: 2px dashed #b9cbd4; } /* The button stands on the left page */
+  .open { grid-template-rows: 1fr auto; } .pages { grid-row: 1 / span 2; } .more { grid-area: 2 / 1; position: relative; width: 50%; padding: 0 1.75rem 1.75rem; } .open:has(.more) .page:first-child { padding-bottom: 6rem; } }
+@media (min-width: 1200px) {
+  .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 2rem; }
+  .shelf { flex: 1; min-height: 23rem; height: auto; padding-inline: 1rem; }
+  .page { padding: 2.25rem; }
+  .more { padding: 0 2.25rem 2.25rem; }
+}
+@media (max-width: 599.95px) { .name { font-size: 0.96rem; } }
+@media (prefers-reduced-motion: reduce) { .pages.on { animation: none; } .binder { transition: none; } }

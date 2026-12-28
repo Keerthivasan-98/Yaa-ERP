@@ -1,0 +1,24 @@
+.places { min-width: 0; margin: 0 0 2.75rem; padding: 0; border: 0; }
+.places legend { padding: 0; margin-bottom: 0.6rem; font-weight: 700; }
+.places > div { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.25rem; padding: 0.25rem; border-radius: 6px; background: #153a4c; }
+.places label { position: relative; }
+
+.cards { display: grid; margin: 0; column-gap: 0.75rem; row-gap: 1.75rem; }
+/* The letter on the tab sticks out over the card, as in a drawer */
+.card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 1.1rem 1.15rem 1.15rem; border-radius: 0 6px 6px 6px; background: #fff; color: #14242d; scroll-margin-top: 8rem; transition: background-color 0.25s, color 0.25s; }
+.tab { position: absolute; left: 0; bottom: 100%; padding: 0.05rem 0.9rem; border-radius: 6px 6px 0 0; background: #b9cbd4; color: #153a4c; font-size: 0.94rem; font-weight: 800; transition: background-color 0.25s; }
+.card dt { font-size: clamp(1.25rem, 1.12rem + 0.5vw, 1.6rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+.card dd { margin: 0.5rem 0 1rem; line-height: 1.5; color: #494949; transition: color 0.25s; }
+.card .example { margin: auto 0 0; padding: 0.65rem 0.8rem; border-radius: 4px; background: #e9eff2; color: #153a4c; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lit { background: #153a4c; color: #fff; }
+.lit dd { color: #b7c9d2; }
+.lit .tab { background: #ffc24b; }
+.lit .example { background: #ffc24b; color: #153a4c; }
+.card:target { box-shadow: 0 0 0 3px #ffc24b; }
+.ask { justify-content: center; border-radius: 6px; background: #ffefcb; }
+.ask dd { margin-bottom: 0; color: #14242d; }
+
+/* 22 cards leave room for two in the last row, whatever the number of columns, and the last card takes it */
+@media (min-width: 600px) { .places > div { grid-template-columns: repeat(3, 1fr); } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ask { grid-column: span 2; } }
+@media (min-width: 900px) { .places > div { grid-template-columns: repeat(6, auto); } .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } .card { padding: 1.35rem 1.4rem 1.4rem; } }
+@media (min-width: 1400px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

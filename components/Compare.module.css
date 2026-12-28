@@ -1,0 +1,52 @@
+.compare { display: grid; gap: 1rem; }
+.pick { min-width: 0; margin: 0; padding: 0; border: 0; }
+.pick legend { padding: 0; margin-bottom: 0.6rem; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.015em; }
+.pick > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; padding: 0.25rem; border-radius: 6px; background: #153a4c; }
+.pick label { position: relative; }
+.pick label span { padding-inline: 0.35rem; }
+
+.change { display: grid; gap: 0.5rem; }
+.change > div { padding: 1rem 1.15rem 1.15rem; border-radius: 6px; }
+.change h3 { margin: 0 0 0.5rem; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.015em; }
+.change ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; }
+.change li { padding: 0.3rem 0.65rem; border-radius: 4px; background: #fff; font-weight: 600; line-height: 1.35; animation: chip 0.35s cubic-bezier(0.33, 1, 0.68, 1); }
+@keyframes chip { from { opacity: 0; transform: translateY(0.4rem); } }
+.change p { margin: 0; }
+.gain { background: #ffc24b; color: #153a4c; }
+.lose { background: #fff; box-shadow: inset 0 0 0 2px #b9cbd4; }
+.lose li { background: #f9e3e3; color: #8f1a21; }
+
+.table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: 6px; overflow: hidden; font-size: 1rem; line-height: 1.35; }
+.table :is(th, td) { padding: 0.8rem 0.75rem; border-bottom: 1px solid #ddd; text-align: left; vertical-align: middle; }
+.table tr:last-child :is(th, td) { border-bottom: 0; }
+.table thead th { font-weight: 700; vertical-align: bottom; }
+.table tbody th { font-weight: 600; }
+.table td { color: #494949; }
+.table thead .at { background: #dce6ea; }
+.table tbody .at { background: #eef3f5; color: #14242d; }
+.table thead .ours { background: #153a4c; color: #fff; }
+.table tbody .ours { background: #e1ebef; color: #153a4c; font-weight: 700; }
+.bars { display: flex; gap: 2px; margin-bottom: 0.3rem; }
+.bars i { width: 0.85rem; height: 0.4rem; border-radius: 1px; background: #d5dfe4; transition: background-color 0.25s; }
+.bars i[data-full] { background: #5a8296; }
+.ours .bars i[data-full] { background: #153a4c; }
+
+/* Phones and tablets: the column that was picked, and ours */
+@media (max-width: 899.95px) { .other { display: none; } .table :is(th, td) { width: 30%; } .table :is(th, td):first-child { width: 40%; } }
+@media (max-width: 599.95px) { .table { font-size: 0.95rem; } .table :is(th, td) { padding: 0.75rem 0.6rem; } }
+@media (min-width: 600px) { .change { grid-template-columns: 1.6fr 1fr; } }
+@media (min-width: 900px) {
+  .compare { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1rem 1.5rem; }
+  .pick, .change { grid-column: 1; }
+  .change { grid-template-columns: 1fr; align-content: start; }
+  .table { grid-column: 1 / -1; font-size: 1.03rem; }
+  .table :is(th, td) { padding: 0.95rem 1.25rem; }
+  .table thead th { padding-block: 1.1rem; }
+}
+@media (min-width: 1200px) {
+  .compare { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 2rem; }
+  .pick > div { grid-template-columns: 1fr; }
+  .pick label span { justify-content: flex-start; padding-inline: 1.25rem; }
+  .table { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (prefers-reduced-motion: reduce) { .change li { animation: none; } .bars i { transition: none; } }

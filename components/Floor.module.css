@@ -1,0 +1,42 @@
+/* The plan of a shop or an office. The dark grid is the walls, and each room has a tiled floor. */
+.events { margin: 0 0 1.25rem; padding: 0; border: 0; min-width: 0; }
+.events legend { padding: 0; margin-bottom: 0.6rem; font-weight: 700; }
+.events > div { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; padding: 0.25rem; border-radius: 6px; background: #153a4c; }
+.events label { position: relative; min-height: 2.75rem; }
+
+.log { list-style: none; margin: 0 0 1.25rem; padding: 0; min-height: calc(var(--most) * 2.9rem); display: grid; align-content: start; gap: 0.5rem; line-height: 1.4; }
+.log li { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: start; padding: 0.45rem 0.6rem; border-radius: 4px; background: #ffefcb; animation: news 0.35s ease-out calc(var(--n) * 0.35s) backwards; }
+.log svg { width: 1.4rem; height: 1.4rem; padding: 0.22rem; border-radius: 4px; background: #153a4c; color: #ffc24b; }
+
+.plan { list-style: none; margin: 0; padding: 7px; display: grid; gap: 7px; background: #153a4c; border-radius: 6px; }
+.room { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 1.1rem; padding: 1.35rem 1.25rem 1.1rem; background: linear-gradient(#e4ebee 1px, transparent 1px) 0 0 / 2.25rem 2.25rem, linear-gradient(90deg, #e4ebee 1px, transparent 1px) 0 0 / 2.25rem 2.25rem, #f7f9fa; transition: background-color 0.3s calc(var(--n) * 0.35s); }
+/* A door in the wall below the room */
+.room::after { content: ''; position: absolute; z-index: 1; left: 1.25rem; bottom: -7px; width: 3.25rem; height: 7px; background: #f7f9fa; transition: background-color 0.3s calc(var(--n) * 0.35s); }
+.room.lit { background-color: #ffefcb; }
+.room.lit::after { background: #ffc24b; }
+.sign h3 { margin: 0; font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.6rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+.sign p { margin: 0.2rem 0 0; color: #494949; }
+.parts { display: grid; gap: 0.6rem; }
+.picture { display: none; }
+.news { margin: auto 0 0; min-height: 3.1rem; display: flex; align-items: center; gap: 0.6rem; font-weight: 700; line-height: 1.35; color: #153a4c; animation: news 0.35s ease-out calc(var(--n) * 0.35s + 0.15s) backwards; }
+.news svg { flex-shrink: 0; width: 1.6rem; height: 1.6rem; padding: 0.25rem; border-radius: 4px; background: #153a4c; color: #ffc24b; }
+.note { margin: 0.75rem 0 0; font-size: 0.94rem; color: #4a5a63; }
+@keyframes news { from { opacity: 0; transform: translateY(0.5rem); } }
+
+@media (max-width: 899.95px) { .events label:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 600px) {
+  .plan { grid-template-columns: 1fr 1fr; }
+  .wide { grid-column: span 2; }
+  .wide .parts { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) { .events > div { grid-template-columns: repeat(4, 1fr); } .log { display: none; } }
+@media (min-width: 1200px) {
+  .room { padding: 1.6rem 1.5rem 1.25rem; }
+  .shop { grid-template-columns: repeat(4, 1fr); }
+  .office { grid-template-columns: 1.1fr 1fr 1.1fr; grid-auto-rows: 1fr; }
+  .office .tall { grid-row: span 2; }
+  .office .tall:nth-child(3) { grid-column: 3; grid-row: 1 / span 2; }
+  .office .tall .picture { display: block; margin-block: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .news, .log li { animation: none; } .room, .room::after { transition: none; } }
+@media print { .events { display: none; } }

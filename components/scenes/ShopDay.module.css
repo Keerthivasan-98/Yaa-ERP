@@ -1,0 +1,135 @@
+/* A day at the shop. Without the scene (less motion, no script, a very low window) this is a heading and the cards of Moments; the shop, the sky and the clock are not shown. */
+.day { padding-block: 3.5rem; }
+.sky, .shop, .times { display: none; }
+.note { margin-top: 0.75rem; color: #4a5a63; }
+@media (min-width: 900px) { .day { padding-block: 5.5rem; } }
+
+/* The scene, for wide screens and for upright phones and tablets. The conditions must match SCENE in DayStage.tsx.
+   --now is the moment (0, 1, 2…), --day runs from 0 to 1 over the day, --shut is 1 when the shutter is down.
+   --intro is the height of a heading that stands above the shop and scrolls away first (small screens only). */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  @media (min-width: 900px) and (min-height: 560px), (min-width: 340px) and (max-width: 899.95px) and (min-height: 500px) and (orientation: portrait) {
+    .day { --head: calc(4.375rem + 1px); --intro: 0rem; --ground: clamp(4rem, 10svh, 5.5rem); --step: 46svh; padding: 0; height: calc(100svh + var(--intro) + var(--steps) * var(--step)); }
+    .stage { --sky: #dbe7ec; --ink: #14242d; --soft: #494949; --street: rgba(21, 58, 76, 0.12); position: sticky; top: calc(var(--head) - var(--intro)); height: calc(100svh - var(--head) + var(--intro)); overflow: clip; background: linear-gradient(var(--street), var(--street)) 0 100% / 100% var(--ground) no-repeat var(--sky); color: var(--ink); transition: background-color 0.8s, color 0.5s; }
+    .day[data-now='1'] .stage { --sky: #e6eef1; }
+    .day[data-now='2'] .stage { --sky: #f3f1e6; }
+    .day[data-now='3'] .stage { --sky: #ffefcb; }
+    .day[data-now='4'] .stage { --sky: #ffd894; }
+    .day[data-now='5'] .stage { --sky: #0e2a38; --ink: #fff; --soft: #b7c9d2; --street: rgba(255, 255, 255, 0.07); }
+
+    .inside { position: relative; height: 100%; display: grid; }
+    .story > :first-child { margin-bottom: 0; }
+    .story p { color: var(--soft); transition: color 0.5s; }
+
+    /* The words of every moment lie on top of each other. --d is how many moments away this one is, so only 0 is seen. */
+    .moments.moments.moments { position: relative; display: block; }
+    .moments.moments.moments > li { --d: calc(var(--i) - var(--now)); --off: max(var(--d), -1 * var(--d)); position: absolute; inset: 0; min-height: 0; overflow: visible; background: none; border: 0; box-shadow: none; transform: none; opacity: calc(1 - var(--off)); z-index: calc(20 - var(--off)); transition: opacity 0.35s; animation: none; }
+    .moments.moments > li > div { flex: none; padding: 0; background: none; color: inherit; }
+    .moments > li > div:first-child > span:first-child { display: block; overflow: clip; overflow-clip-margin: 0.1em; padding: 0; background: none; color: inherit; font-size: var(--clock); line-height: 0.95; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
+    .moments > li > div:first-child > span:first-child > span { display: block; translate: 0 calc(clamp(-1, var(--d), 1) * 105%); transition: translate 0.6s cubic-bezier(0.33, 1, 0.68, 1); }
+    .moments small { font-size: 0.32em; letter-spacing: -0.03em; }
+    .moments h3 { font-size: clamp(1.4rem, 1rem + 1.2vw, 2.3rem); letter-spacing: -0.03em; line-height: 1.15; }
+
+    .shop { position: relative; display: grid; grid-template: auto auto minmax(0, 1fr) / 100%; }
+    .sign { justify-self: center; width: 72%; padding: clamp(0.35rem, 1.2svh, 0.8rem) 1rem; border-radius: 4px 4px 0 0; background: #153a4c; color: #ffc24b; font-weight: 800; font-size: clamp(1.1rem, 2vw, 1.9rem); letter-spacing: -0.02em; text-align: center; transition: background-color 0.8s; }
+    .day[data-now='5'] .sign { background: #1f4a5f; }
+    .awning { position: relative; z-index: 5; height: var(--shade); background: repeating-linear-gradient(90deg, #ffc24b 0 var(--flap), #fff 0 calc(2 * var(--flap))); mask: radial-gradient(calc(var(--flap) / 2) at 50% calc(100% - var(--flap) / 2), #000 98%, transparent) 0 0 / var(--flap) 100%, linear-gradient(#000, #000) 0 0 / 100% calc(100% - var(--flap) / 2) no-repeat; }
+    .front { position: relative; margin-top: calc(var(--flap) * -0.5); overflow: clip; }
+    .counter { position: absolute; inset: auto 0 0; height: var(--bench); background: linear-gradient(#ffc24b 0 0.5rem, #1f4a5f 0); }
+
+    .picture { position: absolute; left: 50%; bottom: calc(var(--bench) - 0.3rem); translate: -50% 0; transform-origin: 50% 100%; filter: drop-shadow(0 0.75rem 1rem rgba(14, 42, 56, 0.35)); animation: arrive 0.5s cubic-bezier(0.33, 1, 0.68, 1) 0.08s backwards; }
+    .leaving { animation: leave 0.25s ease-in both; }
+
+    .shutter { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; translate: 0 calc((var(--shut, 0) - 1) * 102%); background: repeating-linear-gradient(#b4c2c9 0, #dde5e8 0.4rem, #b9c6cc 1rem, #8798a0 1.1rem); border-bottom: 0.8rem solid #4a5a63; }
+    .shutter::after { content: ''; position: absolute; left: 50%; bottom: 0.7rem; width: 4rem; height: 0.55rem; translate: -50% 0; border-radius: 2px; background: #35454e; }
+    .shutter img { width: 58%; height: auto; padding: 1rem 1.25rem; background: #fff; border-radius: 4px; }
+
+    .times { position: relative; display: flex; align-items: center; justify-content: space-between; }
+    .times::before, .times::after { content: ''; position: absolute; left: var(--edge, 0); right: var(--edge, 0); top: calc(50% - 1px); height: 2px; background: currentcolor; opacity: 0.25; }
+    .times::after { background: #ffc24b; opacity: 1; transform-origin: left; scale: min(1, var(--day, 0) * 1.2) 1; }
+    .times button { position: relative; z-index: 1; min-height: 2.75rem; padding: 0 0.9rem; border: 0; border-radius: 4px; background: var(--sky); color: inherit; font: inherit; font-weight: 700; cursor: pointer; transition: background-color 0.8s, color 0.3s; }
+    .times button:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+    .times button[aria-current] { background: #ffc24b; color: #153a4c; }
+  }
+
+  /* Wide screens: the clock on the left, the shop on the right, the sky and the street behind both */
+  @media (min-width: 900px) and (min-height: 560px) {
+    .day { --clock: min(9.6vw, 19svh); --shade: clamp(2.5rem, 7svh, 4rem); --flap: 3rem; --bench: clamp(2.2rem, 8svh, 4rem); }
+    .sky, .sky > i { position: absolute; inset: 0; display: block; }
+    /* The sky ends at the street, so the sun rises and sets behind it */
+    .sky { bottom: var(--ground); overflow: clip; }
+    /* The sun rises on the left, stands highest around two and is down by the last moment. It is wide and pale: the words lie on top of it. */
+    .sun.sun { --turn: calc(min(1, var(--day, 0) / 0.8) * 180deg); --wide: min(48svh, 34vw); inset: auto auto calc(var(--wide) / -2) 50%; width: var(--wide); height: var(--wide); border-radius: 50%; background: color-mix(in srgb, #ffc24b 58%, var(--sky)); translate: calc(-50% - cos(var(--turn)) * 42vw) calc(sin(var(--turn)) * -56svh); transition: background-color 0.8s, opacity 0.5s; }
+    .day[data-now='5'] .sun { opacity: 0; }
+    .moon.moon { inset: 7svh auto auto 35vw; width: 4.5rem; height: 4.5rem; border-radius: 50%; box-shadow: inset -1.2rem -0.4rem 0 #dfe9ee; opacity: 0; transition: opacity 0.8s 0.2s; }
+    .stars { opacity: 0; transition: opacity 0.8s 0.3s; background: radial-gradient(circle, #fff 1px, transparent 1.6px) 3rem 2rem / 13rem 11rem, radial-gradient(circle, #b7c9d2 1px, transparent 1.4px) 8rem 7rem / 17rem 15rem; mask: linear-gradient(#000, transparent 65%); }
+    .day[data-now='5'] :is(.moon, .stars) { opacity: 1; }
+    .town.town { top: auto; height: 34svh; background: linear-gradient(currentcolor, currentcolor) 2% 100% / 9% 46%, linear-gradient(currentcolor, currentcolor) 11.5% 100% / 7% 72%, linear-gradient(currentcolor, currentcolor) 21% 100% / 12% 38%, linear-gradient(currentcolor, currentcolor) 34% 100% / 6% 88%, linear-gradient(currentcolor, currentcolor) 43% 100% / 11% 54%, linear-gradient(currentcolor, currentcolor) 96% 100% / 10% 66%, linear-gradient(currentcolor, currentcolor) 104% 100% / 8% 40%; background-repeat: no-repeat; opacity: 0.05; }
+
+    .inside { grid-template: minmax(0, 1fr) var(--ground) / 1fr 1.3fr; column-gap: clamp(2rem, 5vw, 6rem); }
+    .story { position: relative; display: flex; flex-direction: column; min-height: 0; padding-block: clamp(1.25rem, 5svh, 3.5rem) clamp(1rem, 4svh, 2.5rem); }
+    .moments.moments.moments { flex: 1; }
+    .moments.moments.moments > li { justify-content: center; }
+    .moments h3 { margin-top: clamp(0.75rem, 2.5svh, 1.5rem); }
+    .moments p { max-width: 27rem; }
+    /* What the screen shows is in the picture, so the line is only read out */
+    .moments.moments > li > div:nth-child(2) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+    .note.note { margin: 0; color: var(--soft); }
+
+    .shop { align-self: end; height: min(100% - clamp(1.25rem, 5svh, 3.5rem), 40rem); filter: drop-shadow(0 1.5rem 2rem rgba(14, 42, 56, 0.28)); }
+    .front { margin-inline: 1.5rem; background: linear-gradient(#a9c0cb, #cddbe1); border: solid #1f4a5f; border-width: 0 0.6rem; transition: box-shadow 0.8s; }
+    .day[data-now='5'] .front { background: linear-gradient(#ffdf9c, #ffefcb); box-shadow: 0 0 7rem 1rem rgba(255, 194, 75, 0.35); }
+    .shelf { position: absolute; left: 0; right: 0; top: 10%; height: 4.2rem; display: flex; align-items: flex-end; justify-content: space-around; border-bottom: 0.45rem solid #5a8296; }
+    .shelf + .shelf { top: 40%; }
+    .shelf i { display: block; border-radius: 3px 3px 0 0; }
+    .sells { opacity: calc(2 - var(--now)); transform: translateY(calc(clamp(0, var(--now) - 1, 1) * -0.8rem)); transition: opacity 0.4s calc(var(--k) * 60ms), transform 0.4s calc(var(--k) * 60ms); }
+    .picture { width: min(86%, 25rem); }
+    .times { grid-column: 1 / -1; }
+  }
+
+  @media (min-width: 900px) and (min-height: 560px) and (max-height: 640px) { .day { --clock: 15svh; } }
+
+  /* Upright phones and tablets: the screen is the shop window. The words stand in it, and the shutter opens and closes over them. */
+  @media (min-width: 340px) and (max-width: 899.95px) and (min-height: 500px) and (orientation: portrait) {
+    .day { --intro: 15.5rem; --ground: 3.25rem; --step: 40svh; --clock: min(21vw, 13svh); --shade: 2.6rem; --flap: 2.6rem; --bench: 2.75rem; --edge: 1.25rem; --roof: 5.5rem; }
+    .inside.inside { padding: 0; grid-template: var(--intro) minmax(0, 1fr) var(--ground) / minmax(0, 1fr); }
+    .story { display: contents; }
+    .story > :first-child { grid-area: 1 / 1; align-self: center; padding-top: 1rem; }
+    .shop { grid-area: 2 / 1; }
+    .sign { width: 74%; }
+    .front { background: linear-gradient(var(--sky), #fff 70%); transition: background-color 0.8s; }
+    .day[data-now='5'] .front { background: linear-gradient(#ffdf9c, #ffefcb); }
+    .shelf { display: none; }
+    .moments.moments.moments { grid-area: 2 / 1; z-index: 2; margin: var(--roof) var(--edge) 0; }
+    .day[data-now='5'] .moments { --soft: #494949; color: #14242d; }
+    .moments h3 { margin-top: 0.75rem; }
+    .moments p { margin-top: 0.4rem; }
+    /* Low screens have room for one line on the counter. Taller ones show the picture instead. */
+    .picture { display: none; width: min(100% - 2.5rem, 25rem); }
+    .moments.moments > li > div:nth-child(2) { position: absolute; inset: auto 0 calc(var(--bench) + 0.75rem); flex-wrap: nowrap; column-gap: 0.5rem; padding: 0.6rem 0.75rem; font-size: 0.95rem; white-space: nowrap; background: #fff; color: #153a4c; border-radius: 4px; box-shadow: 0 0.75rem 1.2rem -0.8rem rgba(14, 42, 56, 0.5); }
+    .note.note { grid-area: 2 / 1; z-index: 2; align-self: end; height: calc(var(--bench) - 0.5rem); margin: 0 var(--edge); display: flex; align-items: center; color: #dfe9ee; }
+    .times { grid-area: 3 / 1; margin-inline: var(--edge); --edge: 1.375rem; }
+  }
+  @media (min-width: 340px) and (max-width: 899.95px) and (min-height: 656px) and (orientation: portrait) {
+    .picture { display: block; scale: 0.82; }
+    .moments.moments > li > div:nth-child(2) { inset: auto; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); }
+  }
+  @media (min-width: 340px) and (max-width: 899.95px) and (min-height: 720px) and (orientation: portrait) { .day { --roof: 6rem; } .picture { scale: none; } }
+  /* The tallest picture has two papers. Where that is too much, the second one is enough. */
+  @media (max-width: 899.95px) and (max-height: 799.95px) and (orientation: portrait) { .picture :global(.extra) { display: none; } }
+  @media (min-width: 600px) and (max-width: 899.95px) and (min-height: 500px) and (orientation: portrait) { .day { --intro: 13rem; --edge: 2.5rem; --roof: 6.75rem; } }
+  @media (min-width: 600px) and (max-width: 899.95px) and (min-height: 1000px) and (orientation: portrait) {
+    .moments h3 { margin-top: 1.5rem; font-size: 2.3rem; }
+    .moments p { max-width: 34rem; font-size: 1.3rem; }
+    .picture { scale: 1.4; }
+  }
+  /* Six times do not fit beside each other on a phone. The big clock shows the time, so these become marks on the line. */
+  @media (min-width: 340px) and (max-width: 599.95px) and (min-height: 500px) and (orientation: portrait) {
+    .times button { width: 2.75rem; padding: 0; background: none; overflow: hidden; text-indent: 100%; white-space: nowrap; }
+    .times button::before { content: ''; position: absolute; inset: 0; width: 0.9rem; height: 0.9rem; margin: auto; border: 2px solid currentcolor; border-radius: 3px; background: var(--sky); transition: background-color 0.3s, scale 0.3s; }
+    .times button[aria-current] { background: none; color: inherit; }
+    .times button[aria-current]::before { background: #ffc24b; scale: 1.35; }
+  }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(2rem); } }
+@keyframes leave { to { opacity: 0; transform: translateY(-1rem); } }

@@ -1,0 +1,50 @@
+.card { display: flex; flex-direction: column; min-width: 0; border: 1px solid #cfd8dc; border-radius: 6px; background-color: #fff; overflow: hidden; }
+/* The top of the sample picture looks out over the edge */
+.peek { height: 11.5rem; padding: 1.25rem 1.25rem 0; background: #153a4c; overflow: hidden; user-select: none; }
+.peek > * { max-width: 24rem; margin-inline: auto; transition: transform 0.4s cubic-bezier(0.33, 1, 0.68, 1); }
+@media (hover: hover) { .card:hover .peek > * { transform: translateY(-0.6rem); } }
+.words { display: flex; flex: 1; flex-direction: column; padding: 1.35rem 1.35rem 1.1rem; }
+.words :is(h2, h3) { margin: 0; font-size: clamp(1.25rem, 1.12rem + 0.5vw, 1.6rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.words p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; margin: 0.75rem 0 1rem; line-height: 1.55; color: #494949; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 0.85rem; border-top: 1px solid #ddd; color: #4a5a63; font-weight: 600; }
+.foot svg { color: #153a4c; }
+@media (min-width: 900px) {
+  .lead { grid-column: 1 / -1; flex-direction: row-reverse; }
+  .lead .peek { flex: 1.15; height: auto; min-height: 21rem; display: grid; align-items: center; padding: 2.5rem; }
+  .lead .peek > * { width: 100%; max-width: 30rem; }
+  .lead .words { flex: 1; padding: clamp(2rem, 3.2vw, 4rem); }
+  .lead .words :is(h2, h3) { font-size: clamp(1.6rem, 1rem + 1.8vw, 3rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; }
+  .lead .words p { font-size: 1.15rem; margin-block: 1.25rem; -webkit-line-clamp: 6; }
+}
+
+.short { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 1.5rem 1.15rem; border-radius: 6px; background: #153a4c; color: #fff; }
+.short h2 { margin: 0; color: #ffc24b; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.short p { margin: 0.6rem 0 0; font-size: clamp(1.25rem, 1rem + 1.05vw, 2.1rem); font-weight: 600; line-height: 1.38; letter-spacing: -0.015em; text-wrap: pretty; }
+@media (min-width: 600px) { .short { padding: 2rem; } }
+@media (min-width: 900px) { .short { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 4vw, 5rem); padding: clamp(2rem, 3.5vw, 4.5rem); } .short > :last-child { justify-self: end; } }
+
+/* How far down the article is, as a gold line under the header. Browsers without scroll timelines show no line. */
+.read { display: none; }
+@supports (animation-timeline: scroll()) {
+  .read { display: block; position: fixed; z-index: 1099; left: 0; top: calc(4.375rem + 1px); width: 100%; height: 4px; background: #ffc24b; transform-origin: 0 50%; animation: read linear both; animation-timeline: scroll(root); }
+}
+@keyframes read { from { transform: scaleX(0); } }
+
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-block: 3rem; }
+.contents { display: none; }
+.article { min-width: 0; }
+.article section { padding: 1.75rem 0; border-top: 1px solid #cfd8dc; scroll-margin-top: 5rem; }
+.article section:first-child { padding-top: 0; border-top: 0; }
+.article h2 { margin: 0; font-size: clamp(1.35rem, 1.15rem + 0.75vw, 2rem); font-weight: 800; line-height: 1.22; letter-spacing: -0.025em; text-wrap: balance; }
+.article p { margin: 0.85rem 0 0; font-size: 1.12rem; line-height: 1.65; text-wrap: pretty; }
+.article .example { margin: 0.75rem 0 1.75rem; padding: 1.5rem 1.35rem 1.6rem; border: 0; border-radius: 6px; background: #fff; box-shadow: inset 5px 0 #ffc24b; }
+.article .example + section { border-top: 0; padding-top: 0.5rem; }
+.article .notice { padding-top: 1.25rem; border-top: 1px solid #cfd8dc; color: #494949; font-size: 1rem; }
+@media (min-width: 900px) { .page { grid-template-columns: minmax(0, 1fr) minmax(17rem, 24rem); gap: clamp(2.5rem, 5vw, 6rem); padding-block: 4.5rem; align-items: start; } .aside { position: sticky; top: 6.5rem; } }
+@media (min-width: 1200px) {
+  .page { grid-template-columns: 15rem minmax(0, 46rem) minmax(18rem, 24rem); justify-content: space-between; }
+  .contents { display: block; position: sticky; top: 6.5rem; }
+  .contents ol { list-style: none; margin: 0.75rem 0 0; padding: 0; border-left: 2px solid #b9cbd4; }
+  .contents a { display: block; margin-left: -2px; padding: 0.5rem 0 0.5rem 1rem; border-left: 4px solid transparent; line-height: 1.35; font-weight: 600; text-decoration: none; }
+  .contents a:hover { border-color: #ffc24b; }
+}
