@@ -1,0 +1,37 @@
+.sums {
+  margin: 0;
+}
+.sums > div {
+  padding: 1.15rem 0 1.25rem;
+  border-top: 1px solid var(--mui-palette-brand-lineCool);
+}
+.sums dt {
+  font-size: 1.05rem;
+  color: var(--mui-palette-brand-textSoft);
+}
+.sums :is(dd, span) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.55rem;
+}
+.sums dd {
+  margin: 0.6rem 0 0;
+  font-size: clamp(1.1rem, 1rem + 0.45vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--mui-palette-brand-ink);
+}
+.sums b {
+  padding: 0.45rem 0.85rem 0.5rem;
+  border-radius: 4px;
+  background: var(--tint);
+  font-weight: 700;
+}
+.sums i {
+  font-style: normal;
+  font-weight: 800;
+  font-size: 1.2em;
+  line-height: 1;
+  color: #33434c;
+}

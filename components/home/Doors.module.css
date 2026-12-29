@@ -1,0 +1,141 @@
+/* Phones and tablets: rows that open. From 1200px: doors in one wall, the open one three times as wide. */
+.doors {
+  display: grid;
+  gap: 0.5rem;
+}
+.door {
+  min-width: 0;
+  border-radius: 6px;
+  background: var(--tint);
+  overflow: hidden;
+}
+.door h3 {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.02rem + 0.45vw, 1.5rem);
+}
+.door button {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 4rem;
+  padding: 0.7rem 1.1rem;
+  border: 0;
+  background: none;
+  color: var(--mui-palette-brand-ink);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-align: left;
+  cursor: pointer;
+}
+.door button :global(.ico) {
+  background: #fff;
+}
+.door button:focus-visible {
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 6px var(--mui-palette-brand-ink);
+}
+.door.on {
+  background: var(--mui-palette-brand-ink);
+  color: #fff;
+}
+.door.on button {
+  color: var(--mui-palette-brand-gold);
+  cursor: default;
+}
+.door.on button :global(.ico) {
+  background: var(--mui-palette-brand-inkRaised);
+  color: var(--mui-palette-brand-gold);
+}
+.promise {
+  display: none;
+}
+.inside {
+  padding: 0.25rem 1.1rem 1.35rem;
+  animation: inside 0.4s 0.12s ease-out backwards;
+}
+@keyframes inside {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+
+@media (min-width: 1200px) {
+  .doors {
+    display: flex;
+    min-height: 27rem;
+  }
+  .door {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition:
+      flex-grow 0.45s cubic-bezier(0.33, 1, 0.68, 1),
+      background-color 0.3s;
+  }
+  .door.on {
+    flex-grow: 3.1;
+  }
+  .door button {
+    min-height: 0;
+    padding: 1.75rem;
+  }
+  .door:not(.on) button {
+    padding-inline: 1.25rem;
+  }
+  .door:not(.on) h3 {
+    flex: 1;
+    display: flex;
+  }
+  .door:not(.on) button {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .promise {
+    display: block;
+    position: absolute;
+    inset: auto 1.25rem 1.75rem;
+    margin: 0;
+    padding-top: 0.9rem;
+    border-top: 3px solid var(--mui-palette-brand-gold);
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.35;
+    pointer-events: none;
+  }
+  /* The handle of a closed door */
+  .door:not(.on) button::after {
+    content: '';
+    position: absolute;
+    right: 1rem;
+    top: 42%;
+    width: 0.45rem;
+    height: 3.2rem;
+    border-radius: 4px;
+    background: var(--mui-palette-brand-lineStrong);
+    transition:
+      background-color 0.2s,
+      transform 0.2s;
+  }
+  .door:not(.on) button:hover::after {
+    background: var(--mui-palette-brand-gold);
+    transform: scaleY(1.2);
+  }
+  .inside {
+    flex: 1;
+    padding: 0 1.75rem 1.75rem;
+    display: grid;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door {
+    transition: none;
+  }
+  .inside {
+    animation: none;
+  }
+}

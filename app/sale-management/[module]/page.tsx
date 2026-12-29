@@ -1,24 +1,8 @@
-import { notFound } from 'next/navigation';
-import { ModulePage } from '@/components/ModulePage';
-import { modulesOf } from '@/content/modules';
-import { pageMeta } from '@/lib/site';
+import { moduleRoute } from '@/components/modules/moduleRoute';
 
-type Props = { params: Promise<{ module: string }> };
-const find = async ({ params }: Props) => {
-  const { module: slug } = await params;
-  return modulesOf('sale-management').find((m) => m.slug === slug);
-};
+const route = moduleRoute('sale-management');
 
 export const dynamicParams = false;
-export const generateStaticParams = () => modulesOf('sale-management').map((m) => ({ module: m.slug }));
-
-export async function generateMetadata(props: Props) {
-  const m = await find(props);
-  return m ? pageMeta(m.metaTitle, m.metaDescription, `/sale-management/${m.slug}`) : {};
-}
-
-export default async function Page(props: Props) {
-  const m = await find(props);
-  if (!m) notFound();
-  return <ModulePage m={m} />;
-}
+export const generateStaticParams = route.generateStaticParams;
+export const generateMetadata = route.generateMetadata;
+export default route.Page;

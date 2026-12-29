@@ -1,0 +1,67 @@
+/* The halves of all slips in a row are level, whatever their length */
+.slips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.slips > li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+.slips h3 {
+  margin: 0;
+  padding: 1.35rem 1.5rem 0.75rem;
+  font-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.slips p {
+  margin: 0.2rem 0 0;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.ours {
+  padding: 0 1.5rem 1.75rem;
+}
+.ours b {
+  color: var(--mui-palette-brand-note);
+}
+.yours {
+  position: relative;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background: var(--mui-palette-brand-ink);
+  color: #fff;
+}
+.yours b {
+  color: var(--mui-palette-brand-gold);
+}
+.yours svg {
+  position: absolute;
+  top: -1.1rem;
+  left: 1.5rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0.5rem;
+  border-radius: 50%;
+  background: var(--mui-palette-brand-gold);
+  color: var(--mui-palette-brand-ink);
+}
+@media (min-width: 600px) {
+  .slips {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1200px) {
+  .slips {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

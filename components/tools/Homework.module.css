@@ -1,0 +1,104 @@
+.book {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* An exercise book: ruled lines, a red margin, and the marking */
+.book {
+  counter-reset: sum;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #0000 2.9rem, #f0b4b4 2.9rem calc(2.9rem + 2px), #0000 0) #fff;
+  box-shadow:
+    0 1.25rem 2.25rem -1.4rem rgba(14, 42, 56, 0.45),
+    0 0 0 1px var(--mui-palette-brand-lineCool);
+}
+.book li {
+  counter-increment: sum;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem 1.15rem 1.35rem 4rem;
+  border-top: 1px solid #cfdfe7;
+}
+.book li:first-child {
+  border-top: 0;
+}
+.book li:hover {
+  transform: none;
+  box-shadow: none;
+}
+.book li::before {
+  content: counter(sum) '.';
+  position: absolute;
+  left: 0;
+  top: 1.2rem;
+  width: 2.4rem;
+  text-align: right;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--mui-palette-brand-caption);
+}
+.book h3 {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+.book li > div a {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-weight: 600;
+}
+.book p {
+  display: flex;
+  gap: 0.65rem;
+  margin: 0;
+  line-height: 1.35;
+}
+.book p svg {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.book p b {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.bad {
+  color: #a31d25;
+}
+.ok {
+  color: var(--mui-palette-brand-good);
+}
+@media (min-width: 600px) {
+  .book li {
+    grid-template-columns: 1fr 1fr;
+    padding-right: 1.75rem;
+  }
+  .book li > div {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1000px) {
+  .book {
+    background: linear-gradient(90deg, #0000 4rem, #f0b4b4 4rem calc(4rem + 2px), #0000 0) #fff;
+  }
+  .book li {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 2rem;
+    padding: 1.5rem 2rem 1.5rem 5.5rem;
+  }
+  .book li > div {
+    grid-column: auto;
+  }
+  .book li::before {
+    width: 3.4rem;
+    top: 1.5rem;
+  }
+}

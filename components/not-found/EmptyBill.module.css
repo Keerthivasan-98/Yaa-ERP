@@ -1,0 +1,25 @@
+.empty {
+  max-width: 24rem;
+  filter: drop-shadow(0 1rem 1.25rem rgba(14, 42, 56, 0.2));
+}
+.empty > div > div {
+  padding: 1.15rem 1.35rem 2.25rem;
+  background: #fff;
+}
+.empty > div > div > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.6rem;
+  border-bottom: 1px dashed var(--mui-palette-brand-lineStrong);
+}
+.empty > div > div > div:first-child {
+  border-bottom: 2.5px solid var(--mui-palette-brand-ink);
+  color: var(--mui-palette-brand-ink);
+  font-size: 1.15rem;
+}
+.empty > div > div > div:last-child {
+  border: 0;
+  color: var(--mui-palette-brand-ink);
+  font-weight: 800;
+}

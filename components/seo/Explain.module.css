@@ -1,0 +1,85 @@
+/* A question with its answer, and a card with three plain facts. It follows its own width. */
+.explain {
+  container-type: inline-size;
+  display: block;
+  margin-bottom: clamp(3.5rem, 7vw, 7rem);
+}
+.words h2 {
+  margin: 0;
+  max-width: 18em;
+  font-size: clamp(1.6rem, 1.15rem + 1.7vw, 3rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.words p {
+  max-width: 38rem;
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.08rem, 1rem + 0.3vw, 1.3rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.words .read {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+}
+.read a {
+  padding: 0.6rem 0;
+  font-weight: 700;
+}
+.read span {
+  color: var(--mui-palette-brand-caption);
+  font-size: 0.92rem;
+}
+.card {
+  margin: 2rem 0 0;
+  border-radius: 6px;
+  background: var(--mui-palette-brand-ink);
+  color: #fff;
+}
+.card div {
+  padding: 1.25rem 1.4rem;
+}
+.card div + div {
+  border-top: 1px solid rgba(183, 201, 210, 0.25);
+}
+.card dt {
+  color: var(--mui-palette-brand-gold);
+  font-weight: 700;
+}
+.card dd {
+  margin: 0.3rem 0 0;
+  font-size: clamp(1.05rem, 1rem + 0.2vw, 1.2rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+@container (min-width: 40rem) and (max-width: 57.99rem) {
+  .card {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .card div + div {
+    border-top: 0;
+    border-left: 1px solid rgba(183, 201, 210, 0.25);
+  }
+}
+@media (min-width: 1100px) {
+  .explain {
+    container-type: normal;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 8rem);
+    align-items: center;
+  }
+  .card {
+    margin: 0;
+  }
+  .card div {
+    padding: 1.5rem 1.75rem;
+  }
+}

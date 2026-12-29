@@ -1,0 +1,261 @@
+/* Phones: the words, the street, the questions. From 900px the street stands beside the questions, with the numbers in its sky. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1.75rem;
+}
+
+.street {
+  overflow: hidden;
+  border-radius: 6px;
+  background: linear-gradient(var(--mui-palette-brand-inkDark), var(--mui-palette-brand-ink) 60%);
+}
+.figures {
+  display: none;
+}
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+  min-height: 3rem;
+  align-items: center;
+  padding: 0.6rem 1.25rem;
+  background: var(--mui-palette-brand-gold);
+  color: var(--mui-palette-brand-ink);
+  font-weight: 600;
+}
+.caption b {
+  font-weight: 800;
+}
+
+.card {
+  container-type: inline-size;
+  align-self: start;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+}
+.step {
+  min-width: 0;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+.step legend,
+.last {
+  padding: 0;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.last {
+  margin-bottom: 0;
+}
+
+.suites {
+  display: grid;
+  gap: 0.5rem;
+}
+.suites label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--mui-palette-brand-lineStrong);
+  border-radius: 4px;
+  line-height: 1.3;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.suites label:hover {
+  border-color: var(--mui-palette-brand-ink);
+}
+.suites label:has(:checked) {
+  background: var(--mui-palette-brand-goldSoft);
+  border-color: var(--mui-palette-brand-gold);
+  box-shadow: inset 0 0 0 1px var(--mui-palette-brand-gold);
+}
+.suites label:has(:focus-visible) {
+  outline: 3px solid var(--mui-palette-brand-gold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--mui-palette-brand-ink);
+}
+.suites label > span[aria-hidden] {
+  border-radius: 50%;
+}
+.suites b {
+  display: block;
+}
+.suites span span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.92rem;
+  color: var(--mui-palette-brand-textSoft);
+}
+
+.sizes {
+  display: grid;
+  border-top: 1px solid #ddd;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #ddd;
+}
+.stepper label {
+  min-width: 0;
+  line-height: 1.3;
+}
+.stepper label b,
+.stepper label span {
+  display: block;
+}
+.stepper label span {
+  margin-top: 0.1rem;
+  font-size: 0.92rem;
+  color: var(--mui-palette-brand-textSoft);
+}
+.stepper > div {
+  display: grid;
+  grid-template-columns: 2.75rem 3.25rem 2.75rem;
+  flex-shrink: 0;
+  height: 2.75rem;
+  border: 1px solid var(--mui-palette-brand-lineStrong);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.stepper > div:focus-within {
+  outline: 3px solid var(--mui-palette-brand-gold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--mui-palette-brand-ink);
+}
+.stepper button {
+  border: 0;
+  background: var(--mui-palette-brand-panel);
+  color: var(--mui-palette-brand-ink);
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.stepper button:hover {
+  background: var(--mui-palette-brand-tintStrong);
+}
+.stepper button[aria-disabled='true'] {
+  color: var(--mui-palette-brand-faint);
+  background: #f4f6f7;
+  cursor: default;
+}
+.stepper button:focus-visible {
+  outline: 0;
+  background: var(--mui-palette-brand-gold);
+  box-shadow: none;
+}
+.stepper input {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: #fff;
+  color: var(--mui-palette-brand-ink);
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@container (min-width: 36rem) {
+  .suites {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .suites label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.85rem;
+  }
+  .sizes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    border: 0;
+  }
+  .stepper {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.85rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+  .stepper > div {
+    grid-template-columns: 2.75rem 1fr 2.75rem;
+  }
+}
+@media (min-width: 600px) {
+  .card {
+    padding: 1.5rem;
+  }
+}
+@media (min-width: 900px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 2.5rem;
+    row-gap: 2.25rem;
+  }
+  .street {
+    position: sticky;
+    top: 6.5rem;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+  }
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 1.5rem 1.5rem 0;
+    color: var(--mui-palette-brand-inkSoft);
+    line-height: 1.3;
+  }
+  .figures b {
+    display: block;
+    color: #fff;
+    font-size: clamp(2.6rem, 1.6rem + 2.4vw, 4.6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .street svg {
+    margin-top: auto;
+  }
+  .card {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+@media (min-width: 1200px) {
+  /* The picture ends level with the form */
+  .street {
+    position: static;
+    align-self: stretch;
+  }
+  .page {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    column-gap: 4.5rem;
+  }
+  .card {
+    padding: 2rem;
+  }
+}

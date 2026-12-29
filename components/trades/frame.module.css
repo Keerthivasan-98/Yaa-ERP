@@ -1,0 +1,29 @@
+/* The pictures at the top of the four trade pages. Each one measures itself, not the screen. */
+.figure {
+  margin: 0;
+}
+.figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  color: var(--mui-palette-brand-caption);
+}
+.box {
+  container-type: inline-size;
+}
+.panel {
+  border-radius: 6px;
+  background: var(--mui-palette-brand-ink);
+  color: #fff;
+  overflow: hidden;
+}
+.panel :is(ul, dl, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,234 @@
+.desk {
+  display: grid;
+  gap: 1rem;
+}
+.desk > * {
+  min-width: 0;
+}
+.sheet {
+  border-radius: 6px;
+  background: var(--tint);
+  overflow: hidden;
+}
+.kinds {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.kinds legend {
+  float: left;
+  width: 100%;
+  padding: 1.15rem 1.15rem 0.7rem;
+  font-weight: 700;
+}
+.kinds > div {
+  clear: both;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  margin: 0 1.15rem;
+  padding: 0.25rem;
+  border-radius: 6px;
+  background: var(--mui-palette-brand-ink);
+}
+.kinds label {
+  position: relative;
+  display: block;
+}
+
+.rules {
+  counter-reset: line;
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 1.15rem 0.75rem;
+}
+.rules li {
+  counter-increment: line;
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem 0 1rem;
+  border-top: 1px solid var(--mui-palette-brand-lineCool);
+}
+.rules li:first-child {
+  border-top: 0;
+}
+.rules li > div:first-child {
+  padding-left: 3.1rem;
+}
+.rules li::before {
+  content: counter(line);
+  position: absolute;
+  left: 0;
+  top: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 4px;
+  background: var(--mui-palette-brand-ink);
+  color: var(--mui-palette-brand-gold);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.rules h3 {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+.rules p {
+  margin: 0.3rem 0 0;
+  line-height: 1.5;
+  color: var(--mui-palette-brand-textSoft);
+}
+.write textarea {
+  display: block;
+  width: 100%;
+  min-height: 4.3rem;
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--mui-palette-brand-lineStrong);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--mui-palette-brand-text);
+  font: inherit;
+  font-size: max(1rem, 16px);
+  font-weight: 600;
+  line-height: 1.55;
+  resize: vertical;
+  field-sizing: content;
+}
+.write textarea:focus-visible {
+  outline: 3px solid var(--mui-palette-brand-gold);
+  outline-offset: 2px;
+  border-color: var(--mui-palette-brand-ink);
+  box-shadow: 0 0 0 2px var(--mui-palette-brand-ink);
+}
+.write button {
+  margin-top: 0.15rem;
+  padding-inline: 0.6rem;
+  min-height: 2.75rem;
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--mui-palette-brand-ink);
+  color: #fff;
+}
+.chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  justify-content: center;
+  padding: 1.5rem 1.15rem;
+  background: var(--mui-palette-brand-tintStrong);
+  color: var(--mui-palette-brand-text);
+}
+.chat p {
+  margin: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.mine {
+  align-self: flex-end;
+  max-width: 94%;
+  padding: 1rem 1.15rem;
+  border-radius: 8px 8px 0 8px;
+  background: var(--mui-palette-brand-ink);
+  color: #fff;
+  font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.3rem);
+  white-space: pre-line;
+}
+.theirs {
+  align-self: flex-start;
+  max-width: 88%;
+  padding: 0.75rem 1.1rem;
+  border-radius: 8px 8px 8px 0;
+  background: #fff;
+  font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.3rem);
+  font-weight: 600;
+  animation: answered 0.45s cubic-bezier(0.2, 0.75, 0.25, 1) 0.35s backwards;
+}
+.none {
+  visibility: hidden;
+}
+.send {
+  padding: 1.15rem 1.15rem 1.25rem;
+}
+.send > p {
+  margin: 0;
+  line-height: 1.45;
+}
+.send b {
+  color: var(--mui-palette-brand-gold);
+}
+.send > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.9rem 0;
+}
+.send > div > * {
+  flex: 1 1 auto;
+}
+.send small {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--mui-palette-brand-inkSoft);
+}
+@keyframes answered {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@media (min-width: 600px) {
+  .kinds > div {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .kinds legend {
+    padding: 1.5rem 1.75rem 0.7rem;
+  }
+  .kinds > div {
+    margin: 0 1.75rem;
+  }
+  .rules {
+    padding: 0.75rem 1.75rem 1rem;
+  }
+  .rules li {
+    grid-template-columns: 1fr 1.15fr;
+    column-gap: 1.75rem;
+    align-items: start;
+  }
+  .rules li > div:first-child {
+    padding-top: 0.25rem;
+  }
+  .chat {
+    padding: 2rem 1.75rem;
+  }
+  .send {
+    padding: 1.35rem 1.75rem 1.5rem;
+  }
+}
+@media (min-width: 1100px) {
+  .desk {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  }
+  .send > p {
+    min-height: 2.9em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theirs {
+    animation: none;
+  }
+}

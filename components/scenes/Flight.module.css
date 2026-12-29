@@ -1,92 +1,391 @@
 /* Six slips and the bird that brings the amount from one to the next. Without the scene (less motion, no script, a very low window) this is a heading and six slips. */
-.field { padding-block: 3.5rem; background: #153a4c; color: #fff; }
-.trail, .carrier { display: none; }
-.slips { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem 1rem; }
-.slips > li { position: relative; display: grid; color: #14242d; }
-.slip { display: flex; flex-direction: column; padding: 1.25rem 1.25rem 1.6rem; background: #fff; }
-.no { font-family: var(--font-mono), monospace; font-size: 0.88rem; color: #4a5a63; }
-.name { margin-top: 0.25rem; font-weight: 800; font-size: 1.15rem; line-height: 1.25; letter-spacing: -0.02em; color: #153a4c; }
-.why { margin: 0.25rem 0 1.25rem; color: #494949; }
-.sum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; margin-top: auto; padding-top: 0.7rem; border-top: 2px solid #dce6ea; font-variant-numeric: tabular-nums; }
-.sum b { font-size: 1.1rem; font-weight: 800; }
-.paid { background: #ffc24b; color: #153a4c; }
-.paid :is(.no, .why) { color: #153a4c; }
-.paid .sum { border-color: #153a4c; }
+.field {
+  padding-block: 3.5rem;
+  background: var(--mui-palette-brand-ink);
+  color: #fff;
+}
+.trail,
+.carrier {
+  display: none;
+}
+.slips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem 1rem;
+}
+.slips > li {
+  position: relative;
+  display: grid;
+  color: var(--mui-palette-brand-text);
+}
+.slip {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 1.6rem;
+  background: #fff;
+}
+.no {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.88rem;
+  color: var(--mui-palette-brand-note);
+}
+.name {
+  margin-top: 0.25rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--mui-palette-brand-ink);
+}
+.why {
+  margin: 0.25rem 0 1.25rem;
+  color: var(--mui-palette-brand-textSoft);
+}
+.sum {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: auto;
+  padding-top: 0.7rem;
+  border-top: 2px solid var(--mui-palette-brand-tintStrong);
+  font-variant-numeric: tabular-nums;
+}
+.sum b {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.paid {
+  background: var(--mui-palette-brand-gold);
+  color: var(--mui-palette-brand-ink);
+}
+.paid :is(.no, .why) {
+  color: var(--mui-palette-brand-ink);
+}
+.paid .sum {
+  border-color: var(--mui-palette-brand-ink);
+}
 /* A rubber stamp, a little crooked */
-.stamp { position: absolute; right: 0.8rem; top: 0.9rem; padding: 0.1rem 0.6rem; border: 3px solid #116a33; border-radius: 4px; color: #116a33; font-weight: 800; font-size: 1.15rem; line-height: 1.3; rotate: -11deg; }
+.stamp {
+  position: absolute;
+  right: 0.8rem;
+  top: 0.9rem;
+  padding: 0.1rem 0.6rem;
+  border: 3px solid var(--mui-palette-brand-good);
+  border-radius: 4px;
+  color: var(--mui-palette-brand-good);
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  rotate: -11deg;
+}
 
-@media (min-width: 600px) { .slips { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 900px) { .field { padding-block: 5.5rem; } .slips { grid-template-columns: repeat(3, 1fr); gap: 1rem; } }
-@media (min-width: 1200px) { .slips { grid-template-columns: repeat(6, 1fr); } .slip { min-height: 13.5rem; } }
+@media (min-width: 600px) {
+  .slips {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 900px) {
+  .field {
+    padding-block: 5.5rem;
+  }
+  .slips {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+}
+@media (min-width: 1200px) {
+  .slips {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .slip {
+    min-height: 13.5rem;
+  }
+}
 /* Large screens: the words grow with the paper, as far as the height of the screen allows */
 @media (min-width: 1340px) {
-  .no { font-size: clamp(0.88rem, 0.7vw, 1rem); }
-  .name { font-size: clamp(1.15rem, min(1.26vw, 2.6svh), 1.75rem); }
-  .why, .sum { font-size: clamp(1rem, min(0.86vw, 1.8svh), 1.2rem); }
-  .sum b { font-size: clamp(1.1rem, min(1.2vw, 2.4svh), 1.7rem); }
+  .no {
+    font-size: clamp(0.88rem, 0.7vw, 1rem);
+  }
+  .name {
+    font-size: clamp(1.15rem, min(1.26vw, 2.6svh), 1.75rem);
+  }
+  .why,
+  .sum {
+    font-size: clamp(1rem, min(0.86vw, 1.8svh), 1.2rem);
+  }
+  .sum b {
+    font-size: clamp(1.1rem, min(1.2vw, 2.4svh), 1.7rem);
+  }
 }
 
 /* The scene, for wide screens and for upright phones and tablets. The conditions must match SCENE in FlightStage.tsx.
    --fly counts the slips that have been delivered. FlightStage.tsx places the bird; everything else follows from --fly here. */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  @media (min-width: 900px) and (min-height: 600px), (min-width: 340px) and (max-width: 899.95px) and (min-height: 500px) and (orientation: portrait) {
-    .field { --head: calc(4.375rem + 1px); --intro: 0rem; --step: 36svh; padding: 0; height: calc(100svh + var(--intro) + var(--length) * var(--step)); }
-    .stage { position: sticky; top: calc(var(--head) - var(--intro)); height: calc(100svh - var(--head) + var(--intro)); overflow: clip; }
-    .inside { position: relative; z-index: 1; height: 100%; display: grid; }
-    .inside > :first-child { margin-bottom: 0; }
+  @media (min-width: 900px) and (min-height: 600px),
+    (min-width: 340px) and (max-width: 899.95px) and (min-height: 500px) and (orientation: portrait) {
+    .field {
+      --head: calc(4.375rem + 1px);
+      --intro: 0rem;
+      --step: 36svh;
+      padding: 0;
+      height: calc(100svh + var(--intro) + var(--length) * var(--step));
+    }
+    .stage {
+      position: sticky;
+      top: calc(var(--head) - var(--intro));
+      height: calc(100svh - var(--head) + var(--intro));
+      overflow: clip;
+    }
+    .inside {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: grid;
+    }
+    .inside > :first-child {
+      margin-bottom: 0;
+    }
 
     /* An empty place waits for each slip, with its name on it. The slip rolls out from under the bird. */
-    .slips > li { border: 2px dashed rgba(183, 201, 210, 0.38); border-radius: 2px; animation: none; }
-    .slips > li::before { content: attr(data-name); grid-area: 1 / 1; padding: 0.7em 0.8em; color: #b7c9d2; font-weight: 700; line-height: 1.25; }
-    .slip { --out: clamp(0, (var(--fly, 0) - var(--i) - 0.62) / 0.3, 1); grid-area: 1 / 1; margin: -2px; min-height: 0; clip-path: inset(0 0 calc((1 - var(--out)) * 100%) 0); }
+    .slips > li {
+      border: 2px dashed rgba(183, 201, 210, 0.38);
+      border-radius: 2px;
+      animation: none;
+    }
+    .slips > li::before {
+      content: attr(data-name);
+      grid-area: 1 / 1;
+      padding: 0.7em 0.8em;
+      color: var(--mui-palette-brand-inkSoft);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .slip {
+      --out: clamp(0, (var(--fly, 0) - var(--i) - 0.62) / 0.3, 1);
+      grid-area: 1 / 1;
+      margin: -2px;
+      min-height: 0;
+      clip-path: inset(0 0 calc((1 - var(--out)) * 100%) 0);
+    }
     /* The amount lights up when it arrives, and fades when the bird takes it along */
-    .sum { --lit: clamp(0, min((var(--fly, 0) - var(--i) - 0.8) / 0.1, (var(--i) + 1.3 - var(--fly, 0)) / 0.25), 1); }
-    .slip:not(.paid) .sum > b { margin: -0.2em -0.4em; padding: 0.2em 0.4em; background: rgb(255 194 75 / var(--lit)); }
-    .stamp { --hit: clamp(0, (var(--fly, 0) - 5.95) / 0.16, 1); z-index: 1; opacity: var(--hit); scale: calc(2.4 - 1.4 * var(--hit)); }
+    .sum {
+      --lit: clamp(0, min((var(--fly, 0) - var(--i) - 0.8) / 0.1, (var(--i) + 1.3 - var(--fly, 0)) / 0.25), 1);
+    }
+    .slip:not(.paid) .sum > b {
+      margin: -0.2em -0.4em;
+      padding: 0.2em 0.4em;
+      background: rgb(255 194 75 / var(--lit));
+    }
+    .stamp {
+      --hit: clamp(0, (var(--fly, 0) - 5.95) / 0.16, 1);
+      z-index: 1;
+      opacity: var(--hit);
+      scale: calc(2.4 - 1.4 * var(--hit));
+    }
 
-    .trail { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: #ffc24b; }
-    .trail circle { r: 0.16rem; opacity: clamp(0, (var(--fly, 0) - var(--at)) * 30, 0.85); }
-    .carrier { display: block; position: absolute; z-index: 2; left: 0; top: 0; width: 0; height: 0; pointer-events: none; transform: translate(-20rem, 0); will-change: transform; }
-    .bird { position: absolute; left: calc(var(--size) / -2); bottom: calc(var(--size) * -0.14); width: var(--size); height: var(--size); perspective: 32.5rem; transform: rotate(var(--turn, 0deg)); scale: var(--side, 1) 1; transition: scale 0.25s; }
-    .bird img { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .bird :global(.bird__wing) { animation: none; transform: rotate3d(0.525, 0.851, 0, calc(var(--beat, 0) * -56deg)); }
-    .tag { position: absolute; left: 0; top: 0; padding: 0.1rem 0.5rem; translate: -50% calc((1 - var(--carry, 1)) * 2.5rem); border-radius: 2px; background: #ffc24b; color: #153a4c; font-weight: 800; font-size: var(--tag); font-variant-numeric: tabular-nums; white-space: nowrap; opacity: var(--carry, 1); box-shadow: 0 0.5rem 0.9rem -0.4rem rgba(6, 22, 31, 0.7); }
+    .trail {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      fill: var(--mui-palette-brand-gold);
+    }
+    .trail circle {
+      r: 0.16rem;
+      opacity: clamp(0, (var(--fly, 0) - var(--at)) * 30, 0.85);
+    }
+    .carrier {
+      display: block;
+      position: absolute;
+      z-index: 2;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+      transform: translate(-20rem, 0);
+      will-change: transform;
+    }
+    .bird {
+      position: absolute;
+      left: calc(var(--size) / -2);
+      bottom: calc(var(--size) * -0.14);
+      width: var(--size);
+      height: var(--size);
+      perspective: 32.5rem;
+      transform: rotate(var(--turn, 0deg));
+      scale: var(--side, 1) 1;
+      transition: scale 0.25s;
+    }
+    .bird img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .bird :global(.bird__wing) {
+      animation: none;
+      transform: rotate3d(0.525, 0.851, 0, calc(var(--beat, 0) * -56deg));
+    }
+    .tag {
+      position: absolute;
+      left: 0;
+      top: 0;
+      padding: 0.1rem 0.5rem;
+      translate: -50% calc((1 - var(--carry, 1)) * 2.5rem);
+      border-radius: 2px;
+      background: var(--mui-palette-brand-gold);
+      color: var(--mui-palette-brand-ink);
+      font-weight: 800;
+      font-size: var(--tag);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      opacity: var(--carry, 1);
+      box-shadow: 0 0.5rem 0.9rem -0.4rem rgba(6, 22, 31, 0.7);
+    }
   }
 
   /* Wide screens: one row under an open sky */
   @media (min-width: 900px) and (min-height: 600px) {
-    .field { --size: clamp(5.5rem, 15svh, 11rem); --tag: clamp(1.05rem, 2svh, 1.5rem); }
-    .inside { grid-template: auto minmax(0, 1fr) / 100%; padding-block: clamp(1.5rem, 6svh, 4.5rem) clamp(1.75rem, 8svh, 5rem); }
-    .slips { align-self: end; grid-template-columns: repeat(6, 1fr); gap: clamp(0.6rem, 1.2vw, 1.5rem); height: clamp(12.5rem, 33svh, 24rem); }
-    .slips > li::before { font-size: clamp(1rem, min(1.1vw, 2.3svh), 1.6rem); }
-    .stamp { right: 1rem; top: 47%; font-size: clamp(1.5rem, 1.6vw, 2.2rem); }
+    .field {
+      --size: clamp(5.5rem, 15svh, 11rem);
+      --tag: clamp(1.05rem, 2svh, 1.5rem);
+    }
+    .inside {
+      grid-template: auto minmax(0, 1fr) / 100%;
+      padding-block: clamp(1.5rem, 6svh, 4.5rem) clamp(1.75rem, 8svh, 5rem);
+    }
+    .slips {
+      align-self: end;
+      grid-template-columns: repeat(6, 1fr);
+      gap: clamp(0.6rem, 1.2vw, 1.5rem);
+      height: clamp(12.5rem, 33svh, 24rem);
+    }
+    .slips > li::before {
+      font-size: clamp(1rem, min(1.1vw, 2.3svh), 1.6rem);
+    }
+    .stamp {
+      right: 1rem;
+      top: 47%;
+      font-size: clamp(1.5rem, 1.6vw, 2.2rem);
+    }
   }
   /* Six narrow slips: the amount stands under its label */
-  @media (min-width: 900px) and (max-width: 1339.95px) and (min-height: 600px) { .slip { padding: 1rem 1rem 1.4rem; } .why { margin-bottom: 0.75rem; line-height: 1.4; } .sum { flex-direction: column; align-items: flex-start; padding-top: 0.5rem; line-height: 1.4; } }
-  @media (min-width: 900px) and (max-width: 1199.95px) and (min-height: 600px) { .slip { padding: 0.9rem 0.8rem 1.3rem; } .name { font-size: 1.02rem; } .why { font-size: 0.92rem; } }
+  @media (min-width: 900px) and (max-width: 1339.95px) and (min-height: 600px) {
+    .slip {
+      padding: 1rem 1rem 1.4rem;
+    }
+    .why {
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+    .sum {
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: 0.5rem;
+      line-height: 1.4;
+    }
+  }
+  @media (min-width: 900px) and (max-width: 1199.95px) and (min-height: 600px) {
+    .slip {
+      padding: 0.9rem 0.8rem 1.3rem;
+    }
+    .name {
+      font-size: 1.02rem;
+    }
+    .why {
+      font-size: 0.92rem;
+    }
+  }
 
   /* Upright phones and tablets: two by three, and the bird crosses from side to side. The heading scrolls away first. */
   @media (min-width: 340px) and (max-width: 899.95px) and (min-height: 500px) and (orientation: portrait) {
-    .field { --intro: 18rem; --step: 30svh; --size: 3.6rem; --tag: 0.875rem; }
-    .inside { grid-template: var(--intro) minmax(0, 1fr) / 100%; }
-    .inside > :first-child { align-self: end; padding-bottom: 1.5rem; }
-    .slips { grid-template: repeat(3, minmax(0, 1fr)) / 1fr 1fr; gap: 0.9rem 0.75rem; padding-block: 2.25rem 1rem; }
-    .slip { padding: 0.65rem 0.75rem 1rem; }
-    .no { font-size: 0.875rem; }
-    .name { margin-top: 0.1rem; font-size: 0.98rem; }
-    .why { margin-bottom: 0.4rem; font-size: 0.875rem; line-height: 1.35; }
-    .sum { padding-top: 0.45rem; font-size: 0.875rem; }
-    .sum b { font-size: 1rem; }
-    .stamp { right: 0.5rem; top: 0.5rem; font-size: 0.95rem; }
+    .field {
+      --intro: 18rem;
+      --step: 30svh;
+      --size: 3.6rem;
+      --tag: 0.875rem;
+    }
+    .inside {
+      grid-template: var(--intro) minmax(0, 1fr) / 100%;
+    }
+    .inside > :first-child {
+      align-self: end;
+      padding-bottom: 1.5rem;
+    }
+    .slips {
+      grid-template: repeat(3, minmax(0, 1fr)) / 1fr 1fr;
+      gap: 0.9rem 0.75rem;
+      padding-block: 2.25rem 1rem;
+    }
+    .slip {
+      padding: 0.65rem 0.75rem 1rem;
+    }
+    .no {
+      font-size: 0.875rem;
+    }
+    .name {
+      margin-top: 0.1rem;
+      font-size: 0.98rem;
+    }
+    .why {
+      margin-bottom: 0.4rem;
+      font-size: 0.875rem;
+      line-height: 1.35;
+    }
+    .sum {
+      padding-top: 0.45rem;
+      font-size: 0.875rem;
+    }
+    .sum b {
+      font-size: 1rem;
+    }
+    .stamp {
+      right: 0.5rem;
+      top: 0.5rem;
+      font-size: 0.95rem;
+    }
   }
-  @media (min-width: 340px) and (max-width: 899.95px) and (min-height: 500px) and (max-height: 639.95px) and (orientation: portrait) { .why { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } }
+  @media (min-width: 340px) and (max-width: 899.95px) and (min-height: 500px) and (max-height: 639.95px) and (orientation: portrait) {
+    .why {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
   @media (min-width: 600px) and (max-width: 899.95px) and (min-height: 700px) and (orientation: portrait) {
-    .field { --intro: 14rem; --size: 6rem; --tag: 1.05rem; }
-    .slips { gap: 1.5rem; padding-block: 3.5rem 2rem; }
-    .slip { padding: 1.25rem 1.4rem 1.6rem; }
-    .no { font-size: 0.95rem; }
-    .name { font-size: 1.4rem; }
-    .why, .sum { font-size: 1.05rem; }
-    .sum b { font-size: 1.3rem; }
+    .field {
+      --intro: 14rem;
+      --size: 6rem;
+      --tag: 1.05rem;
+    }
+    .slips {
+      gap: 1.5rem;
+      padding-block: 3.5rem 2rem;
+    }
+    .slip {
+      padding: 1.25rem 1.4rem 1.6rem;
+    }
+    .no {
+      font-size: 0.95rem;
+    }
+    .name {
+      font-size: 1.4rem;
+    }
+    .why,
+    .sum {
+      font-size: 1.05rem;
+    }
+    .sum b {
+      font-size: 1.3rem;
+    }
   }
 }

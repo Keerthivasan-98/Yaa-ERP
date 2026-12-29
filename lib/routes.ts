@@ -1,8 +1,8 @@
-import { modulePath, MODULES } from '@/content/modules';
 import { LEGAL } from '@/content/legal';
+import { modulePath, MODULES } from '@/content/modules';
 import { RESOURCES } from '@/content/nav';
 import { INDUSTRIES, POSTS } from '@/content/pages';
-import { TOOLS, toolPath } from '@/content/tools';
+import { toolPath, TOOLS } from '@/content/tools';
 
 /** Every page that should be indexed, for the sitemap and llms.txt. */
 export const ROUTES: { path: string; name: string; note: string; date?: string }[] = [
@@ -11,7 +11,11 @@ export const ROUTES: { path: string; name: string; note: string; date?: string }
   { path: '/sale-management', name: 'Sale Management', note: 'Suite for traders, retailers and distributors' },
   { path: '/client-management', name: 'Client Management', note: 'Suite for agencies and service businesses' },
   ...MODULES.map((m) => ({ path: modulePath(m), name: m.name, note: m.summary })),
-  { path: '/why-yaa-erp', name: 'Why YAA ERP', note: 'Comparison with other kinds of software, and when they suit better' },
+  {
+    path: '/why-yaa-erp',
+    name: 'Why YAA ERP',
+    note: 'Comparison with other kinds of software, and when they suit better',
+  },
   ...INDUSTRIES.map((i) => ({ path: `/industries/${i.slug}`, name: i.name, note: i.answer })),
   { path: '/pricing', name: 'Pricing', note: '7-day free trial; prices on request' },
   { path: '/resources', name: 'Resources', note: 'Free tools, message templates, checklists and GST help' },
@@ -19,5 +23,10 @@ export const ROUTES: { path: string; name: string; note: string; date?: string }
   ...TOOLS.map((t) => ({ path: toolPath(t.slug), name: t.name, note: t.summary })),
   ...POSTS.map((p) => ({ path: `/blog/${p.slug}`, name: p.title, note: p.description, date: p.date })),
   { path: '/demo', name: 'Book a demo', note: 'Request form' },
-  ...(LEGAL.approved ? [{ path: '/privacy', name: 'Privacy policy', note: 'What is collected, why and who sees it' }, { path: '/terms', name: 'Terms and conditions', note: 'The terms for the website and the software' }] : []),
+  ...(LEGAL.approved
+    ? [
+        { path: '/privacy', name: 'Privacy policy', note: 'What is collected, why and who sees it' },
+        { path: '/terms', name: 'Terms and conditions', note: 'The terms for the website and the software' },
+      ]
+    : []),
 ];

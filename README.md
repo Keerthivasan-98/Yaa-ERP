@@ -12,6 +12,31 @@ npm run build && npm start
 
 Copy `.env.example` to `.env.local` and fill in the site address, app address, Google Analytics ID and the address that receives form submissions. Restart (and rebuild for production) after changing it.
 
+## How the code is arranged
+
+| Folder | What goes in it |
+|---|---|
+| `app/` | One short file per page: its search title, and which sections it has in which order |
+| `content/` | Every word and sample figure. No layout |
+| `components/ui/` | Building blocks for any page: `Section`, `Heading`, `PageIntro`, `FaqList`, `CtaBand`, `Choice`, `Signs`, links and buttons |
+| `components/layout/` | What stands around every page: header, menus, footer, cookie notice |
+| `components/seo/` | Data for search engines, and the question each page answers |
+| `components/motion/` | `Reveal` and `Num` |
+| `components/illustrations/` | The sample screens, bills and charts |
+| `components/home/`, `modules/`, `features/`, `pricing/`, `company/`, `resources/`, `tools/`, `invoice/`, `guides/`, `trades/`, `enquiry/`, `legal/`, `not-found/` | Sections that belong to one part of the site |
+| `components/scenes/` | The two scroll scenes on the home page |
+| `hooks/` | Behaviour that several components share |
+| `lib/` | Sums, dates, text, site settings, colours. No components |
+
+Rules that keep it tidy:
+
+- One component per file, with the same name. Its stylesheet stands beside it (`Tally.tsx`, `Tally.module.css`) and nothing else uses it. The pictures of the trades share one more, `frame.module.css`.
+- Import the file itself, for example `@/components/ui/Section`. There are no index files, because they can pull unused code into a page.
+- Colours have names, in `lib/tokens.ts`: `COLOR.gold` in a component, `var(--mui-palette-brand-gold)` in a stylesheet.
+- Before writing something new, look in `components/ui/` and `hooks/`. A row of choices is `Choice`, an arrow on a card is `GoArrow`, a list without bullets is `LIST` from `lib/styles.ts`, a date is `longDate`.
+- Anything a visitor can play with reports itself once: `const [report] = useToolUse('name')`.
+- `npm run format` lays the code out the same way everywhere, and `npm run check` finds type errors, unused code and files that are not formatted.
+
 ## Where things are
 
 | To change | Edit |
@@ -30,23 +55,28 @@ Copy `.env.example` to `.env.local` and fill in the site address, app address, G
 | Free tools: forms | `components/tools/` |
 | WhatsApp messages in English, Tamil and Hindi | `content/messages.ts` |
 | Problem picker, checklists, invoice format, trial plan, questions to ask first | `content/resources.ts` |
+| Words of the two suite pages | `content/suites.ts` |
+| Sample screens beside the headings, and in the days told in moments | `content/samples.ts` |
 | Name, email, page title and description format | `lib/site.ts` |
-| Colours, type, corners | `lib/theme.ts` |
-| Product illustrations | `components/visuals.tsx` |
+| Colours | `lib/tokens.ts` |
+| Type, corners | `lib/theme.ts` |
+| How the sample screens are drawn | `components/illustrations/` |
 | Sitemap and llms.txt entries | `lib/routes.ts`; the date is `UPDATED` in `lib/site.ts` |
 | "A working day" stories, suite questions | `content/pages.ts` |
-| Before/after, steps and examples layout | `components/story.tsx` |
-| Blocks for Pricing, Contact, About and Why | `components/company.tsx` |
-| Blocks for the Resources pages | `components/resources.tsx`, `components/desk.tsx` |
+| Before/after, examples and the other blocks of a module page | `components/modules/` |
+| Blocks for Contact, About and Why | `components/company/` |
+| Blocks for the Resources pages | `components/resources/` |
 
-A new entry in `MODULES`, `INDUSTRIES` or `POSTS` creates its page and sitemap entry. So does one in `TOOLS`, but it also needs a form in `components/tools/`, listed under `FORMS` in `app/tools/[tool]/page.tsx`. A new message or checklist only needs its entry. All sample figures belong to one made-up business and agree with each other: if you change one, search `content/` for the old figure. A new module under "platform" also needs its own folder in `app/`, like `app/ai-copilot`.
+A new entry in `MODULES`, `INDUSTRIES` or `POSTS` creates its page and sitemap entry. So does one in `TOOLS`, but it also needs a form in `components/tools/`, listed under `FORMS` in `components/tools/forms.ts`. A new message or checklist only needs its entry. All sample figures belong to one made-up business and agree with each other: if you change one, search `content/` for the old figure. A new module under "platform" also needs its own folder in `app/`, copied from `app/ai-copilot`.
 
 ## Search and analytics
+
+[docs/SEO.md](docs/SEO.md) has the search phrase and question for every page, and the steps for Search Console and Google Analytics.
 
 - `/llms.txt` lists the pages; `/llms-full.txt` has the full text for AI answer engines. Both are made from `content/`.
 - Set `GOOGLE_SITE_VERIFICATION` for Search Console, then submit `/sitemap.xml` there.
 - The demo page (`/demo`) turns what a visitor ticks into a plan. The choices are `DEMO_TOPICS` in `content/pages.ts`, and are sent with the enquiry as `topics`.
-- GA4 events: `cta_click`, `start_trial_click`, `book_demo_click`, `generate_lead` (with `form_id`), `module_view`, `faq_expand`, `quick_answer` (an answer shown while someone writes to us), `template_copy` and `checklist_print`. Nothing a visitor types is sent. Mark `generate_lead` and `start_trial_click` as key events.
+- GA4 events: `cta_click`, `start_trial_click`, `book_demo_click`, `generate_lead` (with `form_id`), `module_view`, `faq_expand`, `quick_answer` (an answer shown while someone writes to us), `template_copy`, `checklist_print`, `section_view` (with `section`, the heading someone scrolled to) and `email_click`. Nothing a visitor types is sent. Mark `generate_lead` and `start_trial_click` as key events.
 - `tool_use` is sent once per visit to a page, when someone starts to use something on it. Its `tool` is one of these:
   - Look-up boxes: `find-an-answer`, `find-a-term`, `find-a-feature`, `page-not-found`
   - Free tools: `gst-calculator`, `gstin-checker`, `cash-counter`, `discount-calculator`, `reorder-level`, `late-payment-cost`, `invoice-rules`, `invoice-number`, `turnover-line`
@@ -62,39 +92,45 @@ Search for `TODO(client)`: prices, privacy policy, terms and the AI crawler deci
 
 ## When GST rules change
 
-- Rates offered in the calculator: `components/tools/GstCalculator.tsx`. Rates in the ready reckoner: `TABLES` in `app/tools/[tool]/page.tsx`.
-- Invoice rules: `INVOICE_PARTS` in `content/resources.ts` and `components/tools/InvoiceRules.tsx`. After checking them against the CGST Rules, change `INVOICE_CHECKED`, the date shown on the page.
+- Rates offered in the calculator: `components/tools/GstCalculator.tsx`. Rates in the ready reckoner: `TABLES` in `components/tools/tables.tsx`.
+- Invoice rules: `INVOICE_PARTS` in `content/resources.ts` and `components/invoice/InvoiceRules.tsx`. After checking them against the CGST Rules, change `INVOICE_CHECKED`, the date shown on the page.
 - The guides and answers mention rates too. Search `content/` for the old figure.
 
 ## Look-up boxes
 
-The boxes at the top of Common questions, GST and billing terms, and All features (`components/Finder.tsx`) search the answers already on the site. If people type a word that finds nothing useful, add it to `ALSO` in `app/faq/page.tsx`, or in `content/features.ts` for All features.
+The boxes at the top of Common questions, GST and billing terms, and All features (`components/ui/Finder.tsx`) search the answers already on the site. If people type a word that finds nothing useful, add it to `ALSO` in `app/faq/page.tsx`, or in `content/features.ts` for All features.
 
 ## All features
 
-The fifteen tiles (`components/PartBook.tsx`) come from `content/modules.ts`, and the three marked for each business from `modules` in `INDUSTRIES`. The balances that move (`components/OneEntry.tsx`) are `BALANCES` and `ENTRIES` in `content/features.ts`. If you change a price there, change every amount that depends on it, and the note. When the app learns one of the jobs in `NOT_YET`, take it out.
+The fifteen tiles (`components/features/PartBook.tsx`) come from `content/modules.ts`, and the three marked for each business from `modules` in `INDUSTRIES`. The balances that move (`components/features/OneEntry.tsx`) are `BALANCES` and `ENTRIES` in `content/features.ts`. If you change a price there, change every amount that depends on it, and the note. When the app learns one of the jobs in `NOT_YET`, take it out. Each job there says how far the app goes (`ours`) and what the visitor does next (`yours`).
 
 ## Ticks
 
-Ticks on the checklists, the trial plan and the buying questions are kept in the visitor’s browser (`lib/ticks.ts`). The opening and closing lists start clean each day. “Start again” turns into “Undo” until something else is ticked.
+Ticks on the checklists, the trial plan and the buying questions are kept in the visitor’s browser (`hooks/useTicks.ts`). The opening and closing lists start clean each day. “Start again” turns into “Undo” until something else is ticked.
 
 ## Text sizes and screens
 
 - Everything is in `rem`, and one line at the top of `app/globals.css` scales the root: 16px up to 1280px wide, 18px at 1920, 20px at 2560, 24px at 3840. Heading sizes are in `lib/theme.ts`.
 - No text is smaller than 0.875rem (14px), also inside pictures.
 - A block that can stand in a wide or a narrow column follows its own width, not the screen’s (`container-type: inline-size` with `@container`): the sample bill, the numbered steps, the floor plan, the app window.
-- A heading beside a picture or a form uses `H1_BESIDE` from `components/ui.tsx`. Text that contains “e-way” or “GSTR-1” goes through `whole()`, and questions and headings through `title()`, both in `lib/text.ts`, so nothing breaks at the hyphen or ends a line with “a”.
+- A heading beside a picture or a form uses `H1_BESIDE` from `components/ui/Headline.tsx`. Text that contains “e-way” or “GSTR-1” goes through `whole()`, and questions and headings through `title()`, both in `lib/text.ts`, so nothing breaks at the hyphen or ends a line with “a”.
 - `Archivo Fallback` in `app/globals.css` is what bold text looks like until the font arrives. If you change the font, measure and change its `size-adjust` too, or headings will jump while the page loads.
+
+## Speed
+
+- On a first visit, sections below the screen (`.later` in `app/globals.css`) are not laid out until the visitor comes near or the browser is idle (`components/layout/Wake.tsx`). Don’t measure something inside them while the page starts, for example with `getBoundingClientRect`: that lays them all out at once.
+- The scroll scenes fetch GSAP at the first sign of the visitor, and the phone menu (`components/layout/MobileMenu.tsx`) is fetched when someone reaches for its button.
+- Don’t format dates or numbers with `toLocaleString` at the top of a file that the browser loads. Starting the formatter is slow on phones.
 
 ## Motion
 
 The HTML from the server always has the final content, and visitors who ask their device for less motion see everything still.
 
-- `components/motion.tsx`: wrap a group of cards in `<Reveal>` and its children rise in as they are scrolled to. Wrap a figure in `<Num>` and it counts up once.
-- `components/scenes/`: the shop day and the flying bird on the home page follow the scroll bar. `useScene.ts` fetches GSAP only when a visitor comes near a scene. On low or narrow windows, and with less motion, they are plain cards. The conditions in `SCENE` and in the CSS must match.
-- `components/trades/`: the pictures at the top of the four industry pages play by themselves until someone touches them (`usePlay.ts`).
-- `components/PageTurn.tsx`: pages slide in under the header, drawn by the browser.
-- Rows of buttons are real radio buttons with the class `pick`. The gold marker that glides to the choice is in `app/globals.css`.
+- `components/motion/`: wrap a group of cards in `<Reveal>` and its children rise in as they are scrolled to. Wrap a figure in `<Num>` and it counts up once.
+- `components/scenes/`: the shop day and the flying bird on the home page follow the scroll bar. `hooks/useScene.ts` fetches GSAP only when a visitor comes near a scene. On low or narrow windows, and with less motion, they are plain cards. The conditions in `SCENE` and in the CSS must match.
+- `components/trades/`: the pictures at the top of the four industry pages play by themselves until someone touches them (`hooks/usePlay.ts`).
+- `components/layout/PageTurn.tsx`: pages slide in under the header, drawn by the browser.
+- Rows of buttons are real radio buttons (`components/ui/Choice.tsx`). The gold marker that glides to the choice is in `app/globals.css`.
 - Installed but not used yet: `motion`, `lottie-react`, `recharts`, `react-countup`, `sonner`, `class-variance-authority`, `tailwind-merge`. They add nothing to the pages until something imports them.
 
 # Yaa-ERP

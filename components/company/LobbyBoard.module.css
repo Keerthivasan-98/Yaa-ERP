@@ -1,0 +1,56 @@
+.board h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+/* The board in the lobby */
+.board {
+  padding: 1.5rem 1.25rem 0.75rem;
+  border-radius: 6px;
+  background: var(--mui-palette-brand-ink);
+  color: #fff;
+}
+.board ul {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+}
+.board li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0.6rem;
+  margin: 0 -0.6rem;
+  border-top: 1px solid rgba(183, 201, 210, 0.25);
+}
+.board li:hover {
+  transform: none;
+  box-shadow: none;
+}
+.board a {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.board small {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.96rem;
+  color: var(--mui-palette-brand-inkSoft);
+}
+.board svg {
+  color: var(--mui-palette-brand-gold);
+}
+
+@media (min-width: 600px) {
+  .board {
+    padding: 2.25rem;
+  }
+  .board {
+    padding-bottom: 1.25rem;
+  }
+}

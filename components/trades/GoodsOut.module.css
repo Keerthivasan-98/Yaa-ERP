@@ -1,0 +1,143 @@
+/* Wholesale: goods out, money back */
+.trip {
+  padding-bottom: 1.1rem;
+}
+.trip > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.away > g {
+  animation: away 0.85s cubic-bezier(0.3, 0.8, 0.4, 1) backwards;
+}
+.home > g {
+  animation: home 0.85s cubic-bezier(0.3, 0.8, 0.4, 1) backwards;
+}
+@keyframes away {
+  from {
+    transform: translateX(-170px);
+  }
+}
+@keyframes home {
+  from {
+    transform: translateX(170px);
+  }
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  margin: 1.1rem 1.1rem 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--mui-palette-brand-inkRaised);
+  min-width: 0;
+}
+.days label {
+  position: relative;
+  display: block;
+}
+.days span {
+  padding-inline: 0.25rem !important;
+}
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin: 0.75rem 1.1rem 0;
+  padding: 0.85rem 1rem;
+  border-radius: 2px;
+  background: #fff;
+  color: var(--mui-palette-brand-text);
+}
+.note b {
+  display: block;
+  color: var(--mui-palette-brand-ink);
+  font-weight: 800;
+}
+.note span {
+  display: block;
+  line-height: 1.4;
+  min-height: 1.4em;
+}
+.note strong {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.stack {
+  display: flex;
+  gap: 2px;
+  height: 1.6rem;
+  margin: 1.1rem 1.1rem 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--mui-palette-brand-inkDark);
+}
+.stack i {
+  transition: width 0.7s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.sent {
+  background: repeating-linear-gradient(-45deg, var(--mui-palette-brand-sky) 0 6px, #b7d3e0 6px 12px);
+}
+.billed {
+  background: #fff;
+}
+.back {
+  background: var(--mui-palette-brand-gold);
+}
+.sums {
+  display: grid;
+  margin: 0.6rem 1.1rem 0 !important;
+}
+.sums > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+}
+.sums dt {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.sums dt i {
+  flex-shrink: 0;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 3px;
+}
+.sums dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+@container (min-width: 31rem) {
+  .trip {
+    padding-bottom: 1.5rem;
+  }
+  .days {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .days,
+  .note,
+  .stack {
+    margin-inline: 1.5rem;
+  }
+  .sums {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    margin-inline: 1.5rem !important;
+  }
+  .sums > div {
+    display: block;
+  }
+  .sums dd {
+    padding-left: 1.5rem;
+    font-size: 1.2rem;
+  }
+}

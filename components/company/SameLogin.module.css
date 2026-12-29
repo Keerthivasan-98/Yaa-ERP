@@ -1,0 +1,212 @@
+/* The window follows its own width: the menu lies on top, and stands on the left once there is room. */
+.figure {
+  margin: 0;
+  container-type: inline-size;
+}
+.figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--mui-palette-brand-caption);
+}
+.app {
+  display: grid;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 1.5rem 2.75rem -1.5rem rgba(14, 42, 56, 0.55),
+    0 0 0 1px var(--mui-palette-brand-lineCool);
+}
+.bar {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0.9rem;
+  background: var(--mui-palette-brand-ink);
+  color: #fff;
+}
+.bar fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.2rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--mui-palette-brand-inkDark);
+}
+.bar label {
+  position: relative;
+}
+.bar label span {
+  padding-inline: 0.4rem;
+}
+/* Both menus share one place, and so do both screens */
+.menus,
+.main {
+  display: grid;
+}
+.menus > *,
+.main > * {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  min-width: 0;
+}
+.menus > .on,
+.main > .on {
+  visibility: visible;
+}
+.menus ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 0.3rem;
+}
+.menus li {
+  padding: 0.35rem 0.65rem;
+  border-radius: 4px;
+  background: rgba(183, 201, 210, 0.12);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.menus .on li {
+  animation: slide 0.35s cubic-bezier(0.33, 1, 0.68, 1) backwards;
+}
+.menus .on li:nth-child(2) {
+  animation-delay: 30ms;
+}
+.menus .on li:nth-child(3) {
+  animation-delay: 60ms;
+}
+.menus .on li:nth-child(4) {
+  animation-delay: 90ms;
+}
+.menus .on li:nth-child(5) {
+  animation-delay: 120ms;
+}
+.menus .on li:nth-child(6) {
+  animation-delay: 150ms;
+}
+.menus .on li:nth-child(7) {
+  animation-delay: 180ms;
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(-0.6rem);
+  }
+}
+.menus .here {
+  background: var(--mui-palette-brand-inkRaised);
+  box-shadow: inset 3px 0 var(--mui-palette-brand-gold);
+}
+.who {
+  display: none;
+}
+.main {
+  padding: 1.15rem;
+}
+.main > .on {
+  animation: screen 0.35s ease-out;
+}
+@keyframes screen {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+.main li {
+  padding-inline: 0.15rem;
+}
+.main h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.main > :not(.on) * {
+  animation: none !important;
+}
+
+@container (min-width: 23.5rem) {
+  .app {
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+  }
+  .bar {
+    grid-template-rows: auto 1fr auto;
+  }
+  .bar label span {
+    font-size: 0.92rem;
+  }
+  .menus ul {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.15rem;
+  }
+  .menus li {
+    background: none;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.96rem;
+  }
+  .menus .here {
+    background: var(--mui-palette-brand-inkRaised);
+  }
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(183, 201, 210, 0.25);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .who b {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: var(--mui-palette-brand-gold);
+    color: var(--mui-palette-brand-ink);
+    font-weight: 800;
+  }
+  .who small {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--mui-palette-brand-inkSoft);
+  }
+}
+@container (min-width: 30rem) {
+  .app {
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+  }
+  .main {
+    padding: 1.35rem;
+  }
+}
+@container (min-width: 35rem) {
+  .app {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+  .bar {
+    padding: 1.1rem;
+  }
+  .main {
+    padding: 1.75rem;
+  }
+  .main h2 {
+    font-size: 1.4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menus .on li,
+  .main > .on {
+    animation: none;
+  }
+}

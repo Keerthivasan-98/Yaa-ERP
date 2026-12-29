@@ -1,0 +1,243 @@
+/* Words on the left, the chat on the right with the questions where you would type. All answers share one cell, so the chat keeps its size. */
+.ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.questions {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--mui-palette-brand-tint);
+}
+.questions button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.55rem 0.9rem;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--mui-palette-brand-ink);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+.questions button svg {
+  color: var(--mui-palette-brand-steel);
+  flex-shrink: 0;
+}
+.questions button:hover {
+  border-color: var(--mui-palette-brand-steel);
+}
+.questions button[aria-pressed='true'] {
+  background: var(--mui-palette-brand-gold);
+  border-color: var(--mui-palette-brand-gold);
+  color: var(--mui-palette-brand-ink);
+}
+.questions button[aria-pressed='true'] svg {
+  color: var(--mui-palette-brand-ink);
+}
+
+.chat {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+  color: var(--mui-palette-brand-text);
+  scroll-margin-block: 5rem;
+}
+.bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1.25rem;
+  background: var(--mui-palette-brand-inkDark);
+  color: #fff;
+}
+.bar span {
+  font-size: 0.875rem;
+  color: var(--mui-palette-brand-inkSoft);
+}
+.room {
+  flex: 1;
+  display: grid;
+  padding: 1.25rem;
+}
+.turn {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* A short answer stands close to the questions, as the last message in a chat does */
+  justify-content: flex-end;
+  gap: 0.8rem;
+}
+.turn.on {
+  visibility: visible;
+}
+.mine,
+.answer {
+  max-width: min(100%, 30rem);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+.mine {
+  align-self: flex-end;
+  margin: 0;
+  background: var(--mui-palette-brand-ink);
+  color: #fff;
+}
+.reply {
+  position: relative;
+  width: 100%;
+}
+.answer {
+  width: 100%;
+  background: var(--mui-palette-brand-panel);
+}
+.dots {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: 0.35rem;
+  padding: 1.05rem 1rem;
+  border-radius: 6px;
+  background: var(--mui-palette-brand-panel);
+  opacity: 0;
+}
+.dots i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--mui-palette-brand-steel);
+}
+.offer button,
+.card button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--mui-palette-brand-ink);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--mui-palette-brand-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.offer button:hover,
+.card button:hover {
+  background: var(--mui-palette-brand-goldSoft);
+}
+.card {
+  width: 100%;
+  max-width: 30rem;
+  padding: 1rem;
+  border: 2px solid var(--mui-palette-brand-gold);
+  border-radius: 6px;
+  line-height: 1.5;
+}
+.card[data-state='stopped'] {
+  border-color: var(--mui-palette-brand-lineStrong);
+}
+.card p {
+  margin: 0.35rem 0 0;
+}
+.card p:first-child {
+  margin: 0;
+}
+.card div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.card button:first-child {
+  background: var(--mui-palette-brand-ink);
+  color: #fff;
+}
+
+/* The question lands, three dots think, then the answer arrives */
+.play .mine {
+  animation: pop 0.25s ease-out backwards;
+}
+.play .dots {
+  animation: dots 0.6s 0.2s linear;
+}
+.play .dots i {
+  animation: bob 0.4s ease-in-out infinite alternate;
+}
+.play .dots i:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.play .dots i:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.play .answer {
+  animation: pop 0.3s 0.8s ease-out backwards;
+}
+.play .offer {
+  animation: pop 0.3s 1.15s ease-out backwards;
+}
+.card {
+  animation: pop 0.25s ease-out backwards;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+@keyframes dots {
+  0%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes bob {
+  to {
+    transform: translateY(-0.25rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play *,
+  .card {
+    animation: none !important;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899.95px), (min-width: 1200px) {
+  .questions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .questions button:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 900px) {
+  .ask {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: center;
+    column-gap: clamp(2rem, 5vw, 7rem);
+  }
+  .questions {
+    padding: 1.25rem 1.75rem 1.75rem;
+  }
+  .room {
+    padding: 1.75rem;
+  }
+}

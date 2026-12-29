@@ -1,10 +1,6 @@
-import { ModulePage } from '@/components/ModulePage';
-import { findModule, modulePath } from '@/content/modules';
-import { pageMeta } from '@/lib/site';
+import { singleModule } from '@/components/modules/moduleRoute';
 
-const m = findModule('ai-copilot');
-export const metadata = pageMeta(m.metaTitle, m.metaDescription, modulePath(m));
+const route = singleModule('ai-copilot');
 
-export default function Page() {
-  return <ModulePage m={m} />;
-}
+export const metadata = route.metadata;
+export default route.Page;

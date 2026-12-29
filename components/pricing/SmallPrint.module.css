@@ -1,0 +1,176 @@
+/* A quotation with its small print marked. Phones: the question stands under its line. From 900px it stands in the margin. */
+.quote {
+  margin: 0;
+}
+.quote ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.quote li {
+  display: grid;
+  min-width: 0;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 1.5rem;
+  padding: 1.5rem 1.25rem 1rem;
+  border-radius: 2px 2px 0 0;
+  background: #fff;
+  border-bottom: 2.5px solid var(--mui-palette-brand-ink);
+}
+.head b {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--mui-palette-brand-ink);
+}
+.head span {
+  color: var(--mui-palette-brand-textSoft);
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem 0.6rem;
+  background: #fff;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+.line span {
+  flex-shrink: 0;
+  color: var(--mui-palette-brand-textSoft);
+  font-variant-numeric: tabular-nums;
+}
+.line mark {
+  color: inherit;
+  background: linear-gradient(#ffd98f, #ffd98f) no-repeat 0 60% / 100% 78%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.3em;
+  margin-left: -0.3em;
+  animation: ink 0.6s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--n, 0) * 80ms + 0.35s) backwards;
+}
+@keyframes ink {
+  from {
+    background-size: 0% 78%;
+  }
+}
+.note {
+  position: relative;
+  padding: 0 1.25rem 1.1rem 2.1rem;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  color: var(--mui-palette-brand-textSoft);
+  line-height: 1.5;
+}
+.note::before {
+  content: '';
+  position: absolute;
+  left: 1.25rem;
+  top: 0.2rem;
+  bottom: 1.2rem;
+  width: 4px;
+  background: var(--mui-palette-brand-gold);
+}
+.note b {
+  display: block;
+  color: var(--mui-palette-brand-ink);
+  font-size: 1.12rem;
+}
+.quote li:last-child .note {
+  border-bottom: 0;
+}
+.quote figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  color: var(--mui-palette-brand-note);
+}
+
+@media (min-width: 600px) {
+  .head,
+  .line {
+    padding-inline: 2rem;
+  }
+  .note {
+    padding-inline: 2.85rem 2rem;
+  }
+  .note::before {
+    left: 2rem;
+  }
+}
+@media (min-width: 900px) {
+  .quote {
+    --margin: minmax(0, 1fr);
+  }
+  .head {
+    width: calc(55% + 1px);
+  }
+  .quote li {
+    grid-template-columns: 55% minmax(0, 1fr);
+  }
+  .line {
+    align-items: center;
+    padding-block: 1.35rem;
+    border-bottom: 1px solid #ddd;
+    font-size: 1.15rem;
+  }
+  .quote li:last-child .line {
+    border-bottom: 0;
+  }
+  .note {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 45rem;
+    padding: 0.9rem 0 0.9rem 5.5rem;
+    border: 0;
+    background: none;
+    animation: aside 0.5s cubic-bezier(0.33, 1, 0.68, 1) calc(var(--n, 0) * 80ms + 0.75s) backwards;
+  }
+  .note::before {
+    left: 0;
+    top: 50%;
+    bottom: auto;
+    width: 4.25rem;
+    height: 3px;
+  }
+  .note::after {
+    content: '';
+    position: absolute;
+    left: 4rem;
+    top: calc(50% - 0.3rem + 1.5px);
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--mui-palette-brand-gold);
+  }
+}
+@keyframes aside {
+  from {
+    opacity: 0;
+    transform: translateX(-1rem);
+  }
+}
+@media (min-width: 1536px) {
+  .line {
+    font-size: 1.25rem;
+  }
+  .note b {
+    font-size: 1.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .line mark,
+  .note {
+    animation: none;
+  }
+}

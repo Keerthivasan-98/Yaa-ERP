@@ -1,0 +1,111 @@
+/* The five crore line */
+.crore {
+  display: grid;
+  gap: 2rem;
+}
+.crore label {
+  display: block;
+  margin-top: 1.75rem;
+  font-weight: 600;
+  color: var(--mui-palette-brand-inkSoft);
+}
+.crore output {
+  display: block;
+  font-size: clamp(2.6rem, 1.6rem + 3.4vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  transition: color 0.25s;
+}
+.crore output.past {
+  color: var(--mui-palette-brand-gold);
+}
+.rule {
+  position: relative;
+  margin: 0.75rem 1.4rem 0;
+}
+.marks {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: 1.6rem;
+  margin: 0 -1.4rem;
+  font-size: 0.94rem;
+  color: var(--mui-palette-brand-inkSoft);
+}
+.marks b {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--mui-palette-brand-gold);
+}
+.marks b::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 1.5px);
+  bottom: calc(100% + 0.15rem);
+  width: 3px;
+  height: 2.4rem;
+  background: var(--mui-palette-brand-gold);
+}
+.answers {
+  display: grid;
+}
+.answer {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+  padding: clamp(1.25rem, 2.4vw, 2.5rem);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--mui-palette-brand-text);
+}
+.answer.on {
+  visibility: visible;
+}
+.answer.on > * {
+  animation: come 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.answer h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.answer p {
+  max-width: 40rem;
+  margin: 0.9rem 0 0;
+  line-height: 1.55;
+}
+.answer p:nth-last-child(2) {
+  margin-bottom: 1.25rem;
+}
+.answer p:last-child {
+  max-width: none;
+  margin-top: auto;
+  padding: 0.8rem 1rem;
+  border-radius: 4px;
+  background: var(--mui-palette-brand-goldSoft);
+  font-weight: 600;
+}
+@keyframes come {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+@media (min-width: 900px) {
+  .crore {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(2.5rem, 5vw, 7rem);
+    align-items: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .answer.on > * {
+    animation: none;
+  }
+}

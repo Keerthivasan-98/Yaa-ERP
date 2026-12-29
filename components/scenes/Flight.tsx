@@ -1,8 +1,8 @@
 import clsx from 'clsx';
+import { BirdParts } from '@/components/illustrations/Bird';
+import { Reveal } from '@/components/motion/Reveal';
+import { Heading } from '@/components/ui/Heading';
 import { FLOW } from '@/content/pages';
-import { Reveal } from '../motion';
-import { Heading } from '../ui';
-import { BirdParts } from '../visuals';
 import { FlightStage } from './FlightStage';
 import s from './Flight.module.css';
 
@@ -19,9 +19,16 @@ export const Flight = ({ title, text }: { title: string; text: string }) => (
               <span className={s.no}>{no}</span>
               <b className={s.name}>{name}</b>
               <span className={s.why}>{why}</span>
-              <span className={s.sum}><span>{paid ? 'Received' : 'Total'}</span><b>₹12,980</b></span>
+              <span className={s.sum}>
+                <span>{paid ? 'Received' : 'Total'}</span>
+                <b>₹12,980</b>
+              </span>
             </div>
-            {name === 'Tax invoice' ? <span className={s.stamp} aria-hidden>Paid</span> : null}
+            {name === 'Tax invoice' ? (
+              <span className={s.stamp} aria-hidden>
+                Paid
+              </span>
+            ) : null}
           </li>
         );
       })}

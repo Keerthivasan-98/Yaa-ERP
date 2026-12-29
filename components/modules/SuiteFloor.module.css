@@ -1,0 +1,15 @@
+/* A part of the app in a room. In a narrow one the words get the whole width, under the icon. */
+.part {
+  container-type: inline-size;
+  min-width: 0;
+}
+@container (max-width: 17.5rem) {
+  .card {
+    align-content: start;
+  }
+  .what {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 0.75rem;
+  }
+}

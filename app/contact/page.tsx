@@ -1,13 +1,21 @@
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import { LobbyBoard, SupportSlip } from '@/components/company';
-import { ContactDesk } from '@/components/ContactDesk';
-import { Breadcrumbs, FaqList, H1_BESIDE, Headline, Section } from '@/components/ui';
+import { ContactDesk } from '@/components/company/ContactDesk';
+import { LobbyBoard } from '@/components/company/LobbyBoard';
+import { SupportSlip } from '@/components/company/SupportSlip';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { FaqList } from '@/components/ui/FaqList';
+import { H1_BESIDE, Headline } from '@/components/ui/Headline';
+import { Section } from '@/components/ui/Section';
 import { CONTACT_TOPICS, QUICK_ANSWERS } from '@/content/company';
 import { pageMeta } from '@/lib/site';
 
-export const metadata = pageMeta('Contact Sales and Support', 'Ask the YAA ERP team about prices, setup or whether it fits the way you work. Send a message, or write to us by email.', '/contact');
+export const metadata = pageMeta(
+  'Contact Sales and Support',
+  'Ask the YAA ERP team about prices, setup or whether it fits the way you work. Send a message, or write to us by email.',
+  '/contact',
+);
 
 export default function Page() {
   return (
@@ -16,15 +24,35 @@ export default function Page() {
         <Container>
           <Breadcrumbs trail={[{ name: 'Contact' }]} />
           <ContactDesk topics={CONTACT_TOPICS} answers={QUICK_ANSWERS}>
-            <Typography variant="h1" sx={H1_BESIDE}><Headline text="Tell us how you work." marked="We’ll tell you if it fits." /></Typography>
-            <Typography sx={{ mt: 2.5, color: 'text.secondary', maxWidth: '36rem' }}>Ask about prices, setup or a feature you need. If YAA ERP doesn’t do it, we’ll say so.</Typography>
+            <Typography variant="h1" sx={H1_BESIDE}>
+              <Headline text="Tell us how you work." marked="We’ll tell you if it fits." />
+            </Typography>
+            <Typography sx={{ mt: 2.5, color: 'text.secondary', maxWidth: '36rem' }}>
+              Ask about prices, setup or a feature you need. If YAA ERP doesn’t do it, we’ll say so.
+            </Typography>
           </ContactDesk>
         </Container>
       </Box>
       <Section tone="white">
-        <Box sx={{ display: 'grid', gridTemplateColumns: { md: '1fr 1fr' }, gap: { xs: 2, lg: 3 }, '& > *': { minWidth: 0 } }}><SupportSlip /><LobbyBoard /></Box>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { md: '1fr 1fr' },
+            gap: { xs: 2, lg: 3 },
+            '& > *': { minWidth: 0 },
+          }}
+        >
+          <SupportSlip />
+          <LobbyBoard />
+        </Box>
       </Section>
-      <Section><FaqList title="Answers you can have now" items={QUICK_ANSWERS.map(({ q, a }) => ({ q, a }))} note="Type one of these questions into the form above, and the answer appears before you send it." /></Section>
+      <Section>
+        <FaqList
+          title="Answers you can have now"
+          items={QUICK_ANSWERS.map(({ q, a }) => ({ q, a }))}
+          note="Type one of these questions into the form above, and the answer appears before you send it."
+        />
+      </Section>
     </>
   );
 }

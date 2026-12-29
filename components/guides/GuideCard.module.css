@@ -1,0 +1,97 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--mui-palette-brand-lineCool);
+  border-radius: 6px;
+  background-color: #fff;
+  overflow: hidden;
+}
+/* The top of the sample picture looks out over the edge */
+.peek {
+  height: 11.5rem;
+  padding: 1.25rem 1.25rem 0;
+  background: var(--mui-palette-brand-ink);
+  overflow: hidden;
+  user-select: none;
+}
+.peek > * {
+  max-width: 24rem;
+  margin-inline: auto;
+  transition: transform 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+}
+@media (hover: hover) {
+  .card:hover .peek > * {
+    transform: translateY(-0.6rem);
+  }
+}
+.words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.35rem 1.35rem 1.1rem;
+}
+.words :is(h2, h3) {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.12rem + 0.5vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.words p {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0.75rem 0 1rem;
+  line-height: 1.55;
+  color: var(--mui-palette-brand-textSoft);
+}
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid #ddd;
+  color: var(--mui-palette-brand-note);
+  font-weight: 600;
+}
+.foot svg {
+  color: var(--mui-palette-brand-ink);
+}
+@media (min-width: 900px) {
+  .lead {
+    grid-column: 1 / -1;
+    flex-direction: row-reverse;
+  }
+  .lead .peek {
+    flex: 1.15;
+    height: auto;
+    min-height: 21rem;
+    display: grid;
+    align-items: center;
+    padding: 2.5rem;
+  }
+  .lead .peek > * {
+    width: 100%;
+    max-width: 30rem;
+  }
+  .lead .words {
+    flex: 1;
+    padding: clamp(2rem, 3.2vw, 4rem);
+  }
+  .lead .words :is(h2, h3) {
+    font-size: clamp(1.6rem, 1rem + 1.8vw, 3rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+  .lead .words p {
+    font-size: 1.15rem;
+    margin-block: 1.25rem;
+    -webkit-line-clamp: 6;
+  }
+}

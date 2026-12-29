@@ -1,0 +1,111 @@
+.copies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* A carbon bill book */
+.copies {
+  display: grid;
+  gap: 1rem;
+}
+.copies li:nth-child(2) {
+  --paper: #fbe3e6;
+  --edge: #efc3c9;
+}
+.copies li:nth-child(3) {
+  --paper: #fff1bf;
+  --edge: #ead79a;
+}
+.sheet {
+  height: 100%;
+  padding: 1.5rem 1.5rem 1.35rem;
+  border: 1px solid var(--edge, var(--mui-palette-brand-lineCool));
+  border-radius: 2px;
+  background: var(--paper, #fff);
+  box-shadow: 0 1rem 1.6rem -1.1rem rgba(14, 42, 56, 0.45);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.sheet h3 {
+  margin: 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 2.5px solid var(--mui-palette-brand-ink);
+  color: var(--mui-palette-brand-ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.sheet p {
+  margin: 0.9rem 0 1.25rem;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+.sheet > span {
+  margin-top: 1rem;
+  font-weight: 700;
+  color: #33434c;
+}
+.bones {
+  display: grid;
+  grid-template-columns: 1fr 3.5rem;
+  gap: 0.6rem 2rem;
+  margin-top: auto;
+}
+.bones i {
+  height: 0.5rem;
+  border-radius: 3px;
+  background: rgba(21, 58, 76, 0.16);
+}
+.bones i:nth-child(3) {
+  width: 70%;
+}
+.bones i:nth-child(4) {
+  background: var(--mui-palette-brand-gold);
+}
+@media (min-width: 900px) {
+  .copies {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    padding: 1rem 1.5rem;
+  }
+  .copies li {
+    position: relative;
+  }
+  .copies li:nth-child(1) {
+    z-index: 3;
+  }
+  .copies li:nth-child(2) {
+    z-index: 2;
+    margin-left: -0.75rem;
+  }
+  .copies li:nth-child(3) {
+    z-index: 1;
+    margin-left: -0.75rem;
+  }
+  .copies li:nth-child(1) .sheet {
+    transform: rotate(-1.4deg);
+  }
+  .copies li:nth-child(2) .sheet {
+    transform: translateY(0.9rem) rotate(0.7deg);
+  }
+  .copies li:nth-child(3) .sheet {
+    transform: translateY(-0.2rem) rotate(1.9deg);
+  }
+  .copies li:hover {
+    z-index: 4;
+  }
+  .copies li:hover .sheet {
+    transform: translateY(-0.4rem);
+  }
+  .sheet {
+    padding: 2rem 2.25rem 1.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    transition: none;
+  }
+}

@@ -6,7 +6,9 @@
     "dev": "next dev -p 3100",
     "build": "next build",
     "start": "next start -p 3100",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write app components content hooks lib next.config.ts",
+    "check": "tsc --noEmit --noUnusedLocals && prettier --check app components content hooks lib next.config.ts"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
@@ -35,6 +37,7 @@
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "prettier": "3.10.3",
     "typescript": "^5.9.3"
   }
 }
