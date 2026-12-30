@@ -3,6 +3,7 @@ import InitColorSchemeScript from '@mui/material/InitColorSchemeScript';
 import type { Metadata, Viewport } from 'next';
 import { Archivo, Space_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { ChatLauncher } from '@/components/chat/ChatLauncher';
 import { Analytics } from '@/components/layout/Analytics';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Footer />
             <Analytics />
             <ToTop />
+            <ChatLauncher />
             <Pointer />
             <Wake />
           </Providers>

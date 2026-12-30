@@ -23,7 +23,7 @@ Copy `.env.example` to `.env.local` and fill in the site address, app address, G
 | `components/seo/` | Data for search engines, and the question each page answers |
 | `components/motion/` | `Reveal` and `Num` |
 | `components/illustrations/` | The sample screens, bills and charts |
-| `components/home/`, `modules/`, `features/`, `pricing/`, `company/`, `resources/`, `tools/`, `invoice/`, `guides/`, `trades/`, `enquiry/`, `legal/`, `not-found/` | Sections that belong to one part of the site |
+| `components/chat/`, `home/`, `modules/`, `features/`, `pricing/`, `company/`, `resources/`, `tools/`, `invoice/`, `guides/`, `trades/`, `enquiry/`, `legal/`, `not-found/` | Sections that belong to one part of the site |
 | `components/scenes/` | The two scroll scenes on the home page |
 | `hooks/` | Behaviour that several components share |
 | `lib/` | Sums, dates, text, site settings, colours. No components |
@@ -61,6 +61,8 @@ Rules that keep it tidy:
 | Colours | `lib/tokens.ts` |
 | Type, corners | `lib/theme.ts` |
 | How the sample screens are drawn | `components/illustrations/` |
+| The chat in the corner: greeting, subjects and their questions, the question it offers on each page | `content/chat.ts` |
+| The chat: which answers it knows, other words for a question | `lib/chatAnswers.ts` |
 | Sitemap and llms.txt entries | `lib/routes.ts`; the date is `UPDATED` in `lib/site.ts` |
 | "A working day" stories, suite questions | `content/pages.ts` |
 | Before/after, examples and the other blocks of a module page | `components/modules/` |
@@ -76,8 +78,9 @@ A new entry in `MODULES`, `INDUSTRIES` or `POSTS` creates its page and sitemap e
 - `/llms.txt` lists the pages; `/llms-full.txt` has the full text for AI answer engines. Both are made from `content/`.
 - Set `GOOGLE_SITE_VERIFICATION` for Search Console, then submit `/sitemap.xml` there.
 - The demo page (`/demo`) turns what a visitor ticks into a plan. The choices are `DEMO_TOPICS` in `content/pages.ts`, and are sent with the enquiry as `topics`.
-- GA4 events: `cta_click`, `start_trial_click`, `book_demo_click`, `generate_lead` (with `form_id`), `module_view`, `faq_expand`, `quick_answer` (an answer shown while someone writes to us), `template_copy`, `checklist_print`, `section_view` (with `section`, the heading someone scrolled to) and `email_click`. Nothing a visitor types is sent. Mark `generate_lead` and `start_trial_click` as key events.
+- GA4 events: `cta_click`, `start_trial_click`, `book_demo_click`, `generate_lead` (with `form_id`), `module_view`, `faq_expand`, `quick_answer` (an answer shown while someone writes to us), `template_copy`, `checklist_print`, `section_view` (with `section`, the heading someone scrolled to), `chat_open`, `chat_answer` (with `found`: `yes`, `choice` or `no`, and our own `question` when it is `yes`), `chat_helpful` (`helped`, and the `question` that was answered) and `email_click`. Nothing a visitor types is sent. Mark `generate_lead` and `start_trial_click` as key events.
 - `tool_use` is sent once per visit to a page, when someone starts to use something on it. Its `tool` is one of these:
+  - The chat: `ask-yaa`
   - Look-up boxes: `find-an-answer`, `find-a-term`, `find-a-feature`, `page-not-found`
   - Free tools: `gst-calculator`, `gstin-checker`, `cash-counter`, `discount-calculator`, `reorder-level`, `late-payment-cost`, `invoice-rules`, `invoice-number`, `turnover-line`
   - Home, suites and modules: `see-it-work`, `ask-copilot`, `counter-screen`, `report-shelf`, `close-five-tools`, `open-a-door`, `floor-plan`, `month-bars`, `name-on-bill`, `suite-switch`
@@ -99,6 +102,17 @@ Search for `TODO(client)`: prices, privacy policy, terms and the AI crawler deci
 ## Look-up boxes
 
 The boxes at the top of Common questions, GST and billing terms, and All features (`components/ui/Finder.tsx`) search the answers already on the site. If people type a word that finds nothing useful, add it to `ALSO` in `app/faq/page.tsx`, or in `content/features.ts` for All features.
+
+## The chat
+
+“Ask YAA” (`components/chat/`) looks like the assistant in the app, but it is not an AI: it finds answers that are already on the site. A question or answer you add to `content/` is in the chat after the next build.
+
+- `lib/chatAnswers.ts` collects the answers into `/chat-answers.json`, which is fetched when someone opens the chat. `lib/match.ts` finds the one that fits, in the visitor’s browser. Nothing a visitor types is sent or kept.
+- When it isn’t sure, it offers up to three questions. When it finds nothing, it says so and opens an email with the question in it.
+- If customers use a word it doesn’t know, add it to `ALSO` in `lib/chatAnswers.ts` for one question, or to `SAME` in `lib/match.ts` when it always means the same as another word.
+- An answer that says “on this page” needs other words in the chat: put them in `RETOLD`. A question that needs its page to make sense goes in `ALONE`.
+- The build stops if a question in `content/chat.ts` has no answer.
+- The bird’s pictures are smaller copies of `public/yaa-assistant` in the app.
 
 ## All features
 

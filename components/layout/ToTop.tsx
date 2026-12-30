@@ -30,7 +30,8 @@ export const ToTop = () => {
         position: 'fixed',
         zIndex: 1000,
         right: { xs: '0.75rem', lg: 'calc((clamp(1rem, 4vw, 8rem) - 2.75rem) / 2)' },
-        bottom: { xs: '3.4rem', md: '6rem', lg: '1.5rem' },
+        // Above the chat badge (components/chat/ChatLauncher.tsx)
+        bottom: 'calc(5.75rem + env(safe-area-inset-bottom))',
         width: '2.75rem',
         height: '2.75rem',
         display: 'grid',
@@ -46,6 +47,8 @@ export const ToTop = () => {
         opacity: shown ? 1 : 0,
         transform: shown ? 'none' : 'translateY(0.75rem)',
         transition: 'opacity 0.25s, transform 0.25s, visibility 0.25s, background-color 0.2s',
+        // The open chat stands here
+        'body:has(dialog[open]) &': { visibility: 'hidden' },
         '&:hover': { bgcolor: '#fff' },
         '&:hover svg': { transform: 'translateY(-0.15rem)' },
         '& svg': { transition: 'transform 0.2s' },

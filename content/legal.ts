@@ -57,7 +57,7 @@ export const PRIVACY: Clause[] = [
     title: 'What we collect on this website',
     short: 'Only what you type into a form, and visit statistics if you allow them.',
     body: [
-      'You can read every page and use every free tool without giving your name. What you type into the calculators, the look-up boxes, the message templates and the sample bills stays in your browser and isn’t sent to us.',
+      'You can read every page and use every free tool without giving your name. What you type into the calculators, the look-up boxes, the chat, the message templates and the sample bills stays in your browser and isn’t sent to us.',
     ],
     table: {
       head: ['What', 'Why', 'When'],

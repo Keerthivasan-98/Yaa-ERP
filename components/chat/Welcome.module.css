@@ -1,0 +1,96 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 9.5rem;
+  margin: -1rem -1rem 0;
+  padding: 1.25rem clamp(7.5rem, 40cqi, 12rem) 1.25rem 1.25rem;
+  overflow: hidden;
+  background: linear-gradient(120deg, var(--mui-palette-brand-inkRaised), var(--mui-palette-brand-ink));
+  color: #fff;
+}
+.hero p {
+  margin: 0;
+  font-size: clamp(1.25rem, 6cqi, 1.9rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.hero span {
+  color: var(--mui-palette-brand-gold);
+}
+.hero .bird {
+  position: absolute;
+  right: -0.25rem;
+  bottom: -0.75rem;
+  width: clamp(8.25rem, 42cqi, 11.5rem);
+  height: clamp(8.25rem, 42cqi, 11.5rem);
+}
+.tiles,
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+.tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tiles button,
+.list button {
+  width: 100%;
+  border: 2px solid var(--mui-palette-brand-lineCool);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--mui-palette-brand-ink);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.tiles button:hover,
+.list button:hover {
+  border-color: var(--mui-palette-brand-steel);
+}
+.tiles button {
+  height: 100%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.45rem;
+  padding: 0.7rem 0.25rem;
+  font-size: clamp(0.875rem, 4cqi, 1rem);
+}
+.tiles i {
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--mui-palette-brand-ink);
+  color: #fff;
+}
+/* As on the dashboard of the app: the first tile is gold, the others are dark */
+.tiles li:first-child i {
+  background: var(--mui-palette-brand-gold);
+  color: var(--mui-palette-brand-ink);
+}
+.head {
+  margin: 0.25rem 0 -0.35rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--mui-palette-brand-ink);
+}
+.list button {
+  min-height: 2.9rem;
+  padding: 0.55rem 0.9rem;
+  text-align: left;
+}
+
+/* A phone held sideways: the choices need the room */
+@media (max-height: 560px) {
+  .hero {
+    display: none;
+  }
+}
