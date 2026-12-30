@@ -69,6 +69,10 @@
   --cover: var(--mui-palette-brand-ink);
   height: 95%;
 }
+.binder:nth-child(8) {
+  --cover: var(--mui-palette-brand-steel);
+  height: 89%;
+}
 .count {
   font-size: 1.2rem;
   font-weight: 800;

@@ -4,11 +4,13 @@ import { type FormEvent, type KeyboardEvent, useEffect, useMemo, useRef, useStat
 import { findTopic, MOOD_LABEL, type Mood, PERSON, POPULAR, SAYS, smallTalk, TOPICS } from '@/content/chat';
 import { useToolUse } from '@/hooks/useToolUse';
 import { track } from '@/lib/analytics';
+import { isoDay } from '@/lib/dates';
 import { type ChatIndex, findAnswer, makeIndex, suggest } from '@/lib/match';
 import { title } from '@/lib/text';
 import { ChatBird } from './ChatBird';
 import s from './ChatPanel.module.css';
 import { Message, type Said } from './Message';
+import { Reply } from './Reply';
 import { Welcome } from './Welcome';
 
 /** Long enough to see that a new answer is coming. */
@@ -123,7 +125,7 @@ export const ChatPanel = ({
     el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
   }, [text]);
 
-  const answer = async (question: string): Promise<Omit<Said, 'id'>> => {
+  const answer = async (question: string): Promise<Omit<Said, 'id' | 'at'>> => {
     const topic = findTopic(question);
     if (topic && topic.asks.length > 1)
       return { text: `What would you like to know about ${topic.about}?`, others: [...topic.asks] };
@@ -164,18 +166,19 @@ export const ChatPanel = ({
     setText('');
     setFlash(null);
     setBusy(true);
-    setTalk((all) => [...all, { id: next.current++, mine: true, text: question }]);
+    setTalk((all) => [...all, { id: next.current++, at: Date.now(), mine: true, text: question }]);
     const mine = round.current;
     const [reply] = await Promise.all([answer(question), new Promise((r) => setTimeout(r, THINK_MS))]);
     if (mine !== round.current) return;
-    setTalk((all) => [...all, { ...reply, id: next.current++ }]);
+    setTalk((all) => [...all, { ...reply, id: next.current++, at: Date.now() }]);
     setBusy(false);
     if (reply.entry) setFlash('done');
     // The button that was pressed may be gone. On a phone this would open the keyboard over the answer.
     if (!phone()) field.current?.focus({ preventScroll: true });
   };
 
-  const add = (reply: Omit<Said, 'id'>) => setTalk((all) => [...all, { ...reply, id: next.current++ }]);
+  const add = (reply: Omit<Said, 'id' | 'at'>) =>
+    setTalk((all) => [...all, { ...reply, id: next.current++, at: Date.now() }]);
   /** The answer that was rated is the last one, and the question before it is the one to pass on. */
   const rate = (helped: boolean) => {
     track('chat_helpful', { helped, question: talk.at(-1)?.entry?.q ?? '' });
@@ -254,6 +257,7 @@ export const ChatPanel = ({
           {talk.map((said, i) => (
             <div key={said.id} data-turn data-mine={said.mine} className={s.turn}>
               <Message
+                dated={!talk.slice(0, i).some((m) => !m.mine && isoDay(m.at) === isoDay(said.at))}
                 said={said}
                 path={path}
                 last={!busy && i === talk.length - 1}
@@ -266,10 +270,14 @@ export const ChatPanel = ({
           ))}
         </div>
         {busy ? (
-          <div aria-hidden className={s.dots}>
-            <i />
-            <i />
-            <i />
+          <div aria-hidden>
+            <Reply pose="thinking">
+              <div className={s.dots}>
+                <i />
+                <i />
+                <i />
+              </div>
+            </Reply>
           </div>
         ) : null}
       </div>

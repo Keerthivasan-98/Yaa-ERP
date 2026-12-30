@@ -1,4 +1,5 @@
 import type { Suite, Visual } from './modules';
+import { REPORT_COUNT } from './reports';
 
 export interface SuitePageContent {
   suite: Exclude<Suite, 'platform'>;
@@ -19,14 +20,13 @@ export const SUITE_PAGES: Record<SuitePageContent['suite'], SuitePageContent> = 
     story: 'sale',
     meta: [
       'Billing, Stock and Collections Software',
-      'GST billing, batch-wise stock, purchases, customer dues, cash and bank, and 52 reports in one place, for Indian traders, retailers and distributors.',
+      `GST billing, batch-wise stock, purchases, customer dues, cash and bank, and ${REPORT_COUNT} reports in one place, for Indian traders, retailers and distributors.`,
       '/sale-management',
     ],
     intro: {
       heading: 'Buy it, sell\u00a0it,',
       marked: 'get paid for it.',
-      answer:
-        'Sale Management is the YAA ERP suite for businesses that buy and sell goods. It covers GST invoices, stock, purchases, customer dues, cash and bank, and 52 reports, for one firm or several.',
+      answer: `Sale Management is the YAA ERP suite for businesses that buy and sell goods. It covers GST invoices, stock, purchases, customer dues, cash and bank, and ${REPORT_COUNT} reports, for one firm or several.`,
     },
     visual: 'reports',
     floor: {

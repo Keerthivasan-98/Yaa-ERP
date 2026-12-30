@@ -104,7 +104,7 @@ export const QUICK_ANSWERS: QuickAnswer[] = [
   {
     words: ['gstr', 'gstr1', 'gstr3b', 'gstr9', 'filing', 'file', 'returns'],
     q: 'Does it file GST returns?',
-    a: 'No. It prepares GSTR-1, GSTR-2, GSTR-3B and GSTR-9 summaries, and you or your accountant file on the GST portal.',
+    a: 'No. It prepares GSTR-1, GSTR-3B and GSTR-9 summaries, and you or your accountant file on the GST portal.',
     more: 'See the reports',
     href: '/sale-management/reports',
   },
@@ -132,14 +132,14 @@ export const QUICK_ANSWERS: QuickAnswer[] = [
   {
     words: ['export', 'backup', 'leave', 'cancel'],
     q: 'Can I take my data out again?',
-    a: 'Reports export as CSV, and lists such as products, customers, suppliers and purchases as Excel. There’s no single button that exports everything.',
+    a: 'Yes. Reports download as Excel, CSV or PDF, and lists such as products, customers, suppliers and purchases as Excel. There’s no single button that exports everything.',
     more: 'Questions to ask first',
     href: '/buying-guide',
   },
   {
     words: ['branch', 'branches', 'firms', 'gstins', 'companies'],
     q: 'Can I run more than one firm?',
-    a: 'Yes. One login can hold up to five firms, each with its own GSTIN, logo and invoice numbers, and you can add branches.',
+    a: 'Yes. One login can hold several firms, each with its own GSTIN, logo and invoice numbers, and you can add branches.',
     more: 'Firms and branches',
     href: '/sale-management/multi-firm-and-branches',
   },
@@ -161,7 +161,7 @@ export const DOES: [does: string, href: string][] = [
   ['Purchases, supplier dues and expenses', '/sale-management/purchases'],
   ['Unpaid bills by age, and who should call', '/sale-management/customers-and-collections'],
   ['Leads, quotations and client plans', '/client-management/leads-and-clients'],
-  ['GSTR-1, GSTR-2, GSTR-3B and GSTR-9 summaries', '/sale-management/reports'],
+  ['GSTR-1, GSTR-3B and GSTR-9 summaries', '/sale-management/reports'],
   ['Several firms and branches in one login', '/sale-management/multi-firm-and-branches'],
   ['An AI assistant that asks before it acts', '/ai-copilot'],
 ];
@@ -220,11 +220,11 @@ export const WHY_PROOFS: Proof[] = [
         total: ['Other branches', 'Not shown'],
       },
       'Billing staff': {
-        screen: 'Their menu',
+        screen: 'Role: Billing',
         lines: [
-          ['Sales invoices', 'Make and print bills', '', 'good:Can use'],
-          ['Customers', 'Look up and add', '', 'good:Can use'],
-          ['Reports', 'Profit and GST', '', 'bad:Can’t see'],
+          ['Sales invoices', 'Make and print bills', '', 'good:Allowed'],
+          ['Customers', 'Look up and add', '', 'good:Allowed'],
+          ['Settings', 'Firms, logo and numbers', '', 'bad:Admins only'],
         ],
         total: ['Works in', 'Salem'],
       },

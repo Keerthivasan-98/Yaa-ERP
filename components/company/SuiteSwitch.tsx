@@ -7,7 +7,7 @@ export const SuiteSwitch = () => (
     sides={[
       {
         name: 'Sale Mgmt',
-        menu: ['Dashboard', 'AI Copilot', 'Inventory', 'Purchase', 'Sales Hub', 'Cash & Bank', 'Sale Report'],
+        menu: ['Dashboard', 'Inventory', 'Sales Hub', 'Purchase', 'Cash & Bank', 'Reports & Analytics'],
         title: 'Today at the counter',
         body: (
           <Rows
@@ -22,7 +22,7 @@ export const SuiteSwitch = () => (
       },
       {
         name: 'Client Mgmt',
-        menu: ['Dashboard', 'AI Copilot', 'Clients & leads', 'Quotations', 'Invoices', 'Payments', 'Subscriptions'],
+        menu: ['Dashboard', 'Products', 'Clients & leads', 'Quotations', 'Invoices', 'Payments', 'Subscriptions'],
         title: 'Today with clients',
         body: (
           <Rows

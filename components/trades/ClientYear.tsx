@@ -12,13 +12,13 @@ const YEAR: { when: string; tag: string; title: string; text: string }[] = [
     when: 'Day 1',
     tag: 'Lead',
     title: 'An enquiry comes in',
-    text: 'It gets an owner and a follow-up date. Priya calls today.',
+    text: 'Priya adds it with a follow-up date, and calls today.',
   },
   {
     when: 'Day 2',
     tag: 'Quotation',
     title: '₹24,000 a year',
-    text: 'Copied from a similar quotation, and sent as a PDF.',
+    text: 'Copied from a similar quotation, and sent the same day.',
   },
   {
     when: 'Day 6',

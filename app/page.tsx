@@ -13,6 +13,7 @@ import { Heading } from '@/components/ui/Heading';
 import { ButtonLink } from '@/components/ui/links';
 import { Section } from '@/components/ui/Section';
 import { DAYS, GENERAL_FAQS } from '@/content/pages';
+import { REPORT_COUNT } from '@/content/reports';
 import { pageMeta, SITE } from '@/lib/site';
 
 export const metadata = {
@@ -46,7 +47,7 @@ export default function Home() {
 
       <Section tone="white">
         <Heading
-          title="You sold it. 52 reports explain it."
+          title={`You sold it. ${REPORT_COUNT} reports explain it.`}
           text="The figures come from bills you’ve already made. Pull out a binder to see what’s in it. You or your accountant file the GST return."
         />
         <Shelf>

@@ -4,18 +4,19 @@ import { findModule, modulePath, MODULES } from './modules';
 
 /** What people type when they mean a module, where its own words don’t say it. */
 export const ALSO: Record<string, string> = {
-  'billing-and-invoicing': 'gst bill billing invoice tax cgst sgst igst print pdf hsn discount shipping',
+  'billing-and-invoicing':
+    'gst bill billing invoice tax cgst sgst igst print pdf hsn discount shipping template layout design',
   'sales-workflow': 'estimate quotation proforma sales order delivery challan convert',
   'customers-and-collections':
     'dues credit udhaar outstanding overdue pending payment reminder ledger khata receipt rep salesman',
   inventory: 'stock product item batch expiry reorder low mrp wholesale excel import upload',
   purchases: 'purchase supplier vendor buy expense rent return',
   'cash-and-bank': 'upi drawer transfer deposit withdraw balance account',
-  reports: 'report profit loss gstr day book export csv accountant balance sheet',
+  reports: 'report profit loss gstr day book export excel csv pdf accountant cash flow',
   'multi-firm-and-branches': 'gstin company companies firm branch several two shops',
   'leads-and-clients': 'crm lead enquiry follow-up followup call client',
   'quotes-and-invoices': 'quote quotation proforma service',
-  'subscriptions-and-payments': 'renewal amc plan monthly yearly recurring bonus',
+  'subscriptions-and-payments': 'renewal amc plan monthly yearly recurring',
   'reports-and-dashboards': 'dashboard revenue conversion funnel top',
   'ai-copilot': 'ai chat ask question assistant',
   'whatsapp-integration': 'whatsapp share send message pdf gmail email',
@@ -29,7 +30,7 @@ export const NOT_YET = [
     q: 'Does it file my GST returns?',
     also: 'gstr filing portal',
     text: 'Take the GSTR summary from Reports. You or your accountant file it on the GST portal.',
-    ours: 'Adds up GSTR-1, GSTR-2, GSTR-3B and GSTR-9.',
+    ours: 'Adds up GSTR-1, GSTR-3B and GSTR-9.',
     yours: 'File on the GST portal, or send the summary to your accountant.',
   },
   {

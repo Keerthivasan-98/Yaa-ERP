@@ -4,9 +4,11 @@ import { mailFor } from '@/content/chat';
 import type { ChatEntry } from '@/lib/match';
 import { title, whole } from '@/lib/text';
 import s from './Message.module.css';
+import { Reply } from './Reply';
 
 export interface Said {
   id: number;
+  /** When it was said, in milliseconds. */ at: number;
   mine?: true;
   text: string;
   entry?: ChatEntry;
@@ -18,9 +20,10 @@ export interface Said {
 
 /** One message of the chat, with what belongs to an answer: its steps, the page it is from and what to ask next. */
 export const Message = ({
-  said: { mine, text, entry, about, others, team },
+  said: { mine, text, entry, about, others, team, stuck, at },
   path,
   last,
+  dated,
   onAsk,
   onRate,
   onTopics,
@@ -29,6 +32,7 @@ export const Message = ({
   said: Said;
   path: string;
   /** Only the newest answer asks whether it helped. */ last: boolean;
+  /** The first reply of a day shows the date. */ dated: boolean;
   onAsk: (question: string) => void;
   onRate: (helped: boolean) => void;
   onTopics: () => void;
@@ -40,68 +44,65 @@ export const Message = ({
       {text}
     </p>
   ) : (
-    <div className={s.reply}>
-      <img src="/yaa-assistant/avatar.webp" alt="" width={120} height={120} />
-      <div className={s.body}>
-        <div className={s.answer}>
-          {about ? <b>{title(about)}</b> : null}
-          <p>{whole(text)}</p>
-          {entry?.steps ? (
-            <ol>
-              {entry.steps.map((step) => (
-                <li key={step}>{whole(step)}</li>
-              ))}
-            </ol>
-          ) : null}
-          {entry?.href && entry.href.split('#')[0] !== path ? (
-            <TextLink href={entry.href} event="cta_click" place="chat" className={s.more} onClickCapture={onLeave}>
-              {entry.more}
-            </TextLink>
-          ) : null}
-        </div>
-        {others?.length ? (
-          <div className={s.others} role="group" aria-label="Questions to go on with">
-            {others.map((q) => (
-              <button key={q} type="button" onClick={() => onAsk(q)}>
-                {title(q)}
-              </button>
+    <Reply pose={stuck ? 'alert' : entry ? 'done' : 'hello'} at={at} dated={dated}>
+      <div className={s.answer}>
+        {about ? <b>{title(about)}</b> : null}
+        <p>{whole(text)}</p>
+        {entry?.steps ? (
+          <ol>
+            {entry.steps.map((step) => (
+              <li key={step}>{whole(step)}</li>
             ))}
-          </div>
+          </ol>
         ) : null}
-        {team !== undefined ? (
-          <div className={s.team}>
-            <a href={mailFor(team)}>
-              <Mail aria-hidden size="1.1rem" />
-              {team ? 'Email this question' : 'Email us'}
-            </a>
-            {path === '/contact' ? null : (
-              <ButtonLink href="/contact" place="chat" variant="outlined" size="small" onClickCapture={onLeave}>
-                Contact page
-              </ButtonLink>
-            )}
-          </div>
-        ) : null}
-        {last ? (
-          <div className={s.after}>
-            {entry ? (
-              <div role="group" aria-label="Did this help?">
-                <span>Did this help?</span>
-                <button type="button" onClick={() => onRate(true)}>
-                  <ThumbsUp aria-hidden size="1.05rem" />
-                  Yes
-                </button>
-                <button type="button" onClick={() => onRate(false)}>
-                  <ThumbsDown aria-hidden size="1.05rem" />
-                  No
-                </button>
-              </div>
-            ) : null}
-            <button type="button" onClick={onTopics}>
-              <LayoutGrid aria-hidden size="1.05rem" />
-              All subjects
-            </button>
-          </div>
+        {entry?.href && entry.href.split('#')[0] !== path ? (
+          <TextLink href={entry.href} event="cta_click" place="chat" className={s.more} onClickCapture={onLeave}>
+            {entry.more}
+          </TextLink>
         ) : null}
       </div>
-    </div>
+      {others?.length ? (
+        <div className={s.others} role="group" aria-label="Questions to go on with">
+          {others.map((q) => (
+            <button key={q} type="button" onClick={() => onAsk(q)}>
+              {title(q)}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {team !== undefined ? (
+        <div className={s.team}>
+          <a href={mailFor(team)}>
+            <Mail aria-hidden size="1.1rem" />
+            {team ? 'Email this question' : 'Email us'}
+          </a>
+          {path === '/contact' ? null : (
+            <ButtonLink href="/contact" place="chat" variant="outlined" size="small" onClickCapture={onLeave}>
+              Contact page
+            </ButtonLink>
+          )}
+        </div>
+      ) : null}
+      {last ? (
+        <div className={s.after}>
+          {entry ? (
+            <div role="group" aria-label="Did this help?">
+              <span>Did this help?</span>
+              <button type="button" onClick={() => onRate(true)}>
+                <ThumbsUp aria-hidden size="1.05rem" />
+                Yes
+              </button>
+              <button type="button" onClick={() => onRate(false)}>
+                <ThumbsDown aria-hidden size="1.05rem" />
+                No
+              </button>
+            </div>
+          ) : null}
+          <button type="button" onClick={onTopics}>
+            <LayoutGrid aria-hidden size="1.05rem" />
+            All subjects
+          </button>
+        </div>
+      ) : null}
+    </Reply>
   );

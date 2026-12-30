@@ -19,7 +19,7 @@ import { pageMeta, SITE } from '@/lib/site';
 
 export const metadata = pageMeta(
   'ERP Features: GST Billing, Inventory and CRM',
-  'See everything in YAA ERP: GST billing, batch-wise inventory, purchases, collections, 52 reports, leads, subscriptions, AI Copilot and WhatsApp sharing.',
+  'See everything in YAA ERP: GST billing, batch-wise inventory, purchases, collections, reports, leads, subscriptions, AI Copilot and WhatsApp sharing.',
   '/features',
 );
 
@@ -47,7 +47,7 @@ export default function Page() {
         trail={[{ name: 'Features' }]}
         heading="Name the job."
         marked="Find the part."
-        answer="YAA ERP’s features come in two suites. Sale Management covers GST billing, stock, purchases, collections, cash and bank, and 52 reports. Client Management covers leads, quotes, subscriptions and dashboards. AI Copilot, WhatsApp sharing and staff roles work across both."
+        answer="YAA ERP’s features come in two suites. Sale Management covers GST billing, stock, purchases, collections, cash and bank, and reports. Client Management covers leads, quotes, subscriptions and dashboards. AI Copilot, WhatsApp sharing and staff roles work across both."
         visual={
           <Finder
             tool="find-a-feature"

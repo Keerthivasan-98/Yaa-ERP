@@ -141,10 +141,10 @@ export const EXPLAINED: Record<string, Explained> = {
   },
   'whatsapp-integration': {
     q: 'How do you send a GST bill on WhatsApp?',
-    a: 'Make the invoice, save it as a PDF and send the PDF to the customer’s WhatsApp number. A PDF is better than a photo: it’s easy to read, it prints clearly, and it keeps your GSTIN and signature in place. In YAA ERP, you share the PDF from the invoice list in a few taps.',
+    a: 'Make the invoice, save it as a PDF and send the PDF to the customer’s WhatsApp number. A PDF is better than a photo: it’s easy to read, it prints clearly, and it keeps your GSTIN and signature in place. YAA ERP can also open WhatsApp with the bill’s number, total and balance typed.',
     need: 'You photograph paper bills and send the picture.',
     first: 'Send yourself one invoice, and open it on your phone.',
-    limit: 'You press send. YAA ERP doesn’t message your customers by itself.',
+    limit: 'You attach the PDF and press send. YAA ERP doesn’t message your customers by itself.',
     read: ['Twelve messages to copy', '/message-templates'],
   },
   'security-and-roles': {

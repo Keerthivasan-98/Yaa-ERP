@@ -59,7 +59,7 @@ const OWN: ChatEntry[] = [
 /** Words people type for a question that its own words don’t have. */
 const ALSO: Record<string, string> = {
   'What does YAA ERP cost?':
-    'price plan plans package charge charges money monthly yearly much payment discount per month year offer',
+    'price pricelist list send plan plans package charge charges money monthly yearly much payment discount per month year offer',
   'Is there a free trial?': 'try test days sample period trail',
   'How long is the free trial?': 'days duration',
   'What happens after seven days?': 'trial over ends finish expire stop paying after cancel',

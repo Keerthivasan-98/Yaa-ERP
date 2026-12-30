@@ -1,24 +1,34 @@
-import PictureAsPdf from '@mui/icons-material/PictureAsPdf';
 import Box from '@mui/material/Box';
-import type { Say } from '@/content/proofs';
+import type { Say, Sum } from '@/content/proofs';
 import { COLOR } from '@/lib/tokens';
 import { Bubble } from './Bubble';
 
-const PdfNote = ({ name }: { name: string }) => (
+const Figures = ({ rows, mine }: { rows: Sum[]; mine?: boolean }) => (
   <Box
+    component="ul"
     sx={{
-      display: 'flex',
-      alignItems: 'center',
-      gap: 1.25,
-      bgcolor: '#fff',
-      color: 'text.primary',
-      p: 1.25,
-      mb: 1,
-      borderRadius: '4px',
+      listStyle: 'none',
+      m: 0,
+      mt: 1,
+      p: 0,
+      fontVariantNumeric: 'tabular-nums',
+      '& > li': {
+        display: 'flex',
+        justifyContent: 'space-between',
+        gap: 2,
+        py: 0.6,
+        borderTop: `1px solid ${mine ? 'rgba(183, 201, 210, 0.35)' : COLOR.lineBlue}`,
+      },
     }}
   >
-    <PictureAsPdf aria-hidden sx={{ color: 'error.main' }} />
-    <Box sx={{ fontWeight: 700, overflowWrap: 'anywhere' }}>{name}</Box>
+    {rows.map(([k, v]) => (
+      <li key={k}>
+        <span>{k}</span>
+        <Box component="b" sx={{ whiteSpace: 'nowrap' }}>
+          {v}
+        </Box>
+      </li>
+    ))}
   </Box>
 );
 
@@ -28,42 +38,15 @@ export const Chat = ({ says }: { says: Say[] }) => (
       if ('me' in x)
         return (
           <Bubble key={i} mine>
-            {x.pdf ? <PdfNote name={x.pdf} /> : null}
             {x.me}
+            {x.rows ? <Figures rows={x.rows} mine /> : null}
           </Bubble>
         );
       if ('they' in x)
         return (
           <Bubble key={i} wide={!!x.rows}>
             {x.they}
-            {x.rows ? (
-              <Box
-                component="ul"
-                sx={{
-                  listStyle: 'none',
-                  m: 0,
-                  mt: 1,
-                  p: 0,
-                  fontVariantNumeric: 'tabular-nums',
-                  '& > li': {
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    gap: 2,
-                    py: 0.6,
-                    borderTop: `1px solid ${COLOR.lineBlue}`,
-                  },
-                }}
-              >
-                {x.rows.map(([k, v]) => (
-                  <li key={k}>
-                    <span>{k}</span>
-                    <Box component="b" sx={{ whiteSpace: 'nowrap' }}>
-                      {v}
-                    </Box>
-                  </li>
-                ))}
-              </Box>
-            ) : null}
+            {x.rows ? <Figures rows={x.rows} /> : null}
           </Bubble>
         );
       const stopped = x.done.startsWith('Cancel');

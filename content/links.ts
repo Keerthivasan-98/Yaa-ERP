@@ -3,8 +3,8 @@
 export const LINKS: Record<string, [slug: string, why: string][]> = {
   'billing-and-invoicing': [
     ['sales-workflow', 'An estimate they said yes to becomes this bill, items and all.'],
-    ['reports', 'Every bill you save is already in the sales register and the GST summary.'],
-    ['whatsapp-integration', 'The bill goes to your customer as a PDF, from the same screen.'],
+    ['reports', 'Every bill you save is already in the sales report and the GST summary.'],
+    ['whatsapp-integration', 'WhatsApp opens from the bill, with the total and balance typed.'],
   ],
   'sales-workflow': [
     ['billing-and-invoicing', 'The last step of every order is a GST bill with the items filled in.'],
@@ -14,7 +14,7 @@ export const LINKS: Record<string, [slug: string, why: string][]> = {
   'customers-and-collections': [
     ['billing-and-invoicing', 'Each bill you sell on credit arrives here with its due date.'],
     ['cash-and-bank', 'Money you collect lands in the account or the drawer you choose.'],
-    ['reports', 'Ageing, party statements and rep-wise recovery come from these entries.'],
+    ['reports', 'Ageing, party statements and collections by rep come from these entries.'],
   ],
   inventory: [
     ['purchases', 'Goods you buy go on the shelf with their batch and expiry date.'],
@@ -49,7 +49,7 @@ export const LINKS: Record<string, [slug: string, why: string][]> = {
   'quotes-and-invoices': [
     ['leads-and-clients', 'Pick the client, and their GSTIN and address come along.'],
     ['subscriptions-and-payments', 'When the project ends, keep the client on a plan.'],
-    ['whatsapp-integration', 'Send the PDF while they’re still on the phone.'],
+    ['whatsapp-integration', 'Message them the amount while they’re still on the phone.'],
   ],
   'subscriptions-and-payments': [
     ['leads-and-clients', 'Open a client to see their plan, payments and end date together.'],
@@ -67,9 +67,9 @@ export const LINKS: Record<string, [slug: string, why: string][]> = {
     ['security-and-roles', 'What a person can ask depends on what their role can see.'],
   ],
   'whatsapp-integration': [
-    ['billing-and-invoicing', 'Share the tax invoice as soon as it’s saved.'],
-    ['quotes-and-invoices', 'Send the quotation, then mark it accepted when they reply.'],
-    ['customers-and-collections', 'Send the receipt the moment a customer pays.'],
+    ['billing-and-invoicing', 'Send the bill’s details as soon as it’s saved.'],
+    ['quotes-and-invoices', 'Message them about the quotation, then mark it accepted when they reply.'],
+    ['customers-and-collections', 'Confirm the payment the moment a customer pays.'],
   ],
   'security-and-roles': [
     ['multi-firm-and-branches', 'Access follows the branch, so each one keeps to its own work.'],
@@ -77,7 +77,7 @@ export const LINKS: Record<string, [slug: string, why: string][]> = {
     ['reports-and-dashboards', 'Each role opens its own dashboard.'],
   ],
   retail: [
-    ['billing-and-invoicing', 'At the counter. Bill it, take cash or UPI, and share the PDF.'],
+    ['billing-and-invoicing', 'At the counter. Bill it, take cash or UPI, and print it.'],
     ['inventory', 'On the shelf. Every bill takes its items off the count.'],
     ['cash-and-bank', 'At closing time. Compare the drawer with the screen and lock up.'],
   ],
@@ -92,7 +92,7 @@ export const LINKS: Record<string, [slug: string, why: string][]> = {
     ['billing-and-invoicing', 'At the counter. Choose the batch, show the MRP, print the bill.'],
   ],
   'agencies-services': [
-    ['leads-and-clients', 'Before they sign. Every enquiry has an owner and a next step.'],
+    ['leads-and-clients', 'Before they sign. Every enquiry has a status and a next step.'],
     ['quotes-and-invoices', 'When they say yes. Quotation, proforma, then the invoice.'],
     ['subscriptions-and-payments', 'After they sign. Plans, renewals and receipts.'],
   ],

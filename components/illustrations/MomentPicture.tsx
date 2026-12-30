@@ -7,7 +7,6 @@ import { Bubble } from './Bubble';
 import { Paper } from './Paper';
 import { Picture } from './Picture';
 import { Screen } from './Screen';
-import { SharedPdf } from './WhatsAppCard';
 
 /** An estimate that turns into a tax invoice. */
 const Converted = () => (
@@ -62,12 +61,6 @@ export const MomentPicture = ({ kind }: { kind: Kind }) => {
       return <Converted />;
     case 'ask':
       return <AskedInChat />;
-    case 'share':
-      return (
-        <Screen title="Shared on WhatsApp">
-          <SharedPdf />
-        </Screen>
-      );
     default:
       return <Picture shot={MOMENT_SHOTS[kind]} />;
   }

@@ -1,4 +1,5 @@
 import type { Faq } from './modules';
+import { REPORT_COUNT } from './reports';
 
 /** The small pictures in components/illustrations/ that go with a moment. */
 export type Picture =
@@ -102,9 +103,9 @@ export const DAYS: Record<'home' | 'sale' | 'client', Moment[]> = {
       time: 'Afternoon',
       picture: 'share',
       title: 'Bills reach phones',
-      text: 'GST invoices go out on WhatsApp as PDFs.',
+      text: 'WhatsApp opens with the bill number, total and balance typed. You press send.',
       href: '/whatsapp-integration',
-      screen: ['INV-0042.pdf', 'Shared'],
+      screen: ['INV-0042', 'Message sent'],
     },
     {
       time: 'Evening',
@@ -128,7 +129,7 @@ export const DAYS: Record<'home' | 'sale' | 'client', Moment[]> = {
       title: 'GST is ready to check',
       text: 'Open the summary, export it and send it to your accountant.',
       href: '/sale-management/reports',
-      screen: ['GSTR-3B summary', 'CSV ready'],
+      screen: ['GSTR-3B summary', 'Ready to download'],
     },
   ],
   client: [
@@ -136,7 +137,7 @@ export const DAYS: Record<'home' | 'sale' | 'client', Moment[]> = {
       time: 'Day 1',
       picture: 'lead',
       title: 'An enquiry comes in',
-      text: 'Add the lead with its source, and give it to someone.',
+      text: 'Add the lead with its source, and set the first follow-up.',
       href: '/client-management/leads-and-clients',
       screen: ['Bakery website', 'Open'],
     },
@@ -144,7 +145,7 @@ export const DAYS: Record<'home' | 'sale' | 'client', Moment[]> = {
       time: 'Day 2',
       picture: 'quote',
       title: 'The quote goes out',
-      text: 'Duplicate a similar one, change the scope and send it on WhatsApp.',
+      text: 'Duplicate a similar one, change the scope and message them on WhatsApp.',
       href: '/client-management/quotes-and-invoices',
       screen: ['Quotation', '₹53,100'],
     },
@@ -187,7 +188,7 @@ export const SUITE_FAQS: Record<'sale' | 'client', Faq[]> = {
   sale: [
     {
       q: 'What is Sale Management in YAA ERP?',
-      a: 'It is the suite for businesses that buy and sell goods. It covers GST invoices, estimates and challans, stock, purchases, expenses, customer dues, cash and bank, and 52 reports.',
+      a: `It is the suite for businesses that buy and sell goods. It covers GST invoices, estimates and challans, stock, purchases, expenses, customer dues, cash and bank, and ${REPORT_COUNT} reports.`,
     },
     {
       q: 'Who is Sale Management for?',
@@ -224,7 +225,7 @@ export const INDUSTRIES = [
     metaDescription:
       'Billing and stock software for Indian retail shops. Sell at MRP or a discount, take cash and UPI on one bill, and reorder before the shelf is empty.',
     answer:
-      'For shops, YAA ERP combines GST billing with live stock. Sell at MRP or a discount, take cash, UPI and card on the same bill, and see which items are running low before they run out.',
+      'For shops, YAA ERP combines GST billing with live stock. Sell at MRP or a discount, split a bill between cash and UPI, and see which items are running low before they run out.',
     needs: [
       [
         'Part cash, part UPI',
@@ -255,7 +256,7 @@ export const INDUSTRIES = [
       },
       {
         q: 'Can a retail shop take cash and UPI on the same bill?',
-        a: 'Yes. In YAA ERP, one bill can be split across cash, UPI, card, bank transfer, cheque and credit.',
+        a: 'Yes. In YAA ERP, one bill can be split across cash, cheque, online payment and any bank or UPI account you’ve added.',
       },
       { q: 'Does YAA ERP work without internet?', a: 'No. It runs in the browser and needs a connection.' },
     ],
@@ -292,7 +293,7 @@ export const INDUSTRIES = [
     swaps: [
       ['Remember 60 customers’ special rates', 'Keep each party’s rate with the item'],
       ['Match challans to bills at month-end', 'Attach them to the sale as you go'],
-      ['Learn on Friday what was collected on Monday', 'Open the rep-wise collection report'],
+      ['Learn on Friday what was collected on Monday', 'Open the sales representative report'],
     ],
     faqs: [
       {
@@ -305,7 +306,7 @@ export const INDUSTRIES = [
       },
       {
         q: 'Can I see collections by salesperson?',
-        a: 'Yes. Assign customers or invoices to a sales representative and open the rep-wise collection report.',
+        a: 'Yes. Assign customers or invoices to a sales representative and open the sales representative report.',
       },
     ],
     modules: ['sales-workflow', 'customers-and-collections', 'inventory'],
@@ -373,12 +374,15 @@ export const INDUSTRIES = [
       ],
       [
         'Quote in the time it takes to talk',
-        'Duplicate a similar quotation, change the scope and price, and send the PDF on WhatsApp.',
+        'Duplicate a similar quotation, change the scope and price, and message them on WhatsApp with the amount typed.',
       ],
-      ['Renewals with a warning', 'Plans, bonus months and end dates in one list, with the ones ending soon marked.'],
+      [
+        'Renewals with a warning',
+        'Plans, agreed fees and renewal dates in one list, with the ones ending soon marked.',
+      ],
       [
         'Work without the noise',
-        'Your designer doesn’t need the revenue chart. Each person sees their own leads and tasks, and you see the whole agency.',
+        'Your designer doesn’t need the revenue chart. Staff open to their own leads and follow-ups, and you see the whole agency.',
       ],
     ],
     swaps: [
@@ -395,7 +399,10 @@ export const INDUSTRIES = [
         q: 'Can I bill clients monthly or yearly?',
         a: 'Yes. Plans can be monthly, quarterly, half-yearly or yearly. You record payments as you receive them.',
       },
-      { q: 'Can I send quotations on WhatsApp?', a: 'Yes. Share the quotation as a PDF by WhatsApp or Gmail.' },
+      {
+        q: 'Can I send quotations on WhatsApp?',
+        a: 'Yes. WhatsApp or Gmail opens with the quotation’s details already typed. Download the PDF and attach it if the client wants the document.',
+      },
     ],
     modules: ['leads-and-clients', 'quotes-and-invoices', 'subscriptions-and-payments'],
   },
@@ -489,7 +496,7 @@ export const REPLACES = [
     title: 'Bills, December',
     look: 'photos',
     lines: ['214 photos'],
-    job: 'GST summaries and ledgers, as CSV or print',
+    job: 'GST summaries and ledgers, as Excel, PDF or print',
     slug: 'reports',
   },
 ];

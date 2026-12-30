@@ -1,0 +1,81 @@
+.reply {
+  display: grid;
+  grid-template: 'bird head' auto 'bird body' 1fr / 3.75rem minmax(0, 1fr);
+  gap: 0.5rem 0.6rem;
+}
+/* The bird fills only the middle of its picture, so the picture is larger than its place */
+.reply > img {
+  grid-area: bird;
+  width: 5.25rem;
+  height: 5.25rem;
+  max-width: none;
+  margin: -0.8rem 0 0 -0.8rem;
+  pointer-events: none;
+}
+.head {
+  grid-area: head;
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+.head p {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+  line-height: 1.4;
+}
+.head b {
+  color: var(--mui-palette-brand-ink);
+}
+.head time {
+  font-size: 0.9rem;
+  color: var(--mui-palette-brand-caption);
+}
+.day {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--mui-palette-brand-lineStrong);
+  border-radius: 4px;
+  background: var(--mui-palette-brand-panel);
+  color: var(--mui-palette-brand-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.body {
+  grid-area: body;
+  min-width: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+/* On a phone the answer starts under the bird and takes the full width */
+@container (max-width: 25rem) {
+  .reply {
+    grid-template: 'bird head' auto 'body body' auto / 3.75rem minmax(0, 1fr);
+  }
+  .reply > img {
+    margin-bottom: -1.2rem;
+  }
+  .head {
+    align-content: center;
+    min-height: 3.3rem;
+  }
+}
+.reply {
+  animation: rise 0.3s ease-out backwards;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reply {
+    animation: none;
+  }
+}

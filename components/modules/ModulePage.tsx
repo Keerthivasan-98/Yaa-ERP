@@ -10,6 +10,7 @@ import { PageIntro } from '@/components/ui/PageIntro';
 import { Section } from '@/components/ui/Section';
 import { TrialButtons } from '@/components/ui/TrialButtons';
 import { type ModuleContent, modulePath, SUITES } from '@/content/modules';
+import { REPORT_COUNT } from '@/content/reports';
 import { MODULE_PROOFS } from '@/content/proofs';
 import { UPDATED, updatedLabel } from '@/lib/site';
 import { AskCopilot } from './AskCopilot';
@@ -46,8 +47,8 @@ export const ModulePage = ({ m }: { m: ModuleContent }) => {
       {more ? (
         <Section>
           <Heading
-            title="What’s in the 52"
-            text="Seven binders, each built around a question you already ask. Pull one out."
+            title={`What’s in the ${REPORT_COUNT}`}
+            text="Eight binders, each built around a question you already ask. Pull one out."
           />
           <Shelf />
         </Section>

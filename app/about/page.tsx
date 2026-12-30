@@ -9,6 +9,7 @@ import { TextLink } from '@/components/ui/links';
 import { PageIntro } from '@/components/ui/PageIntro';
 import { Section } from '@/components/ui/Section';
 import { GENERAL_FAQS } from '@/content/pages';
+import { REPORT_COUNT } from '@/content/reports';
 import { pageMeta, SITE } from '@/lib/site';
 
 export const metadata = pageMeta(
@@ -22,8 +23,11 @@ const FACTS: [string, string][] = [
   ['Made by', SITE.company],
   ['Made for', 'Traders, retailers, distributors, agencies and service businesses in India'],
   ['Suites', 'Sale Management and Client Management, in one login'],
-  ['Output', 'Estimates, proformas, sales orders, challans, tax invoices, receipts, returns and 52 reports'],
-  ['GST', 'GSTR\u20111, GSTR\u20112, GSTR\u20113B and GSTR\u20119 summaries'],
+  [
+    'Output',
+    `Estimates, proformas, sales orders, challans, tax invoices, receipts, returns and ${REPORT_COUNT} reports`,
+  ],
+  ['GST', 'GSTR\u20111, GSTR\u20113B, GSTR\u20119, HSN and input tax credit summaries'],
   ['Needs', 'An internet connection'],
   ['Free trial', '7 days'],
 ];

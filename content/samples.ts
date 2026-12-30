@@ -2,7 +2,20 @@
 // All names and figures are made up. They belong to the same business as the ones in proofs.ts.
 import type { Visual } from './modules';
 import type { Picture } from './pages';
-import type { Line, Shot } from './proofs';
+import type { Line, Say, Shot } from './proofs';
+
+/** The message that the app types for a bill. The same bill is drawn in components/illustrations/Bill.tsx. */
+export const BILL_MESSAGE: Say[] = [
+  {
+    me: 'Your bill INV-0042, 18 December.',
+    rows: [
+      ['Total', '₹12,980'],
+      ['Paid', '₹8,000'],
+      ['Balance', '₹4,980'],
+    ],
+  },
+  { they: 'Thanks. Paying the balance tomorrow.' },
+];
 
 /** Pictures at the top of the module pages that are a plain list. The others are drawn by their own component. */
 export const HEADING_SCREENS: Record<
@@ -55,13 +68,13 @@ export const HEADING_SCREENS: Record<
     lines: [
       ['Client A', 'Yearly plan, ends 31 Dec', '₹24,000', 'wait:Ends in 9 days'],
       ['Client B', 'Monthly plan', '₹2,500', 'good:Active'],
-      ['Client C', 'Yearly plan, 2 bonus months', '₹24,000', 'good:Active'],
+      ['Client C', 'Yearly plan', '₹24,000', 'good:Active'],
     ],
   },
 };
 
-/** One fact each, so the days told in moments can be read in passing. `convert`, `ask` and `share` are drawn by MomentPicture. */
-export const MOMENT_SHOTS: Record<Exclude<Picture, 'convert' | 'ask' | 'share'>, Shot> = {
+/** One fact each, so the days told in moments can be read in passing. `convert` and `ask` are drawn by MomentPicture. */
+export const MOMENT_SHOTS: Record<Exclude<Picture, 'convert' | 'ask'>, Shot> = {
   dues: {
     screen: 'Overdue',
     lines: [
@@ -110,6 +123,7 @@ export const MOMENT_SHOTS: Record<Exclude<Picture, 'convert' | 'ask' | 'share'>,
     ],
     total: ['Bill it later', '14 pieces'],
   },
+  share: { chat: 'WhatsApp, Customer A', says: BILL_MESSAGE },
   reps: {
     screen: 'Collected today',
     lines: [
@@ -130,8 +144,8 @@ export const MOMENT_SHOTS: Record<Exclude<Picture, 'convert' | 'ask' | 'share'>,
   lead: {
     screen: 'New lead',
     lines: [
-      ['Bakery website', 'Source: a referral', 'For Priya', 'info:Open', true],
-      ['Clinic social media', 'Source: website form', 'For Arun', 'info:Open'],
+      ['Bakery website', 'Source: a referral', 'Priya', 'info:Open', true],
+      ['Clinic social media', 'Source: website form', 'Arun', 'info:Open'],
     ],
   },
   quote: {

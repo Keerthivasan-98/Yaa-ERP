@@ -8,7 +8,7 @@ export type Sum = [name: string, value: string];
 export type Line = [name: string, sub: string, value?: string, chip?: `${Tone}:${string}` | '', hot?: boolean];
 
 export type Say =
-  { me: string; pdf?: string } | { they: string; rows?: Sum[] } | { card: string; text: string; done: string };
+  { me: string; rows?: Sum[] } | { they: string; rows?: Sum[] } | { card: string; text: string; done: string };
 
 export type Shot =
   | { screen: string; lines: Line[]; total?: Sum }
@@ -84,7 +84,7 @@ const RENEWALS: Shot = {
   lines: [
     ['Client A', 'Yearly plan, ends 31 Dec', '₹24,000', 'wait:Expiring soon', true],
     ['Client B', 'Monthly plan', '₹2,500', 'good:Active'],
-    ['Client C', 'Yearly plan, 2 bonus months', '₹24,000', 'good:Active'],
+    ['Client C', 'Yearly plan', '₹24,000', 'good:Active'],
   ],
   total: ['Call this week', '1 client'],
 };
@@ -356,10 +356,10 @@ export const MODULE_PROOFS: Record<string, [Proof, Proof, Proof, Proof]> = {
       paper: 'Receipt',
       no: 'REC-0031',
       rows: [
-        ['For bill INV-0021', '₹48,900'],
-        ['For bill INV-0030', '₹11,100'],
+        ['Bill INV-0021', '₹48,900'],
+        ['Received by cheque', '− ₹20,000'],
       ],
-      total: ['One cheque', '₹60,000'],
+      total: ['Still to come', '₹28,900'],
     },
   ],
   inventory: [
@@ -564,7 +564,7 @@ export const MODULE_PROOFS: Record<string, [Proof, Proof, Proof, Proof]> = {
       ask: 'Which bill was better?',
       of: {
         'By sales': {
-          bars: 'Bill-wise sales',
+          bars: 'Sales by bill',
           of: [
             ['Bill A', 50000, '₹50,000', true],
             ['Bill B', 18000, '₹18,000'],
@@ -572,7 +572,7 @@ export const MODULE_PROOFS: Record<string, [Proof, Proof, Proof, Proof]> = {
           total: ['Looks better', 'Bill A'],
         },
         'By profit': {
-          bars: 'Bill-wise profit',
+          bars: 'Profit by bill',
           of: [
             ['Bill A', 4000, '₹4,000'],
             ['Bill B', 5400, '₹5,400', true],
@@ -623,7 +623,7 @@ export const MODULE_PROOFS: Record<string, [Proof, Proof, Proof, Proof]> = {
       ],
     },
     {
-      sheet: 'sales-december.csv',
+      sheet: 'sales-december.xlsx',
       cells: [
         ['Date', 'Bill', 'Taxable', 'GST'],
         ['17 Dec', 'INV-0041', '5,720', '1,030'],
@@ -738,7 +738,13 @@ export const MODULE_PROOFS: Record<string, [Proof, Proof, Proof, Proof]> = {
         WhatsApp: {
           chat: 'WhatsApp, bakery',
           says: [
-            { me: 'Here’s your quotation. It’s valid till 15 January.', pdf: 'Quotation.pdf' },
+            {
+              me: 'Your quotation for the bakery website.',
+              rows: [
+                ['Total', '₹53,100'],
+                ['Valid till', '15 Jan'],
+              ],
+            },
             { they: 'Looks good. Please go ahead.' },
           ],
         },
@@ -747,7 +753,7 @@ export const MODULE_PROOFS: Record<string, [Proof, Proof, Proof, Proof]> = {
           fields: [
             ['To', 'The client’s email'],
             ['Subject', 'Quotation for your bakery website'],
-            ['Attached', 'Quotation.pdf'],
+            ['Message', 'Total ₹53,100, valid till 15 January'],
           ],
           typed: 0,
         },
@@ -761,43 +767,39 @@ export const MODULE_PROOFS: Record<string, [Proof, Proof, Proof, Proof]> = {
       of: {
         Month: {
           paper: 'Website care',
-          no: 'From 1 Jan 2027',
+          no: 'One client',
           rows: [
-            ['Price', '₹2,500'],
-            ['GST 18%', '₹450'],
-            ['Runs to', '31 Jan 2027'],
+            ['Starts', '1 Jan 2027'],
+            ['Renews', '1 Feb 2027'],
           ],
-          total: ['Client pays', '₹2,950'],
+          total: ['Each time', '₹2,500'],
         },
         Quarter: {
           paper: 'Website care',
-          no: 'From 1 Jan 2027',
+          no: 'One client',
           rows: [
-            ['Price', '₹7,200'],
-            ['GST 18%', '₹1,296'],
-            ['Runs to', '31 Mar 2027'],
+            ['Starts', '1 Jan 2027'],
+            ['Renews', '1 Apr 2027'],
           ],
-          total: ['Client pays', '₹8,496'],
+          total: ['Each time', '₹7,200'],
         },
         'Half year': {
           paper: 'Website care',
-          no: 'From 1 Jan 2027',
+          no: 'One client',
           rows: [
-            ['Price', '₹13,800'],
-            ['GST 18%', '₹2,484'],
-            ['Runs to', '30 Jun 2027'],
+            ['Starts', '1 Jan 2027'],
+            ['Renews', '1 Jul 2027'],
           ],
-          total: ['Client pays', '₹16,284'],
+          total: ['Each time', '₹13,800'],
         },
         Year: {
           paper: 'Website care',
-          no: 'From 1 Jan 2027',
+          no: 'One client',
           rows: [
-            ['Price', '₹24,000'],
-            ['GST 18%', '₹4,320'],
-            ['Runs to', '31 Dec 2027'],
+            ['Starts', '1 Jan 2027'],
+            ['Renews', '1 Jan 2028'],
           ],
-          total: ['Client pays', '₹28,320'],
+          total: ['Each time', '₹24,000'],
         },
       },
     },
@@ -809,20 +811,20 @@ export const MODULE_PROOFS: Record<string, [Proof, Proof, Proof, Proof]> = {
           no: 'From 1 Jan 2027',
           rows: [
             ['Price', '₹24,000'],
-            ['Discount', 'None'],
-            ['Months', '12'],
+            ['Agreed fee', 'The same'],
+            ['Renews', '1 Jan 2028'],
           ],
-          total: ['Runs to', '31 Dec 2027'],
+          total: ['They pay', '₹24,000'],
         },
         'Client C’s': {
           paper: 'Yearly plan',
           no: 'From 1 Jan 2027',
           rows: [
             ['Price', '₹24,000'],
-            ['Discount', '− ₹2,000'],
-            ['Months', '12 + 2 bonus'],
+            ['Agreed fee', '₹22,000'],
+            ['Renews', '1 Jan 2028'],
           ],
-          total: ['Runs to', '29 Feb 2028'],
+          total: ['They pay', '₹22,000'],
         },
       },
     },
@@ -851,7 +853,7 @@ export const MODULE_PROOFS: Record<string, [Proof, Proof, Proof, Proof]> = {
           screen: 'My day',
           lines: [
             ['Call the bakery', 'Follow-up at 4 pm', '', 'wait:Today'],
-            ['Clinic quotation', 'Task', '', 'wait:Today'],
+            ['Send the clinic’s quotation', 'Follow-up at 5 pm', '', 'wait:Today'],
             ['My open leads', 'Two are new', '6 leads'],
           ],
         },
@@ -1008,35 +1010,59 @@ export const MODULE_PROOFS: Record<string, [Proof, Proof, Proof, Proof]> = {
     {
       chat: 'WhatsApp, Customer A',
       says: [
-        { me: 'Your invoice for ₹12,980. Thank you.', pdf: 'INV-0042.pdf' },
+        {
+          me: 'Your bill INV-0042, 18 December.',
+          rows: [
+            ['Total', '₹12,980'],
+            ['Paid', '₹8,000'],
+            ['Balance', '₹4,980'],
+          ],
+        },
         { they: 'Got it before I reached the car!' },
       ],
     },
-    { ask: 'What do they get?', of: { 'A photo': { photo: 'IMG_2041.jpg' }, 'A PDF': TRADERS } },
+    { ask: 'What do you attach?', of: { 'A photo': { photo: 'IMG_2041.jpg' }, 'A PDF': TRADERS } },
     {
-      ask: 'Send the',
+      ask: 'Send the details of a',
       of: {
         Quotation: {
           chat: 'WhatsApp, Customer A',
-          says: [{ me: 'The price you asked for.', pdf: 'EST-0018.pdf' }, { they: 'OK, send four.' }],
-        },
-        Challan: {
-          chat: 'WhatsApp, Customer A',
-          says: [{ me: 'Your goods have left the shop.', pdf: 'DC-0014.pdf' }, { they: 'Received, all four.' }],
-        },
-        Invoice: {
-          chat: 'WhatsApp, Customer A',
-          says: [{ me: 'Your bill is ready.', pdf: 'INV-0042.pdf' }, { they: 'Paying by UPI now.' }],
+          says: [{ me: 'Your estimate EST-0018.', rows: [['Total', '₹12,980']] }, { they: 'OK, please send them.' }],
         },
         Receipt: {
           chat: 'WhatsApp, Customer A',
-          says: [{ me: 'Received with thanks.', pdf: 'REC-0031.pdf' }, { they: 'See you next month.' }],
+          says: [
+            {
+              me: 'Payment received, REC-0031.',
+              rows: [
+                ['Received', '₹12,980'],
+                ['Balance', '₹0'],
+              ],
+            },
+            { they: 'See you next month.' },
+          ],
+        },
+        Return: {
+          chat: 'WhatsApp, Customer A',
+          says: [
+            { me: 'Your return is recorded.', rows: [['Value', '₹2,000']] },
+            { they: 'Thanks for sorting it out.' },
+          ],
         },
       },
     },
     {
       chat: 'WhatsApp, Supplier A',
-      says: [{ me: 'Please quote for 20 rolls.', pdf: 'PR-0007.pdf' }, { they: '₹1,800 a roll. Ready by Friday.' }],
+      says: [
+        {
+          me: 'Payment for bill PB-0002.',
+          rows: [
+            ['Paid', '₹1,00,000'],
+            ['Balance', '₹55,900'],
+          ],
+        },
+        { they: 'Received, thank you.' },
+      ],
     },
   ],
   'security-and-roles': [
@@ -1050,8 +1076,8 @@ export const MODULE_PROOFS: Record<string, [Proof, Proof, Proof, Proof]> = {
         ['Reports', false],
         ['Settings', false],
       ],
-      yes: 'Can use',
-      no: 'Can’t see',
+      yes: 'Allowed',
+      no: 'Not allowed',
     },
     {
       ask: 'Who is looking?',
@@ -1311,9 +1337,9 @@ export const INDUSTRY_PROOFS: Record<string, [Proof, Proof, Proof, Proof]> = {
         'Your designer': {
           screen: 'My day',
           lines: [
-            ['Bakery website', 'Home page draft', '', 'wait:Today'],
-            ['Clinic social media', 'Three posts', '', 'info:Tomorrow'],
-            ['Salon booking page', 'Logo files received', '', 'good:Done'],
+            ['Bakery website', 'Ask about the home page', '', 'wait:Today'],
+            ['Salon booking page', 'Ask for the logo', '', 'wait:Today'],
+            ['My open leads', 'Two are new', '6 leads'],
           ],
         },
       },
@@ -1323,7 +1349,7 @@ export const INDUSTRY_PROOFS: Record<string, [Proof, Proof, Proof, Proof]> = {
 
 /** A sample page from each group of reports, by the name of the group. */
 export const REPORT_SHOTS: Record<string, Shot> = {
-  Transactions: {
+  Finance: {
     paper: 'Profit and loss',
     no: 'Dec 2026',
     rows: [
@@ -1354,14 +1380,26 @@ export const REPORT_SHOTS: Record<string, Shot> = {
     total: ['In all', '₹2,88,000'],
   },
   Sales: {
-    screen: 'Party-wise profit',
-    lines: [
-      ['Customer A', 'Bought ₹92,000', '₹11,000', 'info:Buys the most'],
-      ['Customer B', 'Bought ₹74,500', '₹14,200', 'good:Earns the most', true],
-      ['Customer C', 'Bought ₹51,000', '₹7,900'],
+    bars: 'Sales by customer, December',
+    of: [
+      ['Customer A', 92000, '₹92,000', true],
+      ['Customer B', 74500, '₹74,500'],
+      ['Customer C', 51000, '₹51,000'],
     ],
+    total: ['These three', '₹2,17,500'],
   },
-  'Collections and banking': AGEING,
+  Dues: AGEING,
+  'Cash and bank': {
+    paper: 'Cash book',
+    no: '18 Dec 2026',
+    rows: [
+      ['Opening cash', '₹10,000'],
+      ['Cash sales', '+ ₹14,200'],
+      ['Transport and tea', '− ₹1,800'],
+      ['Deposited in the bank', '− ₹15,000'],
+    ],
+    total: ['Closing cash', '₹7,400'],
+  },
   Expenses: {
     bars: 'Expenses in December',
     of: [

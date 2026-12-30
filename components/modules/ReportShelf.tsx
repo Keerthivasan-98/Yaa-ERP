@@ -4,7 +4,7 @@ import { type ReactNode, useId, useState } from 'react';
 import { useToolUse } from '@/hooks/useToolUse';
 import s from './ReportShelf.module.css';
 
-type Binder = { name: string; count: number; ask: string; items: string[]; picture: ReactNode };
+type Binder = { name: string; count: number; ask: string; items: string[]; lead?: string; picture: ReactNode };
 
 /** The reports as binders on a shelf, each as thick as the number of reports in it. Pull one out and it lies open beside the shelf. */
 export const ReportShelf = ({ binders, children }: { binders: Binder[]; children?: ReactNode }) => {
@@ -30,14 +30,14 @@ export const ReportShelf = ({ binders, children }: { binders: Binder[]; children
               style={{ '--w': b.count, '--i': i } as object}
             >
               <span className={s.count}>{b.count}</span>
-              <span className={s.name}>{b.name.replace(' and banking', '')}</span>
+              <span className={s.name}>{b.name}</span>
               <i aria-hidden />
             </button>
           ))}
         </div>
         <p className={s.sum}>
-          <b>52</b>
-          <span>reports in all. Export any of them as CSV, or print it.</span>
+          <b>{binders.reduce((sum, b) => sum + b.count, 0)}</b>
+          <span>reports in all. Download any of them as Excel, CSV or PDF, or print it.</span>
         </p>
       </div>
       <div id={id} className={s.open} aria-live="polite">
@@ -46,7 +46,7 @@ export const ReportShelf = ({ binders, children }: { binders: Binder[]; children
             <div className={s.page}>
               <span className={s.tab}>{b.name}</span>
               <h3>{b.ask}</h3>
-              <p>{b.count === b.items.length ? `All ${b.count} are here:` : `${b.count} reports, such as:`}</p>
+              <p>{b.lead ?? `All ${b.count} are here:`}</p>
               <ul>
                 {b.items.map((x) => (
                   <li key={x}>{x}</li>

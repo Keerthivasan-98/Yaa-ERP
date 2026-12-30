@@ -101,8 +101,7 @@
 .dots {
   display: flex;
   gap: 0.35rem;
-  align-self: flex-start;
-  margin-left: 2.85rem;
+  justify-self: start;
   padding: 0.95rem 1rem;
   border-radius: 6px;
   background: #fff;

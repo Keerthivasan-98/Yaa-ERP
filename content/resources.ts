@@ -521,7 +521,7 @@ export const TRIAL: { id: 'goods' | 'clients'; name: string; days: TrialDay[] }[
         jobs: [
           'Make an estimate for a customer who’s waiting for one.',
           'Convert it to an invoice when they agree.',
-          'Share the invoice on WhatsApp.',
+          'Message the customer about it on WhatsApp.',
         ],
         pass: 'You didn’t type anything twice.',
         name: 'Sales workflow',
@@ -534,7 +534,7 @@ export const TRIAL: { id: 'goods' | 'clients'; name: string; days: TrialDay[] }[
           'Add the staff member and give them that role.',
           'Ask them to make a bill without your help.',
         ],
-        pass: 'They managed alone, and they couldn’t open your reports.',
+        pass: 'They managed alone, and they couldn’t open your settings.',
         name: 'Roles and activity',
         href: '/security-and-roles',
       },
@@ -542,7 +542,7 @@ export const TRIAL: { id: 'goods' | 'clients'; name: string; days: TrialDay[] }[
         title: 'Ask the hard questions',
         jobs: [
           'Open the GSTR-1 summary, export it and send it to your accountant.',
-          'Look at the bill-wise profit for the week.',
+          'Look at the profit on each bill this week.',
           'Ask AI Copilot, “Who hasn’t paid this month?”',
         ],
         pass: 'Your accountant can use the file, and the answers match what you know.',
@@ -560,7 +560,7 @@ export const TRIAL: { id: 'goods' | 'clients'; name: string; days: TrialDay[] }[
         jobs: [
           'Verify your mobile number and fill in the business details. GST, PAN and signature can wait.',
           'Add a client who’s waiting for a price.',
-          'Create the quotation and send it on WhatsApp.',
+          'Create the quotation, download the PDF and send it on WhatsApp.',
         ],
         pass: 'It looks like something you’d be glad to receive.',
         name: 'Quotes and invoices',
@@ -570,7 +570,7 @@ export const TRIAL: { id: 'goods' | 'clients'; name: string; days: TrialDay[] }[
         title: 'Empty the notebook',
         jobs: [
           'Add every open enquiry as a lead, with its source.',
-          'Give each one to someone.',
+          'Set each one to open, contacted or qualified.',
           'Set the next follow-up.',
         ],
         pass: 'You know who to call tomorrow morning.',
@@ -587,9 +587,9 @@ export const TRIAL: { id: 'goods' | 'clients'; name: string; days: TrialDay[] }[
       {
         title: 'Put one client on a plan',
         jobs: [
-          'Create a plan with a price, a billing cycle and a GST rate.',
+          'Create a plan with a price and a billing cycle.',
           'Add a subscription for one client.',
-          'Look at its end date.',
+          'Look at its renewal date.',
         ],
         pass: 'You can see which plan ends next.',
         name: 'Subscriptions and payments',
@@ -600,7 +600,7 @@ export const TRIAL: { id: 'goods' | 'clients'; name: string; days: TrialDay[] }[
         jobs: [
           'Raise an invoice for work you’ve finished.',
           'Record the payment when it comes in.',
-          'Download the receipt and share it.',
+          'Download the receipt and send it.',
         ],
         pass: 'The invoice, the payment and the receipt agree.',
         name: 'Subscriptions and payments',
@@ -611,7 +611,7 @@ export const TRIAL: { id: 'goods' | 'clients'; name: string; days: TrialDay[] }[
         jobs: [
           'Add a role with only the modules they need.',
           'Add the team member and give them that role.',
-          'Give them three leads to follow up.',
+          'Ask them to add three leads and follow them up.',
         ],
         pass: 'They worked on their own leads, and saw no more than they should.',
         name: 'Roles and activity',
@@ -698,7 +698,7 @@ export const BUYING: BuyingQuestion[] = [
     good: 'Lists and reports you can download yourself, as Excel or CSV, without asking anyone.',
     ours: 'part',
     answer:
-      'Reports export as CSV, and lists such as products, customers, suppliers and purchases as Excel. There’s no single button that exports everything.',
+      'Reports download as Excel, CSV or PDF, and lists such as products, customers, suppliers and purchases as Excel. There’s no single button that exports everything.',
   },
   {
     id: 'after',
@@ -717,7 +717,7 @@ export const BUYING: BuyingQuestion[] = [
     why: 'Some do. Some only prepare the figures. The advertisement rarely says which.',
     good: 'A straight yes or no, with the list of returns it covers.',
     ours: 'no',
-    answer: 'It prepares GSTR-1, GSTR-2, GSTR-3B and GSTR-9 summaries. You or your accountant file on the GST portal.',
+    answer: 'It prepares GSTR-1, GSTR-3B and GSTR-9 summaries. You or your accountant file on the GST portal.',
   },
   {
     id: 'einvoice',
@@ -753,7 +753,7 @@ export const BUYING: BuyingQuestion[] = [
     why: 'Moving software is harder than opening a branch.',
     good: 'A separate GSTIN, logo and number series for each firm, in one login.',
     ours: 'yes',
-    answer: 'Run up to five firms from one login, each with its own GSTIN, logo and numbering, and add branches.',
+    answer: 'Run several firms from one login, each with its own GSTIN, logo and numbering, and add branches.',
   },
   {
     id: 'batch',

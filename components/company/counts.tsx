@@ -1,6 +1,7 @@
 import Box from '@mui/material/Box';
 import { TextLink } from '@/components/ui/links';
-import { modulePath, MODULES, REPORT_GROUPS, SUITES } from '@/content/modules';
+import { modulePath, MODULES, SUITES } from '@/content/modules';
+import { countOf, REPORT_COUNT, REPORT_GROUPS } from '@/content/reports';
 import { COLOR } from '@/lib/tokens';
 import type { Count } from './Tally';
 
@@ -32,7 +33,7 @@ const Pairs = ({ rows, numbered }: { rows: [string, string][]; numbered?: boolea
 
 const PAIR = ['sale-management', 'client-management'] as const;
 
-const most = Math.max(...REPORT_GROUPS.map((g) => g.count));
+const most = Math.max(...REPORT_GROUPS.map(countOf));
 
 export const COUNTS: Count[] = [
   {
@@ -85,16 +86,16 @@ export const COUNTS: Count[] = [
     ),
   },
   {
-    n: REPORT_GROUPS.reduce((sum, g) => sum + g.count, 0),
+    n: REPORT_COUNT,
     name: 'reports',
-    title: 'In seven groups. Sales has the most.',
+    title: 'In eight groups. Sales has the most.',
     list: (
       <Box component="ul">
         {REPORT_GROUPS.map((g) => (
           <Box component="li" key={g.name} sx={{ py: 0.6 }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 2 }}>
               <span>{g.name}</span>
-              <b>{g.count}</b>
+              <b>{countOf(g)}</b>
             </Box>
             <Box
               aria-hidden
@@ -103,9 +104,9 @@ export const COUNTS: Count[] = [
                 mt: 0.4,
                 height: '0.6rem',
                 borderRadius: '0 4px 4px 0',
-                bgcolor: g.count === most ? 'secondary.main' : COLOR.sky,
+                bgcolor: countOf(g) === most ? 'secondary.main' : COLOR.sky,
               }}
-              style={{ width: `${(g.count / most) * 100}%` }}
+              style={{ width: `${(countOf(g) / most) * 100}%` }}
             />
           </Box>
         ))}

@@ -62,7 +62,7 @@ export const FLOORS: Record<Exclude<Suite, 'platform'>, { rooms: Room[]; events:
       {
         name: 'Customer A pays',
         moves: {
-          road: 'Receipt REC-0031 is shared',
+          road: 'Receipt REC-0031 is ready',
           desk: '+ ₹48,900 in the bank',
           cabin: 'The dues report is ₹48,900 lighter',
         },
@@ -104,7 +104,7 @@ export const FLOORS: Record<Exclude<Suite, 'platform'>, { rooms: Room[]; events:
       },
     ],
     events: [
-      { name: 'A bakery calls', moves: { front: 'New lead, assigned to Priya', cabin: 'One more lead in the funnel' } },
+      { name: 'A bakery calls', moves: { front: 'Priya adds a new lead', cabin: 'One more lead in the funnel' } },
       {
         name: 'You send a quote',
         moves: { meeting: 'Quotation for ₹53,100 is sent', front: 'Next follow-up: Monday' },
@@ -120,7 +120,7 @@ export const FLOORS: Record<Exclude<Suite, 'platform'>, { rooms: Room[]; events:
       {
         name: 'They take a yearly plan',
         moves: {
-          accounts: 'Plan runs to 31 December 2027',
+          accounts: 'Plan renews on 1 January 2028',
           front: 'The plan shows on the client’s record',
           cabin: 'Revenue by product is up to date',
         },
@@ -132,6 +132,6 @@ export const FLOORS: Record<Exclude<Suite, 'platform'>, { rooms: Room[]; events:
 /** The parts every account has, and where you meet them. */
 export const EVERYWHERE: [slug: string, where: string, why: string][] = [
   ['ai-copilot', 'At every desk', 'Ask a question in your own words and get the answer from your own data.'],
-  ['whatsapp-integration', 'In every pocket', 'Quotations, bills and receipts reach your customer as PDFs.'],
+  ['whatsapp-integration', 'In every pocket', 'A message with the bill, the total and the balance is typed for you.'],
   ['security-and-roles', 'At every door', 'Each person gets their own login, and sees what their role allows.'],
 ];

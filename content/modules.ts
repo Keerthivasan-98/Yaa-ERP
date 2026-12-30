@@ -1,3 +1,5 @@
+import { REPORT_COUNT } from './reports';
+
 export type Suite = 'sale-management' | 'client-management' | 'platform';
 
 export type Visual =
@@ -71,10 +73,10 @@ export const MODULES: ModuleContent[] = [
     marked: 'The GST adds itself up.',
     metaTitle: 'GST Billing Software for Indian Businesses',
     metaDescription:
-      'Create GST invoices with CGST, SGST or IGST worked out for you. Split payments, add your logo and signature, then print or share the bill on WhatsApp.',
+      'Create GST invoices with CGST, SGST or IGST worked out for you. Split payments, add your logo and signature, then print the bill or save it as a PDF.',
     summary: 'Tax invoices with the right GST split, your logo and your signature.',
     answer:
-      'YAA ERP is GST billing software that runs in your browser. It creates tax invoices with CGST and SGST for sales within a state and IGST for sales to another state. Add discounts, shipping and split payments, then print the bill, save it as a PDF or share it on WhatsApp.',
+      'YAA ERP is GST billing software that runs in your browser. It creates tax invoices with CGST and SGST for sales within a state and IGST for sales to another state. Add discounts, shipping and split payments, then print the bill, save it as a PDF, or send its details on WhatsApp.',
     benefit: 'From sale to signed bill, without a calculator',
     points: [
       {
@@ -87,7 +89,7 @@ export const MODULES: ModuleContent[] = [
       },
       {
         title: 'A bill that looks like yours',
-        text: 'Your firm’s name, address, GSTIN, logo and authorised signature print on every sales document.',
+        text: 'Pick one of ten layouts and eight colours. Your firm’s name, GSTIN, logo and signature print on it.',
       },
       {
         title: 'Numbers in your own style',
@@ -103,7 +105,7 @@ export const MODULES: ModuleContent[] = [
         'Write “₹8,000 UPI, rest later” in the margin of the bill',
         'Record both parts on the invoice, with the balance on the customer’s account',
       ],
-      ['Take a photo of the paper bill and send it', 'Share a clean PDF with your logo and signature'],
+      ['Take a photo of the paper bill and send it', 'Download a clean PDF with your logo and signature'],
     ],
     howTo: {
       q: 'How do I create a GST invoice in YAA ERP?',
@@ -112,7 +114,7 @@ export const MODULES: ModuleContent[] = [
         'Add items. The rate, HSN code and GST rate come from the product.',
         'Check whether the sale is within the state or to another state, and add any discount or shipping.',
         'Enter how it was paid, in one part or several, and save.',
-        'Print the invoice, download the PDF or share it on WhatsApp.',
+        'Print the invoice, download the PDF or send the details on WhatsApp.',
       ],
     },
     example: {
@@ -138,7 +140,11 @@ export const MODULES: ModuleContent[] = [
       },
       {
         q: 'Can a customer pay one invoice in more than one way?',
-        a: 'Yes. One bill can be split across cash, UPI, bank transfer, card, cheque and credit.',
+        a: 'Yes. Split a bill across cash, cheque, online payment and any bank or UPI account you’ve added. What’s left stays on the customer’s balance.',
+      },
+      {
+        q: 'Can I change how my bill looks?',
+        a: 'Yes. Under Print Templates in settings, choose a layout and a colour for each type of document. There are ten layouts, including one for A5 paper, and each firm can have its own.',
       },
       {
         q: 'Can I show the customer’s purchase order number on the bill?',
@@ -146,7 +152,7 @@ export const MODULES: ModuleContent[] = [
       },
       {
         q: 'Does YAA ERP generate e-way bills?',
-        a: 'Not today. You can create and share GST invoices, but e-way bills need to be generated on the government portal.',
+        a: 'Not today. You can create and print GST invoices, but e-way bills need to be generated on the government portal.',
       },
     ],
     related: ['sales-workflow', 'reports', 'whatsapp-integration'],
@@ -264,8 +270,8 @@ export const MODULES: ModuleContent[] = [
         text: 'Assign customers and invoices to a sales representative, and see what each one brings in.',
       },
       {
-        title: 'One payment, several bills',
-        text: 'Settle more than one invoice with a single receipt, and share it with the customer.',
+        title: 'Part payments keep their place',
+        text: 'Record what came in against its bill. It shows as partly paid, and the balance waits for the next receipt.',
       },
     ],
     swaps: [
@@ -560,16 +566,14 @@ export const MODULES: ModuleContent[] = [
   {
     suite: 'sale-management',
     slug: 'reports',
-    name: '52 reports',
+    name: 'Reports',
     visual: 'reports',
     heading: 'You already did the work.',
     marked: 'Here are the answers.',
-    metaTitle: '52 Business and GST Reports for India',
-    metaDescription:
-      'Profit and loss, day book, stock value, customer ageing, and GSTR-1, GSTR-3B and GSTR-9 summaries. 52 reports, ready to print or export as CSV.',
+    metaTitle: `${REPORT_COUNT} Business and GST Reports for India`,
+    metaDescription: `Profit and loss, day book, stock value, customer ageing, and GSTR-1, GSTR-3B and GSTR-9 summaries. ${REPORT_COUNT} reports to print or export to Excel.`,
     summary: 'Profit, stock, dues, expenses and GST summaries you can export.',
-    answer:
-      'YAA ERP includes 52 reports in seven groups: transactions, stock, purchases, sales, collections and banking, expenses, and GST. They cover profit and loss, balance sheet, customer ageing, and GSTR-1, GSTR-2, GSTR-3B and GSTR-9 summaries. Export them as CSV or print them for your accountant.',
+    answer: `YAA ERP includes ${REPORT_COUNT} reports in eight groups: sales, purchases, stock, dues, finance, cash and bank, expenses, and GST. They cover estimated profit and loss, the day book, cash flow, ageing, and GSTR-1, GSTR-3B and GSTR-9 summaries. Download them as Excel, CSV or PDF, or print them.`,
     benefit: 'Figures you can act on',
     points: [
       {
@@ -578,26 +582,26 @@ export const MODULES: ModuleContent[] = [
       },
       {
         title: 'GST month-end, already sorted',
-        text: 'GSTR-1, GSTR-2, GSTR-3B and GSTR-9 summaries, plus sales by HSN code and GST rate.',
+        text: 'GSTR-1, GSTR-3B and GSTR-9 summaries, the GST on your purchases, and sales by HSN code and GST rate.',
       },
       {
         title: 'The whole day on one page',
         text: 'The day book lists the sales, purchases, payments and expenses you recorded that day.',
       },
-      { title: 'Your accountant will thank you', text: 'Send a CSV or a printout instead of a folder of bills.' },
+      { title: 'Your accountant will thank you', text: 'Send an Excel file or a PDF instead of a folder of bills.' },
     ],
     swaps: [
       ['Spend the last weekend of the month adding up bills', 'Open the GST summary and check it'],
-      ['Think the biggest customer is the best customer', 'Look at party-wise profit'],
-      ['Send your accountant 200 photos', 'Send one CSV'],
+      ['Think the biggest customer is the best customer', 'Look at profit by customer'],
+      ['Send your accountant 200 photos', 'Send one Excel file'],
     ],
     howTo: {
       q: 'How do I prepare GST figures for my accountant?',
       steps: [
-        'Open Reports and choose the Tax and GST group.',
-        'Pick a report, such as the GSTR-1 summary or GSTR-3B net liability.',
+        'Open Reports & Analytics and go to the tax and GST reports.',
+        'Pick a report, such as the GSTR-1 or GSTR-3B summary.',
         'Set the month or period.',
-        'Check the totals, then export the CSV or print it.',
+        'Check the totals, then download it as Excel, CSV or PDF, or print it.',
         'You or your accountant file the return on the GST portal.',
       ],
     },
@@ -610,7 +614,7 @@ export const MODULES: ModuleContent[] = [
         ['Margin on Bill B', '30%'],
         ['Better bill', 'Bill B'],
       ],
-      note: 'Bill A looks better in the sales register. The bill-wise profit report shows the truth.',
+      note: 'Bill A looks better in the sales report. The profitability report shows the truth.',
     },
     ask: [
       'How does this month compare with last month?',
@@ -620,7 +624,7 @@ export const MODULES: ModuleContent[] = [
     faqs: [
       {
         q: 'Which GST reports are included?',
-        a: 'GSTR-1 slab summary, GSTR-2, GSTR-3B net liability, GSTR-9 annual summary, HSN and SAC summaries, GST rate, GST transactions, discount, and TDS/TCS.',
+        a: 'There are seven: GST by rate, GSTR-1, GSTR-3B and GSTR-9 summaries, the input tax credit on your purchases, an HSN and SAC summary, and the GST on each document.',
       },
       {
         q: 'Does YAA ERP file my GST returns?',
@@ -628,9 +632,12 @@ export const MODULES: ModuleContent[] = [
       },
       {
         q: 'Can I export reports to Excel?',
-        a: 'You can export reports as CSV, a file that Excel and other spreadsheet programs open.',
+        a: 'Yes. Download a report as an Excel, CSV or PDF file, or print it.',
       },
-      { q: 'Can I see profit for each bill?', a: 'Yes. The bill-wise profit report shows what each sale earned.' },
+      {
+        q: 'Can I see profit for each bill?',
+        a: 'Yes. The profitability report shows what each bill, item or customer earned. Like the profit and loss, it is an estimate based on the costs you record.',
+      },
     ],
     related: ['billing-and-invoicing', 'customers-and-collections', 'cash-and-bank'],
   },
@@ -639,7 +646,7 @@ export const MODULES: ModuleContent[] = [
     slug: 'multi-firm-and-branches',
     name: 'Firms and branches',
     visual: 'levels',
-    heading: 'Grow to five firms.',
+    heading: 'Add another firm.',
     marked: 'Keep one login.',
     metaTitle: 'Multi-Firm GST Billing and Branch Software',
     metaDescription:
@@ -724,7 +731,7 @@ export const MODULES: ModuleContent[] = [
     points: [
       {
         title: 'No enquiry left on read',
-        text: 'Every lead has a status and a next step, and staff see theirs on their own dashboard.',
+        text: 'Every lead has a status and a next follow-up, and staff see theirs on their own dashboard.',
       },
       {
         title: 'From “maybe” to client in one step',
@@ -741,7 +748,7 @@ export const MODULES: ModuleContent[] = [
     ],
     swaps: [
       ['Leads spread over notebooks, call logs and chats', 'One list with a status for each lead'],
-      ['“I thought you were calling them”', 'Each lead sits with one person, on their dashboard'],
+      ['“I thought you were calling them”', 'Each lead shows whose it is'],
       ['Ask a new client for details they already gave you', 'Convert the lead and carry on'],
     ],
     howTo: {
@@ -767,8 +774,8 @@ export const MODULES: ModuleContent[] = [
     ask: ['Which leads need a follow-up today?', 'How many leads became clients this month?', 'Show my open leads'],
     faqs: [
       {
-        q: 'Can I assign leads to staff?',
-        a: 'Yes. Staff see their own leads and follow-ups on a personal dashboard.',
+        q: 'Who does a lead belong to?',
+        a: 'The person who adds it. Staff see their own leads and follow-ups on their dashboard.',
       },
       {
         q: 'What happens when a lead becomes a client?',
@@ -797,7 +804,7 @@ export const MODULES: ModuleContent[] = [
       'Duplicate an old quote, change what’s different and send it on WhatsApp or Gmail. Then raise the proforma and GST invoice once the client approves.',
     summary: 'Quotations, proforma invoices and invoices for service work.',
     answer:
-      'YAA ERP is quotation and invoice software for service businesses. Create a quotation or duplicate an old one, share the PDF by WhatsApp or Gmail, and move on to a proforma invoice and invoice when the client approves. Payments are recorded against the invoice, with a receipt to download.',
+      'YAA ERP is quotation and invoice software for service businesses. Create a quotation or duplicate an old one, save it as a PDF, message the client on WhatsApp or Gmail, and move on to a proforma invoice and invoice when the client approves. Payments are recorded against the invoice, with a receipt to download.',
     benefit: 'From “send me a quote” to paid',
     points: [
       {
@@ -812,7 +819,10 @@ export const MODULES: ModuleContent[] = [
         title: 'Approval first, tax invoice after',
         text: 'Send a proforma for sign-off or an advance, then convert it to an invoice.',
       },
-      { title: 'Send it where they’ll reply', text: 'Share the PDF by WhatsApp or Gmail straight from the list.' },
+      {
+        title: 'Write where they’ll reply',
+        text: 'WhatsApp or Gmail opens with the quotation’s details already typed. Attach the PDF if they want the document.',
+      },
     ],
     swaps: [
       [
@@ -820,14 +830,15 @@ export const MODULES: ModuleContent[] = [
         'Duplicate the quotation and pick the new client',
       ],
       ['“Did they accept it or not?”', 'Check the status on the quotation'],
-      ['Attach, rename and attach the right PDF again', 'Send it from the quotation itself'],
+      ['Type the amount and the last date into every message', 'Open WhatsApp with both filled in'],
     ],
     howTo: {
       q: 'How do I send a quotation to a client?',
       steps: [
         'Create a quotation, or duplicate a similar one.',
         'Choose the client, then edit the items, prices, GST and expiry date.',
-        'Choose Send, then WhatsApp or Gmail.',
+        'Download the PDF, or choose Share to open WhatsApp or Gmail with the details typed.',
+        'Attach the PDF if they want the document, and send the message.',
         'Update the status when the client replies, then raise the proforma or invoice.',
       ],
     },
@@ -848,7 +859,10 @@ export const MODULES: ModuleContent[] = [
         q: 'Can I reuse an old quotation?',
         a: 'Yes. Duplicate it, change the client or items, and save it as a new quotation.',
       },
-      { q: 'Can I email a quotation?', a: 'Yes. You can share the PDF through Gmail or WhatsApp.' },
+      {
+        q: 'Can I email a quotation?',
+        a: 'Yes. Gmail opens with the quotation’s details already typed. To send the document too, download the PDF and attach it.',
+      },
       {
         q: 'Can a quotation have an expiry date?',
         a: 'Yes. Set one so that an old price doesn’t come back months later.',
@@ -869,10 +883,10 @@ export const MODULES: ModuleContent[] = [
     marked: 'Renewing is better.',
     metaTitle: 'Subscription and Renewal Management Software',
     metaDescription:
-      'Put clients on monthly, quarterly, half-yearly or yearly plans. Track end dates, GST, discounts and bonus months, and see which renewals are coming up.',
-    summary: 'Plans, billing cycles, renewals, discounts and payments.',
+      'Put clients on monthly, quarterly, half-yearly or yearly plans. Keep the agreed fee and renewal date for each one, and see who is due next.',
+    summary: 'Plans, billing cycles, agreed fees, renewals and payments.',
     answer:
-      'YAA ERP lets you create plans for your products or services and put clients on them. It works out the billing cycle, GST, discounts and bonus months, shows when each subscription ends, and keeps a list of every payment with a receipt you can download.',
+      'YAA ERP lets you create plans for your products or services and put clients on them. Choose a billing cycle and enter the fee you agreed. It works out the renewal date, marks subscriptions that are expiring soon, and keeps a list of payments, each with a receipt.',
     benefit: 'Renewals stop being a surprise',
     points: [
       {
@@ -884,8 +898,8 @@ export const MODULES: ModuleContent[] = [
         text: 'Monthly, quarterly, half-yearly or yearly. Set the price once and reuse the plan.',
       },
       {
-        title: 'Be generous without breaking the plan',
-        text: 'Give one client a discount or bonus months, and everyone else’s plan stays the same.',
+        title: 'A price you agreed with one client',
+        text: 'Keep the agreed fee and your notes on that client’s subscription. The plan stays the same for everyone else.',
       },
       {
         title: 'A receipt for every payment',
@@ -894,38 +908,41 @@ export const MODULES: ModuleContent[] = [
     ],
     swaps: [
       ['Discover a plan ended last month', 'See “expiring soon” and call this week'],
-      ['Work out “12 months plus 2 free” on a calendar', 'Add bonus months and read the end date'],
+      ['Count the months to a renewal on a calendar', 'Enter the start date and read the renewal date'],
       ['Keep one spreadsheet for each product', 'Filter subscriptions by product, plan or status'],
     ],
     howTo: {
       q: 'How do I put a client on a subscription?',
       steps: [
-        'Create a plan with a price, billing cycle and GST rate.',
+        'Create a plan with a price and a billing cycle.',
         'Add a subscription and choose the client and the plan.',
-        'Add a discount or bonus months if you agreed on them.',
-        'Record the payment and download the receipt.',
-        'When the end date comes near, choose Renew.',
+        'Enter the fee you agreed and the start date. The renewal date fills in.',
+        'Raise the invoice, record the payment and download the receipt.',
+        'When the renewal date comes near, choose Renew.',
       ],
     },
     example: {
-      title: 'A yearly plan with two bonus months',
+      title: 'A yearly plan, with a price of its own',
       rows: [
         ['Yearly plan', '₹24,000'],
-        ['Less: discount', '₹2,000'],
-        ['GST at 18% on ₹22,000', '₹3,960'],
-        ['Client pays', '₹25,960'],
-        ['Starts 1 January 2027', 'Runs to 29 February 2028'],
+        ['Fee agreed with this client', '₹22,000'],
+        ['Billing cycle', 'Yearly'],
+        ['Starts', '1 January 2027'],
+        ['Renews', '1 January 2028'],
       ],
-      note: 'Twelve months plus two bonus months is fourteen, and 2028 is a leap year. The end date is worked out for you.',
+      note: 'The renewal date comes from the start date and the billing cycle. You can change it if you agreed on another day.',
     },
     ask: ['Which subscriptions end this month?', 'Which clients have pending payments?', 'Show revenue by product'],
     faqs: [
-      { q: 'Can I give a client extra free months?', a: 'Yes. Add bonus months to that client’s subscription.' },
+      {
+        q: 'Can one client pay a different price for the same plan?',
+        a: 'Yes. Enter the fee you agreed on that client’s subscription. The plan’s own price doesn’t change.',
+      },
       { q: 'Does YAA ERP charge clients automatically?', a: 'Not today. You record payments as you receive them.' },
       { q: 'Which billing cycles are supported?', a: 'Monthly, quarterly, half-yearly and yearly.' },
       {
         q: 'How do I know which clients are due for renewal?',
-        a: 'The subscription list shows each end date and marks the ones that are expiring soon.',
+        a: 'The subscription list shows each renewal date and marks the ones that are expiring soon.',
       },
     ],
     related: ['leads-and-clients', 'quotes-and-invoices', 'reports-and-dashboards'],
@@ -942,12 +959,12 @@ export const MODULES: ModuleContent[] = [
       'Give owners revenue trends, payment status and top clients, and give staff their own leads and follow-ups. Dashboards by role, with CSV export.',
     summary: 'Revenue, conversion and top clients, with a dashboard for each role.',
     answer:
-      'YAA ERP gives each role its own dashboard. Admins see revenue, payment status and top clients. Staff see their own leads, follow-ups and tasks. The analytics page adds revenue trends, revenue by product and lead conversion for the last 30 days, 90 days or year.',
+      'YAA ERP gives each role its own dashboard. Admins see revenue, payment status and top clients. Staff see their own leads and the follow-ups due that day. The analytics page adds revenue trends, revenue by product and lead conversion for the last 30 days, 90 days or year.',
     benefit: 'The right screen for the right person',
     points: [
       {
         title: 'Everyone opens to what matters',
-        text: 'An owner logs in to revenue, payment status and top clients. A staff member logs in to today’s calls and tasks. Nobody scrolls past someone else’s work.',
+        text: 'An owner logs in to revenue, payment status and top clients. A staff member logs in to today’s calls. Nobody scrolls past someone else’s work.',
       },
       { title: 'Follow the drop-off', text: 'The conversion funnel shows the stage where leads stop moving.' },
       { title: 'Know who pays the bills', text: 'See your top clients and the products that bring in the revenue.' },
@@ -988,7 +1005,7 @@ export const MODULES: ModuleContent[] = [
       'What is our lead conversion rate?',
     ],
     faqs: [
-      { q: 'What do staff see when they log in?', a: 'Their own leads, follow-ups, tasks and pending work.' },
+      { q: 'What do staff see when they log in?', a: 'Their own leads, and the follow-ups due that day.' },
       { q: 'Which periods can I compare?', a: 'The last 30 days, 90 days or one year.' },
       {
         q: 'Can staff see company revenue reports?',
@@ -1038,7 +1055,7 @@ export const MODULES: ModuleContent[] = [
     howTo: {
       q: 'How do I use AI Copilot?',
       steps: [
-        'Open AI Copilot and type a question the way you’d ask a colleague.',
+        'Tap the bird, and type a question the way you’d ask a colleague.',
         'Read the answer, and check important figures against the report.',
         'Ask for an action, such as emailing a reminder.',
         'Review the preview, then confirm or cancel.',
@@ -1084,35 +1101,41 @@ export const MODULES: ModuleContent[] = [
     name: 'WhatsApp sharing',
     visual: 'whatsapp',
     heading: 'Your customer is on WhatsApp.',
-    marked: 'So is the bill.',
-    metaTitle: 'Send GST Invoices and Quotes on WhatsApp',
+    marked: 'Your message is typed.',
+    metaTitle: 'Send Bill and Quote Details on WhatsApp',
     metaDescription:
-      'Share GST invoices, quotations, delivery challans and payment receipts on WhatsApp as PDFs with your logo, GSTIN and signature, straight from YAA ERP.',
-    summary: 'Share quotations, invoices and receipts as PDFs on WhatsApp.',
+      'Open WhatsApp from YAA ERP with the bill number, total and balance already typed. For quotations, invoices, receipts, returns and purchase bills.',
+    summary: 'Send quotation, bill and payment details on WhatsApp, already typed.',
     answer:
-      'YAA ERP shares quotations, invoices, delivery challans and payment receipts on WhatsApp as PDFs. The customer gets the document itself with your firm’s details on it, so there is nothing to print, scan or download and attach by hand.',
-    benefit: 'Paperwork they’ll open',
+      'YAA ERP opens WhatsApp with a message already typed: the bill number, date, total, amount paid and balance. It works for quotations, invoices, payment receipts, returns and purchase bills. You read it and press send. To send the document itself, download the PDF and attach it in the chat.',
+    benefit: 'Nothing to type, nothing to look up',
     points: [
       {
-        title: 'The bill arrives before they leave',
-        text: 'Share it at the counter, and they have a copy they can find again.',
+        title: 'The figures are filled in',
+        text: 'The bill number, total, amount paid and balance come from the bill. You read the message and press send.',
       },
-      { title: 'A document, not a photo', text: 'A clean PDF with your logo, GSTIN and signature.' },
-      { title: 'Every step of the sale', text: 'Quotation, proforma, order, challan, invoice and receipt.' },
-      { title: 'Suppliers too', text: 'Send purchase requests and bills the same way.' },
+      {
+        title: 'A document, not a photo',
+        text: 'Download a clean PDF with your logo, GSTIN and signature, and attach it in the chat.',
+      },
+      {
+        title: 'From the first price to the last payment',
+        text: 'Quotations, invoices, receipts and returns each have a message.',
+      },
+      { title: 'Suppliers too', text: 'Purchase bills, returns and the payments you make work the same way.' },
     ],
     swaps: [
-      ['Print, sign, photograph, crop and send', 'Share the PDF from the invoice'],
-      ['“Please send that bill again”, three months later', 'Find the invoice and share it again'],
-      ['Send the wrong file from your downloads folder', 'Share from the document you have open'],
+      ['Type the bill number, total and balance by hand', 'Open WhatsApp with all three filled in'],
+      ['“Please send that bill again”, three months later', 'Find the invoice and download the PDF again'],
+      ['Search your phone for the customer’s number', 'WhatsApp opens on the number you saved with them'],
     ],
     howTo: {
       q: 'How do I send an invoice on WhatsApp?',
       steps: [
         'Open the invoice, or find it in the list.',
-        'Choose the WhatsApp option.',
-        'Check the customer’s number.',
-        'Send. They receive the invoice as a PDF.',
+        'Choose Share, then WhatsApp. It opens with the bill number, total and balance typed.',
+        'Read the message and press send.',
+        'If they want the document too, download the PDF and attach it in the chat.',
       ],
     },
     example: {
@@ -1120,21 +1143,24 @@ export const MODULES: ModuleContent[] = [
       rows: [
         ['They ask for a price', 'Quotation'],
         ['They need approval', 'Proforma invoice'],
-        ['Goods leave', 'Delivery challan'],
         ['You bill the sale', 'Tax invoice'],
+        ['Something comes back', 'Sales return'],
         ['They pay', 'Payment receipt'],
       ],
       note: 'By the end, the whole sale is in one chat, and both of you can scroll back to it.',
     },
     faqs: [
-      { q: 'Can I send invoices on WhatsApp?', a: 'Yes. You can share an invoice as a PDF from the invoice list.' },
+      {
+        q: 'Can I send invoices on WhatsApp?',
+        a: 'Yes. WhatsApp opens with the invoice’s number, total and balance already typed, and you press send. To send the document too, download the PDF and attach it.',
+      },
       {
         q: 'Which documents can I share?',
-        a: 'Quotations, proforma invoices, orders, delivery challans, invoices, receipts and purchase documents.',
+        a: 'Quotations, proforma invoices, invoices, payment receipts, sales returns, purchase bills, purchase returns and payments to suppliers. Sales orders, delivery challans and purchase requests can be printed or saved as a PDF.',
       },
       {
         q: 'Does my customer need YAA ERP to open the bill?',
-        a: 'No. They receive a normal PDF that opens on their phone.',
+        a: 'No. They get a normal WhatsApp message, and a normal PDF if you attach one.',
       },
       {
         q: 'Does the PDF show my logo and GSTIN?',
@@ -1168,14 +1194,14 @@ export const MODULES: ModuleContent[] = [
     ],
     swaps: [
       ['Share one password with the whole shop', 'Give each person a login and a role'],
-      ['Hope nobody opens the profit report', 'Staff logins don’t show reports or settings'],
+      ['Hope nobody touches the settings', 'Settings, firms and branches open only for admins'],
       ['Ask around when an entry changes', 'Look it up in the activity log'],
     ],
     howTo: {
       q: 'How do I limit what a staff member can see?',
       steps: [
         'Open Settings, then Permission, and add a role.',
-        'Choose the modules that role can use.',
+        'Tick what the role may do in each module: add, view, edit, delete or approve.',
         'Open Staff, add the person and give them the role.',
         'Assign them to a branch, so they work only with that branch’s data.',
       ],
@@ -1197,7 +1223,10 @@ export const MODULES: ModuleContent[] = [
         a: 'Yes. Give each role access to specific modules and assign staff to a branch.',
       },
       { q: 'Can I see who made a change?', a: 'Activity logs show admins the actions taken in the account.' },
-      { q: 'Can staff see reports and settings?', a: 'No. Reports, settings, firms and branches are kept for admins.' },
+      {
+        q: 'Can staff see reports and settings?',
+        a: 'Settings, firms and branches are for admins only, and so are the client revenue reports. For the reports in Sale Management, set the permission in the person’s role.',
+      },
       { q: 'Can I log in without a password?', a: 'Yes. You can sign in with your mobile number and a one-time code.' },
     ],
     related: ['multi-firm-and-branches', 'ai-copilot', 'reports-and-dashboards'],
@@ -1213,65 +1242,3 @@ export const findModule = (slug: string) => {
 };
 
 export const modulesOf = (suite: Suite) => MODULES.filter((m) => m.suite === suite);
-
-export const REPORT_GROUPS = [
-  {
-    name: 'Transactions',
-    count: 8,
-    ask: 'Did we make money this month?',
-    items: [
-      'Bill-wise profit',
-      'Sales register',
-      'Purchase register',
-      'Day book',
-      'Profit and loss',
-      'Cashflow',
-      'Balance sheet',
-    ],
-  },
-  {
-    name: 'Stock',
-    count: 8,
-    ask: 'What’s sitting on the shelf, and what is it worth?',
-    items: ['Stock valuation', 'Low stock', 'Item movement', 'Item-wise profit', 'Category-wise sales'],
-  },
-  {
-    name: 'Purchases',
-    count: 6,
-    ask: 'Where is the buying money going?',
-    items: ['Purchase summary', 'Supplier statement', 'Returns', 'Requests', 'Payments out'],
-  },
-  {
-    name: 'Sales',
-    count: 12,
-    ask: 'Who buys the most, and who earns us the most?',
-    items: ['Sales performance', 'Customer statement', 'Party-wise profit', 'Orders', 'Challans', 'Estimates'],
-  },
-  {
-    name: 'Collections and banking',
-    count: 5,
-    ask: 'Who still owes us, and for how long?',
-    items: ['Collections', 'Receipts', 'Rep-wise collection', 'Customer ageing', 'Bank statement'],
-  },
-  {
-    name: 'Expenses',
-    count: 3,
-    ask: 'Which small costs are adding up?',
-    items: ['Expense summary', 'Expenses by category', 'Expense transactions'],
-  },
-  {
-    name: 'GST and tax',
-    count: 10,
-    ask: 'What does the accountant need?',
-    items: [
-      'GSTR-1 summary',
-      'GSTR-2 summary',
-      'GSTR-3B summary',
-      'GSTR-9 summary',
-      'HSN summary',
-      'SAC summary',
-      'Sales by GST rate',
-      'TDS/TCS',
-    ],
-  },
-];
