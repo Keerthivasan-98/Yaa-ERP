@@ -1,15 +1,15 @@
-// npm run build:cpanel https://your-domain [launch]
-// Makes the website as plain files in `out`, adds what an Apache host needs, and packs it for cPanel’s File Manager. With the word `launch`, the countdown of scripts/launch.mjs stands in front of the website until the launch.
+// npm run build:cpanel https://your-domain
+// Makes the website as plain files in `out`, adds what an Apache host needs, and packs it for cPanel’s File Manager. A build made before the launch has the countdown of scripts/launch.mjs in front of the website.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { cpSync, existsSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { CHOSEN, CONFIRM, SUBJECT, TODO } from '../content/mail.ts';
 import { DEMO_TOPICS } from '../content/demo.ts';
 import { SITE } from '../lib/site.ts';
 import { COLOR } from '../lib/tokens.ts';
 import { LAUNCH_AT } from '../lib/launch.ts';
-import { launchPage } from './launch.mjs';
+import { launchPage, localCheck, localPage } from './launch.mjs';
 
 // The address goes into the search links, the sitemap, the emails and .htaccess, so it is asked for and never guessed.
 if (existsSync('.env.local')) process.loadEnvFile('.env.local');
@@ -51,7 +51,7 @@ let rules = readFileSync('out/.htaccess', 'utf8').replaceAll('\r\n', '\n').repla
 const php = (value) => `json_decode(<<<'JSON'\n${JSON.stringify(value)}\nJSON\n, true)`;
 
 // A new key for every build, so it is never in Git.
-const key = process.argv[3] === 'launch' ? randomBytes(6).toString('hex') : '';
+const key = Date.now() < LAUNCH_AT ? randomBytes(6).toString('hex') : '';
 if (key) {
   cpSync('hosting/launch/gate.php', 'out/launch/gate.php');
   const settings = { at: LAUNCH_AT / 1000, key, page: launchPage(url) };
@@ -80,7 +80,23 @@ writeFileSync(
   `<?php\n// Made by scripts/cpanel.mjs from content/mail.ts. Change it there.\nreturn ${php(words)};\n`,
 );
 
+/** Without PHP, `out` on this computer needs its own countdown. It is added after the zip is made, so the live website never gets it. */
+const addLocalCountdown = () => {
+  if (!key) return;
+  for (const entry of readdirSync('out', { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
+    const path = join(entry.parentPath, entry.name);
+    const depth = relative('out', path).split(/[\\/]/).length - 1;
+    writeFileSync(
+      path,
+      readFileSync(path, 'utf8').replace('<head>', () => `<head>${localCheck(depth)}`),
+    );
+  }
+  writeFileSync('out/launch/preview.html', localPage(url));
+};
+
 if (preview) {
+  addLocalCountdown();
   console.log(`\nA preview for ${url}, in out. Don’t upload it: build again with the address of the website.`);
   process.exit();
 }
@@ -93,6 +109,7 @@ try {
 } catch (e) {
   console.warn(`The zip file was not made: ${e.message}`);
 }
+addLocalCountdown();
 console.log(`\nReady for ${url}\n  out${existsSync(ZIP) ? `\n  ${ZIP}, to upload and extract in cPanel` : ''}`);
 if (key)
   console.log(

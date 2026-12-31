@@ -13,10 +13,10 @@ const page = Object.entries({
   TEST: 'false',
 }).reduce((html, [name, value]) => html.replaceAll(`{{${name}}}`, () => value), template as string);
 
-/** On Vercel’s live address, every page is the countdown until the launch. The clock of the server decides. After it, this does nothing. On cPanel, hosting/launch/gate.php does the same. */
+/** On Vercel’s live address and in `npm run dev`, every page is the countdown until the launch. Vercel’s preview deployments show the website. The clock of the server decides. After it, this does nothing. On cPanel, hosting/launch/gate.php does the same. */
 export function proxy() {
   const left = LAUNCH_AT - Date.now();
-  if (left <= 0 || process.env.VERCEL_ENV !== 'production') return NextResponse.next();
+  if (left <= 0 || process.env.VERCEL_ENV === 'preview') return NextResponse.next();
   return new NextResponse(
     page.replace('{{LEFT}}', () => (left / 1000).toFixed(2)),
     { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Launch': 'waiting' } },
