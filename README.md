@@ -104,15 +104,16 @@ The contact, demo, trial and price forms go through `app/api/enquiry/route.node.
 
 ## Putting it on cPanel
 
-`npm run build:cpanel` makes the website as plain files in `out`, and packs them as `yaa-erp-cpanel.zip`. Plain `npm run build` is for Vercel and any host with Node.js, and makes no `out`.
+`npm run build:cpanel https://your-domain` makes the website as plain files in `out`, and packs them as `yaa-erp-cpanel.zip`. Plain `npm run build` is for Vercel and any host with Node.js, and makes no `out`.
 
 1. In cPanel, open File Manager and the folder of the domain. Upload the zip there and extract it. The files must lie in that folder itself, not in a folder called `out`. Turn on “Show hidden files”, because `.htaccess` is needed.
 2. The mailbox in `lib/site.ts` must exist on the same host. The forms are sent by `hosting/cpanel/api/enquiry.php` through the host’s own mail program, so there is no password to set. It needs PHP 7.4 or newer.
-3. When the SSL certificate works, remove the `#` from the four redirect lines in `hosting/cpanel/.htaccess`.
+3. When the SSL certificate works, remove the `#` from the four redirect lines in `.htaccess` on the host, and in `hosting/cpanel/.htaccess` for the next build.
 
-- The address in links is `https://yaaerp.com`. For another one, set `NEXT_PUBLIC_SITE_URL` before the build.
+- The address is needed for the search links, the sitemap, the emails and the redirect. Instead of typing it each time, you can set `NEXT_PUBLIC_SITE_URL` in `.env.local`. Without an address the build stops. For another domain, build again.
 - The words of the emails are in `content/mail.ts` for both kinds of host. Their look is in `lib/mailLayout.ts` and again in `enquiry.php`, so change both.
 - Server routes in `*.node.ts` files are left out of the plain files.
+- `.htaccess` also protects the site: it hides backups, logs and hidden files, lets only the form script run as PHP, and tells the browser to load scripts only from this site and Google Analytics. When you add an outside service, such as a video or a map, add its address to `Content-Security-Policy` there, or the browser blocks it.
 
 ## When GST rules change
 
