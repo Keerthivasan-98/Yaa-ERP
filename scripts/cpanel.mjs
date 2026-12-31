@@ -1,12 +1,14 @@
-// npm run build:cpanel https://your-domain
-// Makes the website as plain files in `out`, adds what an Apache host needs, and packs it for cPanel’s File Manager.
+// npm run build:cpanel https://your-domain [launch]
+// Makes the website as plain files in `out`, adds what an Apache host needs, and packs it for cPanel’s File Manager. With the word `launch`, the countdown of scripts/launch.mjs stands in front of the website until the launch.
 import { execFileSync, spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { cpSync, existsSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CHOSEN, CONFIRM, SUBJECT, TODO } from '../content/mail.ts';
 import { DEMO_TOPICS } from '../content/demo.ts';
 import { SITE } from '../lib/site.ts';
 import { COLOR } from '../lib/tokens.ts';
+import { LAUNCH_AT, launchPage } from './launch.mjs';
 
 // The address goes into the search links, the sitemap, the emails and .htaccess, so it is asked for and never guessed.
 if (existsSync('.env.local')) process.loadEnvFile('.env.local');
@@ -44,7 +46,26 @@ for (const entry of readdirSync('out', { recursive: true, withFileTypes: true })
     rmSync(join(entry.parentPath, entry.name), { recursive: true, force: true });
 
 cpSync('hosting/cpanel', 'out', { recursive: true });
-writeFileSync('out/.htaccess', readFileSync('out/.htaccess', 'utf8').replaceAll('SITE_HOST', address.host));
+let rules = readFileSync('out/.htaccess', 'utf8').replaceAll('\r\n', '\n').replaceAll('SITE_HOST', address.host);
+const php = (value) => `json_decode(<<<'JSON'\n${JSON.stringify(value)}\nJSON\n, true)`;
+
+// A new key for every build, so it is never in Git.
+const key = process.argv[3] === 'launch' ? randomBytes(6).toString('hex') : '';
+if (key) {
+  for (const file of ['gate.php', 'guest-1.webp', 'guest-2.webp'])
+    cpSync(`hosting/launch/${file}`, `out/launch/${file}`);
+  const settings = { at: LAUNCH_AT / 1000, key, page: launchPage(url) };
+  writeFileSync('out/launch/settings.php', `<?php\n// Made by scripts/cpanel.mjs.\nreturn ${php(settings)};\n`);
+  const put = (before, added) => {
+    if (!rules.includes(before)) throw new Error(`hosting/cpanel/.htaccess has no line “${before.trim()}”.`);
+    rules = rules.replace(before, () => added + before);
+  };
+  put('RewriteCond %{REQUEST_URI} !^/api/enquiry\\.php$\n', 'RewriteCond %{REQUEST_URI} !^/launch/gate\\.php$\n');
+  put('# The forms\n', readFileSync('hosting/launch/rules.htaccess', 'utf8').replaceAll('\r\n', '\n'));
+  rules +=
+    '\n# A browser must not keep the countdown\n<If "%{REQUEST_URI} == \'/launch/gate.php\'">\n  Header set Cache-Control no-store\n</If>\n';
+}
+writeFileSync('out/.htaccess', rules);
 const words = {
   site: { name: SITE.name, email: SITE.email, url },
   color: COLOR,
@@ -56,7 +77,7 @@ const words = {
 };
 writeFileSync(
   'out/api/words.php',
-  `<?php\n// Made by scripts/cpanel.mjs from content/mail.ts. Change it there.\nreturn json_decode(<<<'WORDS'\n${JSON.stringify(words)}\nWORDS\n, true);\n`,
+  `<?php\n// Made by scripts/cpanel.mjs from content/mail.ts. Change it there.\nreturn ${php(words)};\n`,
 );
 
 if (preview) {
@@ -73,3 +94,7 @@ try {
   console.warn(`The zip file was not made: ${e.message}`);
 }
 console.log(`\nReady for ${url}\n  out${existsSync(ZIP) ? `\n  ${ZIP}, to upload and extract in cPanel` : ''}`);
+if (key)
+  console.log(
+    `\nThe countdown runs until ${new Date(LAUNCH_AT).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}, India time.\n  The website before that, for the team only: ${url}/?team=${key}\n  A rehearsal with 10 seconds: ${url}/?rehearsal=${key}`,
+  );

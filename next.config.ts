@@ -14,8 +14,6 @@ const config: NextConfig = {
   env: { NEXT_PUBLIC_SITE_URL: siteUrl },
   poweredByHeader: false,
   turbopack: { root: __dirname },
-  // The logo inside the emails. The host copies only the files that a route is known to read.
-  outputFileTracingIncludes: { '/api/enquiry': ['./public/logo-full.png'] },
   images: { unoptimized: plainFiles, formats: ['image/avif', 'image/webp'] },
 };
 

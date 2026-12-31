@@ -1,11 +1,9 @@
 // Sends the forms by email: one message to the team, and a confirmation to whoever asked for a demo or a trial. Only the server uses this file, because it reads the mail password.
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
 import nodemailer, { type SendMailOptions } from 'nodemailer';
 import { DEMO_TOPICS } from '@/content/demo';
 import { CHOSEN, CONFIRM, SUBJECT, TODO } from '@/content/mail';
 import type { Enquiry } from './enquiry';
-import { button, facts, heading, LOGO_ID, page, paragraph, steps } from './mailLayout';
+import { button, facts, heading, page, paragraph, steps } from './mailLayout';
 import { SITE } from './site';
 
 const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM, MAIL_TO } = process.env;
@@ -27,21 +25,9 @@ const post = () =>
     socketTimeout: 10000,
   });
 
-/** The logo travels inside the message, because many mailboxes hide pictures from the web. Without it the message shows the name instead. */
-const logo = async () => {
-  try {
-    const content = await readFile(path.join(process.cwd(), 'public', 'logo-full.png'));
-    return [{ filename: 'yaa-erp.png', content, cid: LOGO_ID, contentDisposition: 'inline' as const }];
-  } catch (e) {
-    console.error('The logo is missing from an email:', e);
-    return [];
-  }
-};
-
 const send = async (from: string, message: SendMailOptions) => {
   const sent = await post().sendMail({
     from: { name: from, address: MAIL_FROM || SMTP_USER! },
-    attachments: await logo(),
     ...message,
   });
   if (!sent.accepted.length) throw new Error('No recipient was accepted.');
@@ -49,7 +35,7 @@ const send = async (from: string, message: SendMailOptions) => {
 
 const spaced = (phone: string) => `+91 ${phone.slice(0, 5)} ${phone.slice(5)}`;
 
-/** Resolves when the mail server has accepted the message. “Reply” in the mailbox writes to the visitor, if they left an address. */
+/** Resolves when the mail server has accepted the message. “Reply” in the mailbox writes to the visitor. */
 export const mailEnquiry = async (enquiry: Enquiry) => {
   const { form, name, phone, email, business, message, topics } = enquiry;
   const received = new Date().toLocaleString('en-IN', {
@@ -66,18 +52,16 @@ export const mailEnquiry = async (enquiry: Enquiry) => {
     ['Message', message],
     ['Received', received],
   ].filter(([, value]) => value);
-  const todo = email
-    ? TODO[form]
-    : TODO[form].replace(/, or reply.*/, '.').replace('Answer by phone', 'They left only a phone number, so call them');
+  const todo = TODO[form];
   await send(`${SITE.name} website`, {
     to: MAIL_TO || SITE.email,
-    replyTo: email ? { name, address: email } : undefined,
+    replyTo: { name, address: email },
     subject: `${SUBJECT[form]} from ${name}${business ? `, ${business}` : ''}`,
     text: `${todo}\n\n${rows.map(([label, value]) => `${label}: ${value.replace(/\n/g, label === 'Message' ? '\n' : ', ')}`).join('\n')}`,
     html: page(
       todo,
       heading(SUBJECT[form]) + paragraph(todo) + facts(rows) + button(`Call ${spaced(phone)}`, `tel:+91${phone}`),
-      `Sent from the ${SITE.name} website.${email ? ' Reply to this email, and it goes to the visitor.' : ''}`,
+      `Sent from the ${SITE.name} website. Reply to this email, and it goes to the visitor.`,
     ),
   });
 };

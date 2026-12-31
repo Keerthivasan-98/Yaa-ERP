@@ -115,8 +115,6 @@ export const EnquiryForm = ({
   );
   const wide = { gridColumn: '1 / -1' };
   const words = WORDS[form];
-  // They get a confirmation by email. The rule itself is in lib/enquiry.ts, which is fetched only when the form is sent.
-  const needsEmail = form === 'demo' || form === 'trial';
 
   if (state === 'sent')
     return (
@@ -185,8 +183,8 @@ export const EnquiryForm = ({
         },
       })}
       {field('business', 'Business name (optional)', { autoComplete: 'organization' })}
-      {field('email', needsEmail ? 'Email' : 'Email (optional)', {
-        required: needsEmail,
+      {field('email', 'Email', {
+        required: true,
         autoComplete: 'email',
         type: 'email',
       })}

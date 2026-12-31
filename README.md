@@ -97,7 +97,7 @@ Search for `TODO(client)`: prices, privacy policy, terms and the AI crawler deci
 
 The contact, demo, trial and price forms go through `app/api/enquiry/route.node.ts` to `lib/mail.ts`, which emails them to the address in `lib/site.ts`. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` in `.env.local`, and in the host’s environment variables for the live site. Then deploy again and send a test message.
 
-- “Reply” in the mailbox writes to the visitor, if they left an email address.
+- “Reply” in the mailbox writes to the visitor. Every form needs an email address.
 - Whoever asks for a demo or a free trial also gets a confirmation. Its words are in `CONFIRM` in `content/mail.ts`, and the look of every email, with the logo, is in `lib/mailLayout.ts`. An address gets at most one an hour.
 - “Start free trial” opens the demo page with its form set to the trial, until `NEXT_PUBLIC_APP_URL` is set.
 - If the mail server refuses a message, the visitor is told that it was not sent, and the reason is in the server log.
@@ -115,6 +115,15 @@ The contact, demo, trial and price forms go through `app/api/enquiry/route.node.
 - The words of the emails are in `content/mail.ts` for both kinds of host. Their look is in `lib/mailLayout.ts` and again in `enquiry.php`, so change both.
 - Server routes in `*.node.ts` files are left out of the plain files.
 - `.htaccess` also protects the site: it hides backups, logs and hidden files, lets only the form script run as PHP, and tells the browser to load scripts only from this site and Google Analytics. When you add an outside service, such as a video or a map, add its address to `Content-Security-Policy` there, or the browser blocks it.
+
+## The launch at New Year
+
+Until 1 January 2027, 12:00 am India time (`LAUNCH_AT` in `scripts/launch.mjs`), a countdown can stand in front of the website on cPanel.
+
+- `npm run launch:try` shows it on this computer with 10 seconds, at `http://localhost:3200`. `/again` starts it again, `/again/60` with 60 seconds.
+- `npm run build:cpanel https://your-domain launch` makes the zip with the countdown. It prints two private links: one opens the website early for the team, the other shows a rehearsal. The key in them is new in every build and is not in Git.
+- The clock of the server decides (`hosting/launch/gate.php`). After the launch the countdown never comes back, also if the clock is wrong later.
+- After the launch, build without `launch`, upload that zip, and delete the folder `launch` on the host.
 
 ## When GST rules change
 

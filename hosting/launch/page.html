@@ -1,0 +1,511 @@
+<!doctype html>
+<!-- The page before the launch: a shop at night, with the countdown on its shutter. At midnight the shutter goes up, and the camera walks in, to the website. scripts/launch.mjs fills in the words in double braces. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{NAME}} opens on 1 January 2027</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta property="og:title" content="{{NAME}} opens on 1 January 2027">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:image" content="{{URL}}/opengraph-image">
+<meta property="og:site_name" content="{{NAME}}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#081b25">
+<link rel="icon" href="/icon.png">
+<link rel="preload" href="{{FONT}}" as="font" type="font/woff2" crossorigin>
+<noscript><meta http-equiv="refresh" content="30"></noscript>
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;src:url({{FONT}}) format('woff2');font-display:swap}
+*{box-sizing:border-box;margin:0}
+html{background:#081b25}
+@media (min-width:1920px) and (min-height:900px){html{font-size:112.5%}}
+@media (min-width:2400px) and (min-height:1200px){html{font-size:150%}}
+@media (min-width:3600px) and (min-height:1800px){html{font-size:225%}}
+body{
+  --ink:#153a4c;--dark:#0e2a38;--raised:#1f4a5f;--gold:#ffc24b;--soft:#b7c9d2;
+  --street:clamp(3.25rem,11svh,6.5rem);
+  --g:clamp(8.5rem,17vw,17rem); /* a guest beside the shop */
+  --shop-w:min(58rem,118svh,calc(100vw - 2*var(--g) - 5rem));
+  --shop-h:min(66svh,37rem,calc(var(--shop-w)*1.15));
+  --night:0;
+  height:100svh;min-height:18rem;overflow:hidden;position:relative;
+  font-family:Archivo,Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;
+}
+.scene,.scene>*{position:absolute}
+.scene{inset:0;transform-origin:50% calc(100% - var(--street) - var(--shop-h)*.36);overflow:hidden;
+  background:linear-gradient(#071821 0,#0e2a38 48%,#1d4a5f 88%)}
+.stars{inset:0 0 35%;background:
+  radial-gradient(circle,#fff 1px,transparent 1.7px) 3rem 2rem/13rem 11rem,
+  radial-gradient(circle,#b7c9d2 1px,transparent 1.5px) 8rem 7rem/17rem 15rem,
+  radial-gradient(circle,#ffc24b 1px,transparent 1.6px) 5rem 9rem/29rem 23rem;
+  mask:linear-gradient(#000 30%,transparent),radial-gradient(min(46vw,48rem) 24svh at 50% 10svh,transparent 85%,#000);mask-composite:intersect;animation:twinkle 5s ease-in-out infinite}
+.moon{--m:min(9vw,14svh,5.5rem);width:var(--m);height:var(--m);border-radius:50%;left:calc(6% + var(--path,.5)*78%);
+  top:calc(16svh + (var(--path,.5) - .5)*(var(--path,.5) - .5)*18svh);
+  background:radial-gradient(circle at 36% 34%,#fff8e2,#ffe7ad 62%,#f3cf82);
+  box-shadow:0 0 5rem 1rem #ffe7ad42;transition:opacity .8s}
+canvas{inset:0;width:100%;height:100%;pointer-events:none}
+.town{left:0;right:0;bottom:var(--street);height:46svh;display:flex;align-items:flex-end;gap:.5vw}
+.house{flex:1 0 3.4rem;background:#0b232f;padding:.7rem .5rem 0;display:grid;grid-template-columns:repeat(auto-fill,.55rem);
+  grid-auto-rows:.8rem;gap:.75rem .6rem;justify-content:center;align-content:start;overflow:hidden}
+.house:nth-child(even){background:#102f3e}
+.house i{background:#173e50;border-radius:1px;transition:background .7s,box-shadow .7s}
+.house i.on{background:#ffd27a;box-shadow:0 0 .6rem #ffc24b80}
+.road{left:0;right:0;bottom:0;height:var(--street);background:linear-gradient(#0a2029,#06151c);border-top:3px solid #24526a}
+.dim{inset:0;background:#030d12;opacity:calc(var(--night)*.62);transition:opacity .5s;pointer-events:none}
+
+.words{left:0;right:0;top:0;height:calc(100svh - var(--street) - var(--shop-h));display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:1rem 1.25rem .8rem;transition:opacity .5s}
+h1{font-size:clamp(1.55rem,min(5.2vw,6.2svh),3.9rem);line-height:1.06;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+h1 b{display:inline-block;color:var(--gold);font-weight:inherit}
+.short,.sign span{display:none}
+.name{color:var(--gold);font-weight:800;font-size:1.12em;white-space:nowrap}
+.grand{display:inline-block;margin-right:.35em;padding:.12em .6em .16em;border-radius:4px;background:var(--gold);color:var(--ink);font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.words p{margin-top:.6em;color:var(--soft);font-size:clamp(1rem,min(2.4vw,2.6svh),1.4rem);line-height:1.4;text-wrap:balance}
+
+.shop{left:50%;bottom:var(--street);width:var(--shop-w);height:var(--shop-h);translate:-50% 0;display:grid;grid-template:auto auto minmax(0,1fr)/100%}
+.glow{position:absolute;inset:18% -14% -8%;border-radius:50%;background:radial-gradient(closest-side,#ffd98a,#ffc24b66 55%,transparent);opacity:0;transition:opacity 1.6s}
+.sign{position:relative;justify-self:center;width:66%;padding:clamp(.3rem,1.3svh,.9rem);background:var(--ink);border-radius:5px 5px 0 0;
+  color:var(--gold);text-align:center;font-weight:800;letter-spacing:-.02em;font-size:clamp(1.1rem,min(4vw,4svh),2.3rem);line-height:1.15}
+.awning{--f:calc(var(--shop-w)/13);position:relative;z-index:3;height:calc(var(--f)*1.05);
+  background:repeating-linear-gradient(90deg,var(--gold) 0 var(--f),#fff 0 calc(2*var(--f)));
+  mask:radial-gradient(calc(var(--f)/2) at 50% calc(100% - var(--f)/2),#000 98%,transparent) 0 0/var(--f) 100%,linear-gradient(#000,#000) 0 0/100% calc(100% - var(--f)/2) no-repeat;
+  filter:brightness(.82);transition:filter 1.4s}
+.front{position:relative;margin:calc(var(--shop-w)/-26) 3.5% 0;overflow:hidden;container-type:size;border:solid var(--raised);border-width:0 .55rem;
+  background:linear-gradient(#ffdf9c,#fff3d6 65%,#ffe3a6)}
+.shelf{position:absolute;left:0;right:0;height:17cqh;display:flex;align-items:flex-end;justify-content:space-around;padding:0 3%;border-bottom:.4rem solid #5a8296}
+.shelf i{display:block;border-radius:3px 3px 0 0}
+.bench{position:absolute;inset:auto 0 0;height:13cqh;background:linear-gradient(var(--gold) .4rem,var(--raised) 0)}
+.open{position:absolute;inset:0 0 13cqh;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink);padding:5cqh 4cqw 0}
+.open>*{opacity:0}
+.open div{width:min(74cqw,30rem,92cqh);background:#fff;border-radius:8px;padding:5cqh 4cqw;box-shadow:0 1.2rem 2.4rem -.8rem #0e2a3870}
+.open img{display:block;width:80%;height:auto;margin:0 auto 3cqh}
+.open strong{display:block;font-size:clamp(1.25rem,min(6.6cqw,9.4cqh),2.7rem);line-height:1.08;letter-spacing:-.035em;font-weight:800}
+.open span{display:block;margin-top:.5em;font-size:clamp(1rem,min(3.4cqw,5cqh),1.35rem);font-weight:600;text-wrap:balance}
+.open mark{padding:.02em .25em;border-radius:3px;background:var(--gold);color:inherit;font-weight:800;line-height:1.45}
+
+.shutter{position:absolute;inset:0 -.5rem;z-index:2;display:grid;place-items:center;border-bottom:.8rem solid #4a5a63;
+  background:repeating-linear-gradient(#93a5ae 0,#c3ced3 .4rem,#a0b1b9 1rem,#6d808a 1.1rem)}
+.shutter::after{content:'';position:absolute;left:50%;bottom:.55rem;width:4.5rem;height:.55rem;translate:-50% 0;border-radius:2px;background:#35454e}
+.board{width:min(90cqw,40rem);display:grid;gap:min(3.6cqh,1.2rem);justify-items:center;padding-top:calc(var(--shop-w)/30)}
+.logo{width:min(58cqw,19rem,62cqh);background:#fff;border-radius:6px;padding:min(2.4cqh,.8rem) min(3cqw,1.2rem);box-shadow:0 .6rem 1.2rem -.5rem #0e2a3899}
+.logo img{display:block;width:100%;height:auto}
+.time{display:flex;gap:min(3cqw,1.4rem)}
+.unit{text-align:center}
+.pair{display:flex;gap:min(.9cqw,.35rem);font-size:min(16cqw,27cqh,7rem);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.digit{position:relative;width:.74em;height:1.16em;overflow:hidden;border-radius:.09em;color:#fff;
+  background:linear-gradient(#1c485d 0 49%,#0a222e 49% 51%,var(--ink) 51%);box-shadow:0 .12em .2em -.08em #0e2a38b3}
+.digit b{position:absolute;inset:0;display:grid;place-items:center;font-weight:inherit;padding-right:.04em}
+.digit b.in{animation:drop .42s cubic-bezier(.3,1.25,.6,1)}
+.digit b.out{animation:fall .3s ease-in forwards}
+.unit:last-child .digit{color:var(--gold)}
+.unit small{display:inline-block;margin-top:.45rem;padding:.12rem .6rem;border-radius:4px;background:#0e2a38;color:#fff;font-size:clamp(.875rem,2.6cqw,1.05rem);font-weight:600}
+.strip{background:var(--gold);color:var(--ink);font-weight:700;border-radius:5px;padding:.5rem 1rem;font-size:clamp(.95rem,min(3.2cqw,5cqh),1.25rem);line-height:1.25;text-align:center;text-wrap:balance}
+.big{position:absolute;inset:0;display:none;place-items:center;font-size:min(74cqh,64cqw);font-weight:800;letter-spacing:-.07em;line-height:.8;color:var(--ink);padding:calc(var(--shop-w)/30) .07em 0 0}
+.big b{font-weight:inherit;animation:pop .95s cubic-bezier(.2,1.3,.4,1) both;text-shadow:0 .03em 0 #ffffff66}
+.last .board{visibility:hidden}
+.last .big{display:grid}
+.last .words{opacity:0}
+.last .moon{opacity:.35}
+.last .shutter{animation:shake .11s linear infinite alternate}
+
+.lift .big{opacity:0;transition:opacity .15s}
+.lift .moon{opacity:1}
+.lift .shutter{animation:lift 2s cubic-bezier(.55,.05,.3,1) forwards}
+.lift .glow{opacity:.9}
+.lift .awning{filter:none}
+.lift .dim{opacity:0}
+.lift .words{opacity:0}
+.lift .open>*{animation:rise .8s cubic-bezier(.2,1.2,.4,1) 1.1s forwards}
+.light{position:absolute;inset:0;background:#efefef;opacity:0;pointer-events:none}
+.enter .scene{animation:walk 1.5s cubic-bezier(.6,0,.8,.4) forwards}
+.enter .light{animation:show .9s ease-in .55s forwards}
+
+/* The two who launch the website, in lit arches on both sides of the shop */
+.guests{inset:0;pointer-events:none}
+.guest{position:absolute;bottom:calc(var(--street)*.3);width:var(--g);text-align:center;margin:0}
+.guest:first-child{left:calc((100vw - var(--shop-w))/4 - var(--g)/2)}
+.guest:last-child{right:calc((100vw - var(--shop-w))/4 - var(--g)/2)}
+.guest::before{content:'';position:absolute;left:-14%;right:-14%;bottom:0;height:100svh;opacity:0;transition:opacity .6s;
+  background:linear-gradient(#fff3d000,#ffe7ad4d);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
+.arch{position:relative;overflow:hidden;border:.35rem solid var(--gold);border-bottom:0;border-radius:calc(var(--g)/2) calc(var(--g)/2) 0 0;
+  background:radial-gradient(circle at 50% 38%,#fff6de,#ffd98a 70%,#ffc24b);box-shadow:0 0 2.5rem #ffc24b40;transition:box-shadow 1.2s}
+.arch img{display:block;width:100%;height:auto;margin-top:11%}
+.plate{position:relative;margin:0 -4%;padding:0 .5rem .6rem;background:#fff;color:var(--ink);border-radius:6px;overflow:hidden;line-height:1.28;box-shadow:0 .8rem 1.6rem -.6rem #000a}
+.plate b{display:block;white-space:nowrap;margin:0 -.5rem .4rem;padding:.42rem .2rem .46rem;background:var(--gold);font-size:clamp(1rem,1.5vw,1.5rem);font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.plate span{display:block;font-size:clamp(.875rem,1vw,1rem);font-weight:600;text-wrap:balance}
+.plate span+span{font-weight:500;color:#494949}
+.last .guest::before{opacity:1}
+.lift .guest::before{opacity:0}
+.lift .arch{box-shadow:0 0 4rem 1rem #ffc24b99}
+.lift .guest{animation:hop .7s ease-out .3s}
+
+.sound{position:absolute;left:50%;bottom:calc(var(--street)/2);transform:translate(-50%,50%);display:flex;align-items:center;gap:.6rem;min-height:2.75rem;padding:.4rem 1.2rem;
+  border:0;border-radius:6px;background:var(--gold);color:var(--ink);font:700 clamp(1rem,1.2vw,1.15rem)/1.2 Archivo,Arial,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 .4rem 1.4rem #0009;transition:opacity .5s,background .3s,color .3s}
+.sound[hidden]{display:none}
+.sound:hover{background:#ffd27a}
+.sound:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sound svg{width:1.4rem;height:1.4rem;flex:none}
+.sound .waves{display:none}
+.sound[aria-pressed=true]{background:var(--raised);color:#fff}
+.sound[aria-pressed=true] .waves{display:block}
+.sound[aria-pressed=true] .cross{display:none}
+.enter .sound{opacity:0;pointer-events:none}
+
+.test{position:absolute;left:.75rem;top:.75rem;padding:.3rem .7rem;border-radius:4px;background:#c0262d;font-size:.95rem;font-weight:700}
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media (max-width:899px),(max-height:479px){.moon{--m:2.9rem;top:1.6svh}}
+/* Upright phones and tablets: the guests stand side by side above the shop */
+@media (max-width:899px) and (orientation:portrait){
+  body{--street:clamp(3.4rem,8svh,5rem);--g:min(47.5vw,20rem);--photo:clamp(4.5rem,13svh,12rem);--words:clamp(4.9rem,11svh,8rem);--guests:calc(var(--photo) + var(--names,7.2rem));
+    --shop-w:min(94vw,46rem);--shop-h:calc(100svh - var(--street) - var(--words) - var(--guests) - .75rem)}
+  .moon{display:none}
+  .words{height:var(--words);padding:.6rem 1rem 0}.words p{margin-top:.25em;font-size:1rem}.long{display:none}.words .short{display:inline}
+  h1{font-size:clamp(1.3rem,min(5.2vw,4svh),2.4rem)}
+  .guests{inset:var(--words) 0 auto;height:var(--guests);display:flex;justify-content:center;align-items:flex-start;gap:1.5vw}
+  .guest,.guest:first-child,.guest:last-child{position:relative;inset:auto;flex:none;display:flex;flex-direction:column}
+  .guest::before{height:calc(var(--words) + var(--guests));bottom:auto;top:calc(var(--words)*-1)}
+  .arch{align-self:center;width:calc(var(--photo)*.98);height:var(--photo);border-radius:calc(var(--photo)/2) calc(var(--photo)/2) 0 0}
+  .arch img{margin-top:6%}
+  .plate{margin:0;padding:0 .1rem .4rem}.plate b{margin:0 -.1rem .25rem;padding:.3rem .1rem .34rem;font-size:clamp(.95rem,4.2vw,1.3rem)}.plate span{line-height:1.22;letter-spacing:-.015em}
+}
+@media (min-width:600px) and (max-width:899px) and (orientation:portrait) and (min-height:900px){body{--photo:19svh;--names:7.2rem}.plate b{font-size:1.4rem}.plate span{font-size:1.05rem}h1{font-size:2.1rem}}
+@media (max-width:345px) and (orientation:portrait){body{--names:5.5rem}.words p{font-size:.875rem}.plate span+span{display:none}}
+@media (max-width:899px) and (orientation:portrait) and (max-height:719px){.board .logo{display:none}}
+@media (max-width:599px){.board{gap:min(4cqh,1.5rem)}.logo{width:66cqw}
+  .pair{font-size:min(17.2cqw,24cqh)}.time{gap:2.4cqw}.front{margin-inline:2%}.sign{width:74%;padding:.25rem}.house{flex-basis:3rem}}
+@media (max-height:479px){body{--shop-h:72svh;--shop-w:min(calc(100vw - 2*var(--g) - 3.5rem),46rem);--street:3.2rem;--g:clamp(7rem,17vw,9rem)}.sign span{display:inline}.plate b{font-size:.95rem}.plate span+span{display:none}.guest{bottom:.3rem}.words p,.logo{display:none}.words{padding-block:.3rem}}
+@keyframes twinkle{50%{opacity:.55}}
+@keyframes drop{from{transform:translateY(-105%)}}
+@keyframes fall{to{transform:translateY(105%)}}
+@keyframes pop{0%{transform:scale(1.7);opacity:0}25%{opacity:1}100%{transform:none}}
+@keyframes shake{from{transform:translate(calc(var(--night)*-.16rem),0)}to{transform:translate(calc(var(--night)*.16rem),calc(var(--night)*-.22rem))}}
+@keyframes lift{12%{transform:translateY(1.5%)}100%{transform:translateY(-103%)}}
+@keyframes rise{from{opacity:0;transform:translateY(2rem) scale(.9)}to{opacity:1;transform:none}}
+@keyframes hop{40%{transform:translateY(-.9rem)}}
+@keyframes walk{to{transform:scale(5)}}
+@keyframes show{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,::after{animation-duration:.01s!important}.last .shutter,.stars{animation:none}.enter .scene{animation:none}.enter .light{animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <canvas></canvas>
+  <div class="town" aria-hidden="true"></div>
+  <div class="road"></div>
+  <div class="dim"></div>
+  <header class="words">
+    <h1>A new year. <b>A new start for your business.</b></h1>
+    <p><b class="grand">Grand Launch</b> <span class="long">Launching at midnight by <b class="name">Jc. HGF Boopathi B</b> and <b class="name">JC. Gopinath G</b></span><span class="short">Launching at midnight by</span></p>
+  </header>
+  <div class="shop">
+    <div class="glow"></div>
+    <div class="sign" aria-hidden="true">{{NAME}}<span> Grand Launch</span></div>
+    <div class="awning"></div>
+    <div class="front">
+      <div class="shelf" style="top:16cqh"></div>
+      <div class="shelf" style="top:48cqh"></div>
+      <div class="bench"></div>
+      <div class="open" aria-hidden="true"><div><img src="/logo-full.png" alt="" width="720" height="187"><strong>Happy New Year 2027</strong><span>{{NAME}} is launched by <mark>Jc.&nbsp;HGF&nbsp;Boopathi&nbsp;B</mark> and <mark>JC.&nbsp;Gopinath&nbsp;G</mark></span></div></div>
+      <div class="shutter">
+        <div class="board">
+          <div class="logo"><img src="/logo-full.png" alt="{{NAME}}" width="720" height="187"></div>
+          <div class="time" aria-hidden="true"></div>
+          <div class="strip">Opens 1 January 2027, 12:00&nbsp;am</div>
+        </div>
+        <div class="big" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+  <div class="guests">
+    <figure class="guest">
+      <div class="arch"><img src="/launch/guest-1.webp" alt="Jc. HGF Boopathi B" width="560" height="615"></div>
+      <figcaption class="plate"><b>Jc. HGF Boopathi B</b><span>Sweydham Associates</span><span>Coach -<br>JIB L Rasipuram 1.0 &amp; 2.0</span></figcaption>
+    </figure>
+    <figure class="guest">
+      <div class="arch"><img src="/launch/guest-2.webp" alt="JC. Gopinath G" width="560" height="615"></div>
+      <figcaption class="plate"><b>JC. Gopinath G</b><span>Polyhills Electric Pvt.&nbsp;Ltd.</span><span>Charter Chairman -<br>JIB L Rasipuram 2.0</span></figcaption>
+    </figure>
+  </div>
+</div>
+<div class="light"></div>
+<button class="sound" type="button" aria-pressed="false" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path class="cross" d="m22 9-6 6m0-6 6 6"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  <span>Turn on sound for the launch</span>
+</button>
+<p class="hidden" role="status"></p>
+<noscript><p class="test" style="background:#153a4c">This page opens the website by itself after midnight, India time.</p></noscript>
+<script>
+// The server says how many seconds are left. The clock of the visitor's device is used only to count them down.
+const LEFT = {{LEFT}}, TEST = {{TEST}};
+const end = Date.now() + LEFT * 1000;
+const $ = (q) => document.querySelector(q), body = document.body;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+if (TEST) body.insertAdjacentHTML('beforeend', '<p class="test">Test</p>');
+
+// ---- the town and the shelves
+let seed = 7;
+const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const town = $('.town');
+for (let i = 0; i < Math.min(16, Math.ceil(innerWidth / 62)); i++) {
+  const house = document.createElement('div');
+  house.className = 'house';
+  house.style.height = 38 + rand() * 62 + '%';
+  for (let k = 0; k < 40; k++) house.append(document.createElement('i'));
+  town.append(house);
+}
+const windows = [...town.querySelectorAll('i')].map((el) => ({ el, at: rand() }));
+/** `share` of the windows are lit. */
+const light = (share) => windows.forEach((w) => w.el.classList.toggle('on', w.at < share));
+document.querySelectorAll('.shelf').forEach((shelf) => {
+  for (let i = 0; i < 11; i++) {
+    const thing = document.createElement('i');
+    thing.style.cssText = `width:${2.6 + rand() * 3}cqw;height:${7 + rand() * 7}cqh;background:${['#ffc24b', '#7fb2c8', '#1f4a5f', '#fff'][Math.floor(rand() * 4)]}`;
+    shelf.append(thing);
+  }
+});
+
+// ---- the clock
+const time = $('.time');
+time.innerHTML = ['hours', 'minutes', 'seconds'].map((u) => `<div class="unit"><div class="pair"><span class="digit"><b></b></span><span class="digit"><b></b></span></div><small>${u}</small></div>`).join('');
+const digits = [...time.querySelectorAll('.digit')];
+const show = (text) => digits.forEach((box, i) => {
+  if (box.dataset.now === text[i]) return;
+  const first = !box.dataset.now;
+  box.dataset.now = text[i];
+  const old = box.lastElementChild, next = document.createElement('b');
+  next.textContent = text[i];
+  if (first || calm) return old.replaceWith(next);
+  old.className = 'out';
+  next.className = 'in';
+  box.append(next);
+  setTimeout(() => old.remove(), 320);
+});
+const two = (n) => String(n).padStart(2, '0');
+
+// ---- the sound, made here: no file to load. Browsers allow it only after a tap on the button.
+const sound = (() => {
+  let ctx, out, noise, opened = 0, last = 0;
+  /** A tone that starts at `t`, slides from one pitch to another and dies away. */
+  const tone = (t, from, to, length, level, type = 'sine', into = out) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(from, t);
+    if (to !== from) o.frequency.exponentialRampToValueAtTime(to, t + length * 0.6);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(level, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    o.connect(g).connect(into);
+    o.start(t);
+    o.stop(t + length + 0.02);
+  };
+  /** A burst of noise through a filter: claps, metal, explosions. */
+  const hiss = (t, length, level, type, from, to = from, q = 1) => {
+    const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    n.buffer = noise;
+    n.loop = true;
+    f.type = type;
+    f.Q.value = q;
+    f.frequency.setValueAtTime(from, t);
+    if (to !== from) f.frequency.exponentialRampToValueAtTime(to, t + length);
+    g.gain.setValueAtTime(level, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    n.connect(f).connect(g).connect(out);
+    n.start(t, Math.random());
+    n.stop(t + length + 0.02);
+  };
+  const drum = (t, level) => { tone(t, 165, 46, 0.55, level); hiss(t, 0.05, level * 0.35, 'highpass', 1800); };
+  const bell = (t) => [[880, 0.16], [1760, 0.07], [2640, 0.035]].forEach(([p, level], i) => tone(t, p, p, 1.8 - i * 0.4, level));
+  const shutter = (t) => {
+    tone(t, 62, 88, 2.1, 0.22, 'triangle');
+    for (let i = 0; i < 26; i++) { const at = t + 0.12 + i * 0.07; hiss(at, 0.06, 0.24 + (i % 3) * 0.06, 'bandpass', 1500 + (i % 4) * 420, undefined, 5); }
+    tone(t + 1.98, 150, 60, 0.35, 0.5);
+    hiss(t + 1.98, 0.2, 0.3, 'bandpass', 900, 500, 2);
+  };
+  const pitch = (n) => 440 * 2 ** ((n - 69) / 12);
+  /** Four bars, written for this page. Each note: the half beat it starts on, its height, its length in half beats. */
+  const TUNE = [[0,74,1],[1,78,1],[2,81,2],[4,78,1],[5,81,1],[6,83,2],[8,83,1],[9,81,1],[10,79,2],[12,76,1],[13,79,1],[14,83,2],[16,81,1],[17,85,1],[18,88,2],[20,85,1],[21,83,1],[22,81,2],[24,86,1],[25,81,1],[26,78,1],[27,81,1],[28,86,4]];
+  const CHORDS = [[50, 66, 69, 74], [43, 67, 71, 74], [45, 64, 69, 73], [50, 66, 69, 74]];
+  const HALF = 0.225;
+  /** `late`: how many seconds of it are over already, when the sound is turned on in the middle. */
+  const tune = (start, late) => {
+    const at = (half) => start + half * HALF;
+    const play = (half, act) => { if (half * HALF >= late) act(at(half) - late); };
+    TUNE.forEach(([half, n, length]) => play(half, (t) => { tone(t, pitch(n), pitch(n), length * HALF + 0.35, 0.2, 'triangle'); tone(t, pitch(n + 12), pitch(n + 12), 0.3, 0.05); }));
+    CHORDS.forEach(([bass, ...rest], bar) => {
+      for (const k of [0, 3, 4, 7]) play(bar * 8 + k, (t) => tone(t, pitch(bass), pitch(bass), 0.4, 0.26, 'triangle'));
+      for (const k of [2, 6]) play(bar * 8 + k, (t) => rest.forEach((n) => tone(t, pitch(n), pitch(n), 0.32, 0.06, 'triangle')));
+    });
+    for (let half = 0; half < 29; half++) play(half, (t) => { if (half % 2 === 0) drum(t, 0.42); if (half % 4 === 2) hiss(t, 0.16, 0.22, 'bandpass', 1700, undefined, 0.8); hiss(t, 0.035, 0.05, 'highpass', 7000); });
+  };
+  const live = () => ctx && ctx.state === 'running' && button.getAttribute('aria-pressed') === 'true';
+  const level = (to, seconds) => { out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setValueAtTime(out.gain.value, ctx.currentTime); out.gain.linearRampToValueAtTime(to, ctx.currentTime + seconds); };
+
+  const button = $('.sound');
+  const Context = window.AudioContext || window.webkitAudioContext;
+  button.hidden = !Context;
+  button.onclick = async () => {
+    const on = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', on);
+    button.lastElementChild.textContent = on ? 'Sound is on' : 'Turn on sound for the launch';
+    if (!ctx) {
+      ctx = new Context();
+      const limit = ctx.createDynamicsCompressor();
+      out = ctx.createGain();
+      out.connect(limit).connect(ctx.destination);
+      noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      const data = noise.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      await ctx.resume();
+      if (opened) tune(ctx.currentTime + 0.05, Math.max(0, (Date.now() - opened) / 1000 - 1.1));
+    }
+    level(on ? 0.85 : 0, 0.08);
+    if (on && !opened) bell(ctx.currentTime + 0.05);
+  };
+  // A phone stops the sound when the visitor looks at something else for a moment.
+  document.addEventListener('visibilitychange', () => { if (ctx && !document.hidden) ctx.resume(); });
+  return {
+    count: (left) => {
+      if (!ctx) return;
+      const t = ctx.currentTime + 0.01, power = 0.35 + (10 - left) * 0.055;
+      drum(t, power);
+      if (left <= 5) drum(t + 0.5, power * 0.55);
+      if (left <= 3) { drum(t + 0.25, power * 0.4); drum(t + 0.75, power * 0.5); }
+    },
+    open: () => {
+      opened = Date.now();
+      if (!ctx) return;
+      shutter(ctx.currentTime + 0.02);
+      tune(ctx.currentTime + 1.1, 0);
+    },
+    firework: () => {
+      if (!live() || Date.now() - last < 260) return;
+      last = Date.now();
+      const t = ctx.currentTime + 0.01, far = 0.5 + Math.random() * 0.5;
+      hiss(t, 1.1, 0.26 * far, 'lowpass', 900, 90);
+      tone(t, 95, 38, 0.5, 0.26 * far);
+      for (let i = 0; i < 7; i++) hiss(t + 0.18 + Math.random() * 0.6, 0.025, 0.05 * far, 'highpass', 3500);
+    },
+    fade: () => { if (ctx) level(0, 1.3); },
+  };
+})();
+
+// ---- fireworks
+const canvas = $('canvas'), ctx = canvas.getContext('2d');
+let sparks = [], rockets = [], running = false;
+const size = () => { const d = Math.min(devicePixelRatio || 1, 2); canvas.width = innerWidth * d; canvas.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+const COLOURS = ['#ffc24b', '#ffffff', '#5cc6d0', '#ffdf9c', '#ff8a5c'];
+const launch = () => rockets.push({ x: innerWidth * (0.06 + Math.random() * 0.88), y: innerHeight * 0.8, to: innerHeight * (0.06 + Math.random() * 0.3), v: innerHeight * (0.7 + Math.random() * 0.3), c: COLOURS[Math.floor(Math.random() * COLOURS.length)] });
+const burst = ({ x, y, c }) => {
+  sound.firework();
+  const n = innerWidth < 700 ? 54 : 90, ring = Math.random() < 0.35, power = Math.min(innerWidth, 1100) * 0.26;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + Math.random() * 0.1, v = power * (ring ? 0.9 : 0.2 + Math.random() * 0.8);
+    sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, fade: 0.55 + Math.random() * 0.4, c: Math.random() < 0.2 ? '#fff' : c });
+  }
+};
+let before = 0;
+const frame = (now) => {
+  const dt = Math.min((now - before) / 1000, 0.05);
+  before = now;
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.fillStyle = 'rgba(0,0,0,.2)';
+  ctx.fillRect(0, 0, innerWidth, innerHeight);
+  ctx.globalCompositeOperation = 'lighter';
+  rockets = rockets.filter((r) => {
+    r.y -= r.v * dt;
+    ctx.fillStyle = r.c;
+    ctx.fillRect(r.x - 1, r.y, 2.5, 12);
+    if (r.y > r.to) return true;
+    burst(r);
+  });
+  sparks = sparks.filter((s) => {
+    s.life -= s.fade * dt;
+    if (s.life <= 0) return false;
+    s.vx *= 1 - 1.6 * dt;
+    s.vy = s.vy * (1 - 1.6 * dt) + 95 * dt;
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    ctx.globalAlpha = Math.min(1, s.life * 1.6);
+    ctx.fillStyle = s.c;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, 2.1, 0, 7);
+    ctx.fill();
+    return true;
+  });
+  ctx.globalAlpha = 1;
+  if (running) requestAnimationFrame(frame);
+};
+const celebrate = () => {
+  if (calm) return;
+  size();
+  addEventListener('resize', size);
+  running = true;
+  requestAnimationFrame((now) => { before = now; frame(now); });
+  launch(); launch(); launch();
+  setInterval(() => { if (!document.hidden) { launch(); if (Math.random() < 0.6) launch(); } }, 330);
+};
+
+// ---- the opening
+/** Asks the server for this page again. Before the launch it answers with the countdown, and after it with the website. */
+const open = async () => {
+  try {
+    const answer = await fetch(TEST ? location.pathname : location.href, { cache: 'no-store' });
+    return answer.headers.get('x-launch') !== 'waiting';
+  } catch { return false; }
+};
+/** Replaces this page, so that the Back button never leads to the countdown. */
+const enter = () => (TEST || location.hash ? location.replace(location.pathname) : location.reload());
+let done = false;
+const start = async () => {
+  done = true;
+  // The device slept through midnight: no show, straight to the website.
+  if (Date.now() - end > 15000) return enter();
+  // `last` stays, because it hides the clock
+  body.classList.add('last', 'lift');
+  $('[role=status]').textContent = 'Happy New Year 2027. {{NAME}} is launched by Jc. HGF Boopathi B and JC. Gopinath G.';
+  light(1);
+  sound.open();
+  celebrate();
+  const seen = wait(calm ? 4000 : 8500);
+  await wait(500);
+  while (!(await open())) await wait(1000);
+  await seen;
+  body.classList.add('enter');
+  sound.fade();
+  await wait(calm ? 300 : 1500);
+  enter();
+};
+
+let shown;
+const tick = () => {
+  if (done) return;
+  const ms = end - Date.now(), left = Math.ceil(ms / 1000);
+  if (ms <= 0) return start();
+  if (left === shown) return;
+  shown = left;
+  show(two(Math.floor(left / 3600)) + two(Math.floor(left / 60) % 60) + two(left % 60));
+  const near = Math.max(0, 1 - left / 21600); // the last six hours
+  body.style.setProperty('--path', near);
+  if (left > 10) return light(0.15 + near * 0.75);
+  // The last ten: the windows go dark one after another, and the shutter shakes more and more.
+  body.classList.add('last');
+  body.style.setProperty('--night', (11 - left) / 10);
+  light(((left - 1) / 10) * 0.8);
+  $('.big').innerHTML = `<b>${left}</b>`;
+  sound.count(left);
+  if (left === 10) $('[role=status]').textContent = 'Ten seconds left';
+};
+tick();
+setInterval(tick, 50);
+document.addEventListener('visibilitychange', tick);
+// A page that the browser kept from before the launch
+addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+</script>
+</body>
+</html>

@@ -6,7 +6,6 @@ declare(strict_types=1);
 const WINDOW_S = 600;
 const LIMIT = 5;
 const CONFIRM_AGAIN_S = 3600;
-const LOGO_ID = 'logo@yaa-erp';
 
 ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
@@ -93,7 +92,6 @@ function page(string $preview, string $body, string $note): string
 {
     global $c, $site;
     $font = FONT;
-    $logo = LOGO_ID;
     $host = preg_replace('#^https?://#', '', $site['url']);
     $preview = safe($preview);
     $note = safe($note);
@@ -109,7 +107,7 @@ function page(string $preview, string $body, string $note): string
 <div style="display:none;max-height:0;overflow:hidden">$preview</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="{$c['page']}"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
-<tr><td bgcolor="#ffffff" style="padding:20px 28px;border-bottom:4px solid {$c['gold']}"><img src="cid:$logo" width="185" height="48" alt="{$site['name']}" style="display:block;border:0;$font;font-size:24px;font-weight:bold;color:{$c['ink']}"></td></tr>
+<tr><td bgcolor="#ffffff" style="padding:10px 16px;border-bottom:4px solid {$c['gold']}"><img src="{$site['url']}/logo-email.png" width="209" height="68" alt="{$site['name']}" style="display:block;border:0;$font;font-size:24px;font-weight:bold;color:{$c['ink']}"></td></tr>
 <tr><td bgcolor="#ffffff" style="padding:32px 28px">$body</td></tr>
 <tr><td bgcolor="{$c['inkDark']}" style="padding:22px 28px;$font;font-size:14px;line-height:1.6;color:{$c['inkSoft']}">
 <strong style="color:#ffffff">Plan. Manage. <span style="color:{$c['gold']}">Grow.</span></strong><br>
@@ -143,19 +141,13 @@ function post(string $from, string $to, array $reply, string $subject, string $t
     global $site;
     // PHP 8 ends the lines of the headers with CRLF, and older versions with what the system uses. The body does the same.
     $n = PHP_VERSION_ID >= 80000 ? "\r\n" : PHP_EOL;
-    $part = fn(string $type, string $content, string $extra = '') => "Content-Type: $type{$n}Content-Transfer-Encoding: base64$extra$n$n" . chunk_split(base64_encode($content), 76, $n);
-    $outer = 'yaa-' . bin2hex(random_bytes(12));
-    $inner = 'yaa-' . bin2hex(random_bytes(12));
-    $body = "--$outer{$n}Content-Type: multipart/alternative; boundary=\"$inner\"$n$n"
-        . "--$inner$n" . $part('text/plain; charset=utf-8', $text)
-        . "--$inner$n" . $part('text/html; charset=utf-8', $html) . "--$inner--$n";
-    $logo = @file_get_contents(__DIR__ . '/../logo-full.png');
-    if ($logo) $body .= "--$outer$n" . $part('image/png; name="yaa-erp.png"', $logo, "{$n}Content-ID: <" . LOGO_ID . ">{$n}Content-Disposition: inline; filename=\"yaa-erp.png\"");
-    $body .= "--$outer--$n";
+    $part = fn(string $type, string $content) => "Content-Type: $type; charset=utf-8{$n}Content-Transfer-Encoding: base64$n$n" . chunk_split(base64_encode($content), 76, $n);
+    $edge = 'yaa-' . bin2hex(random_bytes(12));
+    $body = "--$edge$n" . $part('text/plain', $text) . "--$edge$n" . $part('text/html', $html) . "--$edge--$n";
     $headers = [
         'From' => person($from, $site['email']),
         'MIME-Version' => '1.0',
-        'Content-Type' => "multipart/related; boundary=\"$outer\"",
+        'Content-Type' => "multipart/alternative; boundary=\"$edge\"",
     ] + $more;
     if ($reply) $headers['Reply-To'] = person($reply[0], $reply[1]);
     return mail($to, forHeader($subject), $body, $headers, '-f' . $site['email']);
@@ -185,7 +177,7 @@ $confirms = $form === 'demo' || $form === 'trial';
 $fine = isset($words['subject'][$form])
     && length($name) >= 2 && length($name) <= 100
     && preg_match('/^[0-9]{10}$/D', $phone)
-    && ($email === '' ? !$confirms : strlen($email) <= 254 && filter_var($email, FILTER_VALIDATE_EMAIL) && !preg_match('/[\s"<>,;]/', $email))
+    && strlen($email) <= 254 && filter_var($email, FILTER_VALIDATE_EMAIL) && !preg_match('/[\s"<>,;]/', $email)
     && length($business) <= 150 && length($message) <= 2000
     && is_array($topics) && count($topics) <= 12;
 foreach (is_array($topics) ? $topics : [] as $topic) $fine = $fine && is_string($topic) && preg_match('//u', $topic) && length($topic) <= 60;
@@ -196,7 +188,6 @@ $spaced = '+91 ' . substr($phone, 0, 5) . ' ' . substr($phone, 5);
 
 // ---------- to the team ----------
 $todo = $words['todo'][$form];
-if ($email === '') $todo = str_replace('Answer by phone', 'They left only a phone number, so call them', (string) preg_replace('/, or reply.*/s', '.', $todo));
 $received = new DateTime('now', new DateTimeZone('Asia/Kolkata'));
 $rows = array_values(array_filter([
     ['Name', $name],
@@ -212,13 +203,13 @@ $lines = array_map(fn($row) => $row[0] . ': ' . ($row[0] === 'Message' ? $row[1]
 $sent = post(
     "{$site['name']} website",
     $site['email'],
-    $email === '' ? [] : [$name, $email],
+    [$name, $email],
     "$subject from $name" . ($business === '' ? '' : ", $business"),
     "$todo\n\n" . implode("\n", $lines),
     page(
         $todo,
         heading($subject) . paragraph($todo) . facts($rows) . button("Call $spaced", "tel:+91$phone"),
-        "Sent from the {$site['name']} website." . ($email === '' ? '' : ' Reply to this email, and it goes to the visitor.')
+        "Sent from the {$site['name']} website. Reply to this email, and it goes to the visitor."
     )
 );
 if (!$sent) {

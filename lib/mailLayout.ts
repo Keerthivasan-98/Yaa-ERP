@@ -2,8 +2,8 @@
 import { SITE } from './site';
 import { COLOR } from './tokens';
 
-/** The name under which the logo is attached. */
-export const LOGO_ID = 'logo@yaa-erp';
+/** Loaded from the website, because Gmail’s app does not show a logo that is attached. It has a white plate of its own: dark mode turns the header black, and the letters are dark. */
+const LOGO = `${SITE.url}/logo-email.png`;
 
 const escape = (text: string) =>
   text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -50,7 +50,7 @@ export const page = (preview: string, body: string, note: string) => `<!doctype 
 <div style="display:none;max-height:0;overflow:hidden">${escape(preview)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${COLOR.page}"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
-<tr><td bgcolor="#ffffff" style="padding:20px 28px;border-bottom:4px solid ${COLOR.gold}"><img src="cid:${LOGO_ID}" width="185" height="48" alt="${SITE.name}" style="display:block;border:0;${FONT};font-size:24px;font-weight:bold;color:${COLOR.ink}"></td></tr>
+<tr><td bgcolor="#ffffff" style="padding:10px 16px;border-bottom:4px solid ${COLOR.gold}"><img src="${LOGO}" width="209" height="68" alt="${SITE.name}" style="display:block;border:0;${FONT};font-size:24px;font-weight:bold;color:${COLOR.ink}"></td></tr>
 <tr><td bgcolor="#ffffff" style="padding:32px 28px">${body}</td></tr>
 <tr><td bgcolor="${COLOR.inkDark}" style="padding:22px 28px;${FONT};font-size:14px;line-height:1.6;color:${COLOR.inkSoft}">
 <strong style="color:#ffffff">Plan. Manage. <span style="color:${COLOR.gold}">Grow.</span></strong><br>
