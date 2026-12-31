@@ -47,7 +47,7 @@ One page, one main phrase. Before you write a new page, check that no page here 
 | `/` | GST billing and ERP software for small business | What does YAA ERP do? |
 | `/features` | ERP features for small business | What does ERP software do for a small business? |
 | `/sale-management` | billing and inventory software | What is billing and inventory software? |
-| `/client-management` | CRM with billing | What is a CRM with billing? |
+| `/client-management` | ERP with client management | What is an ERP with client management? |
 | `/why-yaa-erp` | ERP or billing software | Which type of software suits my business? |
 | `/pricing` | billing software price | What does it cost, and how do I ask? |
 | `/demo` | GST billing software demo | How do I see it with my own bill? |
@@ -74,7 +74,7 @@ One page, one main phrase. Before you write a new page, check that no page here 
 | `/industries/retail` | billing software for retail shop | Which billing software is best for a small shop? |
 | `/industries/wholesale-distribution` | distribution billing software | What does distribution billing software need? |
 | `/industries/pharmacy` | pharmacy billing software | What should pharmacy billing software do? |
-| `/industries/agencies-services` | CRM for small agency | Do small agencies need a CRM? |
+| `/industries/agencies-services` | ERP for small agency | Do small agencies need an ERP? |
 
 ### Guides, tools and answers
 

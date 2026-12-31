@@ -18,7 +18,7 @@ import { FEATURE_FAQS } from '@/content/search';
 import { pageMeta, SITE } from '@/lib/site';
 
 export const metadata = pageMeta(
-  'ERP Features: GST Billing, Inventory and CRM',
+  'ERP Features: GST Billing, Inventory and Clients',
   'See everything in YAA ERP: GST billing, batch-wise inventory, purchases, collections, reports, leads, subscriptions, AI Copilot and WhatsApp sharing.',
   '/features',
 );

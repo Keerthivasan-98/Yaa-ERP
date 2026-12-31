@@ -15,8 +15,8 @@ import { COMPARISON, DIFFERENCES, GENERAL_FAQS } from '@/content/pages';
 import { pageMeta, TRIAL_URL } from '@/lib/site';
 
 export const metadata = pageMeta(
-  'Billing App vs Accounting Software vs CRM',
-  'How YAA ERP compares with billing apps, desktop accounting software and standalone CRMs, what it adds, and when another kind of tool may suit you better.',
+  'Billing App vs Accounting Software vs ERP',
+  'How YAA ERP compares with billing apps, desktop accounting software and lead tracking apps, what it adds, and when another kind of tool may suit you better.',
   '/why-yaa-erp',
 );
 

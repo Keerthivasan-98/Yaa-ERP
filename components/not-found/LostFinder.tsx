@@ -40,7 +40,7 @@ const PAGES: Entry[] = [
   },
   {
     name: 'Why YAA ERP',
-    text: 'How it compares with billing apps, desktop accounting and standalone CRMs.',
+    text: 'How it compares with billing apps, desktop accounting and lead tracking apps.',
     also: 'compare alternative',
     href: '/why-yaa-erp',
     more: 'Open Why YAA ERP',

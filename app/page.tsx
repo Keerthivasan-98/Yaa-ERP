@@ -17,8 +17,8 @@ import { REPORT_COUNT } from '@/content/reports';
 import { pageMeta, SITE } from '@/lib/site';
 
 export const metadata = {
-  ...pageMeta('GST Billing, Inventory and CRM Software', SITE.metaDescription, '/'),
-  title: { absolute: 'YAA ERP: GST Billing, Inventory and CRM Software' },
+  ...pageMeta('GST Billing, Inventory and Client Management', SITE.metaDescription, '/'),
+  title: { absolute: 'YAA ERP: GST Billing, Inventory and Client Management' },
 };
 
 export default function Home() {

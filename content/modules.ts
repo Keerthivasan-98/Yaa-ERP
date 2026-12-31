@@ -721,7 +721,7 @@ export const MODULES: ModuleContent[] = [
     visual: 'leads',
     heading: 'The best lead is the one',
     marked: 'you call back.',
-    metaTitle: 'Lead Management and CRM Software for India',
+    metaTitle: 'Lead Management ERP Software for India',
     metaDescription:
       'Keep every enquiry, follow-up and client in one place. Track leads from open to converted, and turn them into clients without typing details again.',
     summary: 'Track leads and follow-ups, then turn a lead into a client.',
@@ -954,7 +954,7 @@ export const MODULES: ModuleContent[] = [
     visual: 'revenue',
     heading: 'One business.',
     marked: 'A view for each job.',
-    metaTitle: 'Client Revenue Dashboards and CRM Reports',
+    metaTitle: 'Client Revenue Dashboards and ERP Reports',
     metaDescription:
       'Give owners revenue trends, payment status and top clients, and give staff their own leads and follow-ups. Dashboards by role, with CSV export.',
     summary: 'Revenue, conversion and top clients, with a dashboard for each role.',

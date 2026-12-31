@@ -362,9 +362,9 @@ export const INDUSTRIES = [
     name: 'Agencies and services',
     heading: 'Win the client.',
     marked: 'Keep the renewal.',
-    metaTitle: 'CRM and Billing Software for Agencies',
+    metaTitle: 'ERP and Billing Software for Agencies',
     metaDescription:
-      'Track leads, reuse quotations, raise GST invoices and see which client subscriptions end soon. CRM and billing in one login for Indian agencies.',
+      'Track leads, reuse quotations, raise GST invoices and see which client subscriptions end soon. ERP and billing in one login for Indian agencies.',
     answer:
       'For agencies and service firms, YAA ERP follows a client from first enquiry to renewal. Track leads, send quotations, raise invoices and see which subscriptions end soon.',
     needs: [
@@ -440,7 +440,7 @@ export const GENERAL_FAQS: Faq[] = [
 ];
 
 export const COMPARISON = {
-  columns: ['Billing-only app', 'Desktop accounting', 'Standalone CRM', 'YAA ERP'],
+  columns: ['Billing-only app', 'Desktop accounting', 'Lead tracking app', 'YAA ERP'],
   rows: [
     ['GST invoices', 'Yes', 'Yes', 'Usually an add-on', 'Yes'],
     ['Inventory with batch and expiry', 'Often', 'Often', 'Rarely', 'Yes'],

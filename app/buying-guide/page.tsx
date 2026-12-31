@@ -86,7 +86,7 @@ export default function Page() {
             {
               kind: 'Compare',
               name: 'Why YAA ERP',
-              text: 'How it compares with billing apps, desktop accounting and standalone CRMs.',
+              text: 'How it compares with billing apps, desktop accounting and lead tracking apps.',
               href: '/why-yaa-erp',
             },
             {

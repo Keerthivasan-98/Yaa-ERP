@@ -42,7 +42,7 @@ export const SUITE_PAGES: Record<SuitePageContent['suite'], SuitePageContent> = 
     suite: 'client-management',
     story: 'client',
     meta: [
-      'CRM, Quotation and Subscription Software',
+      'ERP, Quotation and Subscription Software',
       'Follow each client from first enquiry to renewal. Leads, quotations, GST invoices, payments and subscriptions for Indian agencies and service firms.',
       '/client-management',
     ],

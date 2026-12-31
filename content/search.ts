@@ -28,8 +28,8 @@ export const EXPLAINED: Record<string, Explained> = {
     read: ['Questions to ask before you buy', '/buying-guide'],
   },
   'client-management': {
-    q: 'What is a CRM with billing?',
-    a: 'A CRM keeps every enquiry, follow-up and client in one place. A CRM with billing also makes the quotation, the GST invoice and the renewal for that client. You see the whole story on one record: how they found you, what they bought, what they paid and when their plan ends.',
+    q: 'What is an ERP with client management?',
+    a: 'It’s an ERP that keeps every enquiry, follow-up and client in one place. It also makes the quotation, the GST invoice and the renewal for that client. You see the whole story on one record: how they found you, what they bought, what they paid and when their plan ends.',
     need: 'Your leads are in one app, your bills in another, and renewals in your memory.',
     first: 'Add this week’s open enquiries, and give each one a next step and a date.',
     limit: 'Payments are recorded when they reach you. Clients aren’t charged automatically.',
@@ -180,8 +180,8 @@ export const EXPLAINED: Record<string, Explained> = {
     read: ['Batch and expiry tracking', '/blog/batch-and-expiry-tracking'],
   },
   'agencies-services': {
-    q: 'Do small agencies need a CRM?',
-    a: 'A small agency needs a CRM when enquiries, quotations and renewals no longer fit in one person’s head. That often happens with a second salesperson or around twenty regular clients. Before that, a spreadsheet can do. Choose a CRM that also makes GST invoices, so client details aren’t typed twice.',
+    q: 'Do small agencies need an ERP?',
+    a: 'A small agency needs an ERP when enquiries, quotations and renewals no longer fit in one person’s head. That often happens with a second salesperson or around twenty regular clients. Before that, a spreadsheet can do. Choose an ERP that also makes GST invoices, so client details aren’t typed twice.',
     need: 'Two people called the same lead, or nobody did.',
     first: 'Put every open lead in one list, with an owner and a next date.',
     limit: 'YAA ERP follows leads, bills and renewals. It isn’t a project or timesheet tool.',
