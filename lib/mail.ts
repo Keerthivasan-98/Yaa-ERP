@@ -2,33 +2,11 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import nodemailer, { type SendMailOptions } from 'nodemailer';
-import { DEMO_TOPICS } from '@/content/pages';
+import { DEMO_TOPICS } from '@/content/demo';
+import { CHOSEN, CONFIRM, SUBJECT, TODO } from '@/content/mail';
 import type { Enquiry } from './enquiry';
 import { button, facts, heading, LOGO_ID, page, paragraph, steps } from './mailLayout';
 import { SITE } from './site';
-
-const SUBJECT: Record<Enquiry['form'], string> = {
-  contact: 'Message',
-  demo: 'Demo request',
-  trial: 'Free trial request',
-  pricing: 'Price request',
-};
-
-/** The first line of the message to the team: what this person wants, and what to do about it. */
-const TODO: Record<Enquiry['form'], string> = {
-  contact: 'Someone wrote to us from the website. Answer by phone, or reply to this email.',
-  demo: 'Someone wants a demo. Call to fix a time, and prepare what they chose.',
-  trial: 'Someone wants the 7-day free trial. Call to help them set up their account.',
-  pricing: 'Someone asked for prices. Call, or reply to this email with a quote.',
-};
-
-/** What the visitor’s choices above the form are called. */
-const CHOSEN: Record<Enquiry['form'], string> = {
-  contact: 'About',
-  demo: 'Wants to see',
-  trial: 'Wants to try',
-  pricing: 'Business size',
-};
 
 const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM, MAIL_TO } = process.env;
 
@@ -102,33 +80,6 @@ export const mailEnquiry = async (enquiry: Enquiry) => {
       `Sent from the ${SITE.name} website.${email ? ' Reply to this email, and it goes to the visitor.' : ''}`,
     ),
   });
-};
-
-/** What the confirmation says, for each of the two forms that send one. */
-const CONFIRM = {
-  demo: {
-    subject: 'We’ve received your demo request',
-    lead: 'We’ve received your demo request.',
-    call: 'to fix a time.',
-    list: 'Your demo plan',
-    next: [
-      'We call you and agree on a time.',
-      'You pick one real sale, or one client, to use as the example.',
-      'We go through your plan in YAA ERP together.',
-      'You try it yourself, free for 7 days, before you decide.',
-    ],
-  },
-  trial: {
-    subject: 'We’ve received your free trial request',
-    lead: 'We’ve received your request for a 7-day free trial.',
-    call: 'to help you start.',
-    list: 'What you want to try',
-    next: [
-      'We call you and help you set up your account.',
-      'You make a bill or add a client of your own.',
-      'You use YAA ERP free for 7 days, and then decide.',
-    ],
-  },
 };
 
 /** Anyone can type any address into the form, so the confirmation repeats only a name that looks like one. A dot inside a word is parted, so that no mailbox turns it into a link. */

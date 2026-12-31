@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { COLOR } from '@/lib/tokens';
 
+export const dynamic = 'force-static';
+
 export const alt = 'YAA ERP: billing, stock and clients in one login';
 
 export const size = { width: 1200, height: 630 };

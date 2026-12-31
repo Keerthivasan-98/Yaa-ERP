@@ -9,7 +9,7 @@ import { HowTo } from '@/components/ui/HowTo';
 import { TextLink } from '@/components/ui/links';
 import { Section } from '@/components/ui/Section';
 import { SlugIcon } from '@/components/ui/SlugIcon';
-import { DEMO_TOPICS } from '@/content/pages';
+import { DEMO_TOPICS } from '@/content/demo';
 import { BUYING } from '@/content/resources';
 import { pageMeta, SITE } from '@/lib/site';
 

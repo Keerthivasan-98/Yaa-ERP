@@ -95,12 +95,24 @@ Search for `TODO(client)`: prices, privacy policy, terms and the AI crawler deci
 
 ## Forms by email
 
-The contact, demo, trial and price forms go through `app/api/enquiry/route.ts` to `lib/mail.ts`, which emails them to the address in `lib/site.ts`. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` in `.env.local`, and in the host’s environment variables for the live site. Then deploy again and send a test message.
+The contact, demo, trial and price forms go through `app/api/enquiry/route.node.ts` to `lib/mail.ts`, which emails them to the address in `lib/site.ts`. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` in `.env.local`, and in the host’s environment variables for the live site. Then deploy again and send a test message.
 
 - “Reply” in the mailbox writes to the visitor, if they left an email address.
-- Whoever asks for a demo or a free trial also gets a confirmation. Its words are in `CONFIRM` in `lib/mail.ts`, and the look of every email, with the logo, is in `lib/mailLayout.ts`. An address gets at most one an hour.
+- Whoever asks for a demo or a free trial also gets a confirmation. Its words are in `CONFIRM` in `content/mail.ts`, and the look of every email, with the logo, is in `lib/mailLayout.ts`. An address gets at most one an hour.
 - “Start free trial” opens the demo page with its form set to the trial, until `NEXT_PUBLIC_APP_URL` is set.
 - If the mail server refuses a message, the visitor is told that it was not sent, and the reason is in the server log.
+
+## Putting it on cPanel
+
+`npm run build:cpanel` makes the website as plain files in `out`, and packs them as `yaa-erp-cpanel.zip`. Plain `npm run build` is for Vercel and any host with Node.js, and makes no `out`.
+
+1. In cPanel, open File Manager and the folder of the domain. Upload the zip there and extract it. The files must lie in that folder itself, not in a folder called `out`. Turn on “Show hidden files”, because `.htaccess` is needed.
+2. The mailbox in `lib/site.ts` must exist on the same host. The forms are sent by `hosting/cpanel/api/enquiry.php` through the host’s own mail program, so there is no password to set. It needs PHP 7.4 or newer.
+3. When the SSL certificate works, remove the `#` from the four redirect lines in `hosting/cpanel/.htaccess`.
+
+- The address in links is `https://yaaerp.com`. For another one, set `NEXT_PUBLIC_SITE_URL` before the build.
+- The words of the emails are in `content/mail.ts` for both kinds of host. Their look is in `lib/mailLayout.ts` and again in `enquiry.php`, so change both.
+- Server routes in `*.node.ts` files are left out of the plain files.
 
 ## When GST rules change
 
