@@ -1,7 +1,9 @@
 'use client';
 import { useAutoAnimate } from '@formkit/auto-animate/react';
 import Box from '@mui/material/Box';
-import { type ReactNode, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { type ReactNode, Suspense, useEffect, useState } from 'react';
+import { Choice } from '@/components/ui/Choice';
 import { LIST } from '@/lib/styles';
 import { COLOR } from '@/lib/tokens';
 import { EnquiryForm } from './EnquiryForm';
@@ -10,8 +12,36 @@ export type Topic = { name: string; show: string; bring: string; icon: ReactNode
 
 const legend = { p: 0, mb: 1.5, fontWeight: 800, fontSize: '1.25rem', letterSpacing: '-0.02em' };
 
-/** The visitor ticks what they want to see, and a slip beside the form becomes the plan for their demo. `children` are the words at the top of the page. */
+type Wish = 'trial' | 'demo';
+
+const WISHES: Record<Wish, { name: string; pick: string; slip: string; add: string; sent: string }> = {
+  trial: {
+    name: '7-day free trial',
+    pick: 'What do you want to try first?',
+    slip: 'Your trial plan',
+    add: 'Add your details to ask for it.',
+    sent: 'Sent. We’ll call you to help you start.',
+  },
+  demo: {
+    name: 'A demo with us',
+    pick: 'What should we show you?',
+    slip: 'Your demo plan',
+    add: 'Add your number to book it.',
+    sent: 'Sent. We’ll call you to fix a time.',
+  },
+};
+
+/** “Start free trial” leads here with `?for=trial`. It stands alone, because only the browser knows the address of a page that was made in advance. */
+const FromLink = ({ onWish }: { onWish: (wish: Wish) => void }) => {
+  const wish = useSearchParams().get('for') === 'trial' ? 'trial' : 'demo';
+  useEffect(() => onWish(wish), [wish, onWish]);
+  return null;
+};
+
+/** The visitor chooses a trial or a demo and ticks what they want to see, and a slip beside the form becomes the plan for it. `children` are the words at the top of the page. */
 export const DemoPlanner = ({ topics, children }: { topics: Topic[]; children: ReactNode }) => {
+  const [wish, setWish] = useState<Wish>('demo');
+  const words = WISHES[wish];
   const [picked, setPicked] = useState<string[]>([]);
   const [who, setWho] = useState({ name: '', business: '' });
   const [sent, setSent] = useState(false);
@@ -33,6 +63,9 @@ export const DemoPlanner = ({ topics, children }: { topics: Topic[]; children: R
         rowGap: { xs: 4, md: 5 },
       }}
     >
+      <Suspense>
+        <FromLink onWish={setWish} />
+      </Suspense>
       <Box>{children}</Box>
 
       <Box
@@ -46,10 +79,37 @@ export const DemoPlanner = ({ topics, children }: { topics: Topic[]; children: R
           p: { xs: 2, sm: 3, lg: 4 },
         }}
       >
-        <EnquiryForm form="demo" topics={plan.map((t) => t.name)} onChange={setWho} onSent={() => setSent(true)}>
+        <EnquiryForm form={wish} topics={plan.map((t) => t.name)} onChange={setWho} onSent={() => setSent(true)}>
           <Box component="fieldset" sx={{ m: 0, mb: 3, p: 0, border: 0, minWidth: 0 }}>
             <Box component="legend" sx={legend}>
-              1. What should we show you?
+              What would you like?
+            </Box>
+            <Box
+              sx={{
+                display: 'grid',
+                gridTemplateColumns: '1fr 1fr',
+                gap: 0.5,
+                p: 0.5,
+                borderRadius: '6px',
+                bgcolor: COLOR.ink,
+              }}
+            >
+              {(Object.keys(WISHES) as Wish[]).map((w) => (
+                <Choice
+                  key={w}
+                  name="wish"
+                  checked={w === wish}
+                  onChoose={() => setWish(w)}
+                  sx={{ position: 'relative' }}
+                >
+                  {WISHES[w].name}
+                </Choice>
+              ))}
+            </Box>
+          </Box>
+          <Box component="fieldset" sx={{ m: 0, mb: 3, p: 0, border: 0, minWidth: 0 }}>
+            <Box component="legend" sx={legend}>
+              1. {words.pick}
             </Box>
             <Box
               sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(8.75rem, 40%), 1fr))', gap: 1 }}
@@ -116,7 +176,7 @@ export const DemoPlanner = ({ topics, children }: { topics: Topic[]; children: R
 
       <Box
         component="section"
-        aria-label="Your demo plan"
+        aria-label={words.slip}
         sx={{
           position: { md: 'sticky' },
           top: '6.5rem',
@@ -126,7 +186,7 @@ export const DemoPlanner = ({ topics, children }: { topics: Topic[]; children: R
         }}
       >
         <Box className="torn" sx={{ bgcolor: '#fff', px: { xs: 2, sm: 3 }, pt: 2.5, pb: 4 }}>
-          <Box sx={{ color: COLOR.note }}>Your demo plan</Box>
+          <Box sx={{ color: COLOR.note }}>{words.slip}</Box>
           <Box
             sx={{
               mt: 0.5,
@@ -188,9 +248,9 @@ export const DemoPlanner = ({ topics, children }: { topics: Topic[]; children: R
             sx={{ mt: 2, px: 1.5, py: 1.1, bgcolor: 'secondary.main', color: 'primary.main', fontWeight: 800 }}
           >
             {sent
-              ? 'Sent. We’ll call you to fix a time.'
+              ? words.sent
               : plan.length
-                ? `${plan.length} ${plan.length === 1 ? 'thing' : 'things'} to see. Add your number to book it.`
+                ? `${plan.length} ${plan.length === 1 ? 'thing' : 'things'} ${wish === 'trial' ? 'to try' : 'to see'}. ${words.add}`
                 : 'Tick a box to start your plan.'}
           </Box>
         </Box>

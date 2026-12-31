@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { type Enquiry, enquirySchema } from '@/lib/enquiry';
-import { mailEnquiry, mailReady } from '@/lib/mail';
+import { confirms, type Enquiry, enquirySchema } from '@/lib/enquiry';
+import { mailConfirmation, mailEnquiry, mailReady } from '@/lib/mail';
 
 const WINDOW_MS = 10 * 60 * 1000;
 
@@ -16,6 +16,27 @@ const limited = (ip: string) => {
   recent.push(now);
   hits.set(ip, recent);
   return recent.length > LIMIT;
+};
+
+/** One confirmation per address in this time, so that nobody can fill a stranger’s mailbox. */
+const CONFIRM_AGAIN_MS = 60 * 60 * 1000;
+
+const confirmed = new Map<string, number>();
+
+/** The request has arrived by now, so a confirmation that fails is written down and doesn’t trouble the visitor. */
+const confirm = async (enquiry: Enquiry) => {
+  const address = enquiry.email.toLowerCase();
+  if (!confirms(enquiry.form) || Date.now() - (confirmed.get(address) ?? 0) < CONFIRM_AGAIN_MS) return false;
+  if (confirmed.size > 5000) confirmed.clear();
+  confirmed.set(address, Date.now());
+  try {
+    await mailConfirmation(enquiry);
+    return true;
+  } catch (e) {
+    confirmed.delete(address);
+    console.error('Confirmation not sent:', e);
+    return false;
+  }
 };
 
 const webhook = process.env.ENQUIRY_WEBHOOK_URL;
@@ -43,9 +64,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'not_configured' }, { status: 503 });
   }
   try {
-    if (mailReady) await mailEnquiry(parsed.data);
-    else await postEnquiry(webhook!, parsed.data);
-    return NextResponse.json({ ok: true });
+    if (!mailReady) {
+      await postEnquiry(webhook!, parsed.data);
+      return NextResponse.json({ ok: true });
+    }
+    await mailEnquiry(parsed.data);
+    return NextResponse.json({ ok: true, confirmed: await confirm(parsed.data) });
   } catch (e) {
     console.error('Enquiry delivery failed:', e);
     return NextResponse.json({ error: 'delivery_failed' }, { status: 502 });

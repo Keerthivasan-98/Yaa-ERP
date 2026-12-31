@@ -6,7 +6,7 @@ import { SITE } from '@/lib/site';
  */
 export const LEGAL = {
   approved: false,
-  updated: '2026-12-28',
+  updated: '2026-12-31',
   /** Registered name of the business behind the software. While it is empty, both texts say “YAA ERP”. */
   company: '',
   /** Full postal address. */
@@ -64,7 +64,7 @@ export const PRIVACY: Clause[] = [
       rows: [
         [
           'Name, phone number, email, business name, message, and what you picked above the form',
-          'To call or write back to you',
+          'To call or write back to you, and to confirm by email that a demo or trial request arrived',
           'You send the demo, price or contact form',
         ],
         [

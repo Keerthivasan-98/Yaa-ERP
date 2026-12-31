@@ -95,9 +95,11 @@ Search for `TODO(client)`: prices, privacy policy, terms and the AI crawler deci
 
 ## Forms by email
 
-The contact, demo and price forms go through `app/api/enquiry/route.ts` to `lib/mail.ts`, which emails them to the address in `lib/site.ts`. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` in `.env.local`, and in the host’s environment variables for the live site. Then deploy again and send a test message.
+The contact, demo, trial and price forms go through `app/api/enquiry/route.ts` to `lib/mail.ts`, which emails them to the address in `lib/site.ts`. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` in `.env.local`, and in the host’s environment variables for the live site. Then deploy again and send a test message.
 
 - “Reply” in the mailbox writes to the visitor, if they left an email address.
+- Whoever asks for a demo or a free trial also gets a confirmation. Its words are in `CONFIRM` in `lib/mail.ts`, and the look of every email, with the logo, is in `lib/mailLayout.ts`. An address gets at most one an hour.
+- “Start free trial” opens the demo page with its form set to the trial, until `NEXT_PUBLIC_APP_URL` is set.
 - If the mail server refuses a message, the visitor is told that it was not sent, and the reason is in the server log.
 
 ## When GST rules change

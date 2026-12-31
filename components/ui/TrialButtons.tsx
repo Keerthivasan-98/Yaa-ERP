@@ -1,6 +1,6 @@
 import ArrowForward from '@mui/icons-material/ArrowForward';
 import Box from '@mui/material/Box';
-import { TRIAL_URL } from '@/lib/site';
+import { LOGIN_URL, TRIAL_URL } from '@/lib/site';
 import { ButtonLink } from './links';
 
 /** `more` is the second button. The features page needs its own, because the usual one leads there. */
@@ -25,15 +25,14 @@ export const TrialButtons = ({
     >
       Start 7-day free trial
     </ButtonLink>
-    {TRIAL_URL === '/demo' ? null : (
+    {LOGIN_URL ? (
       <ButtonLink href="/demo" event="book_demo_click" place={place} variant="outlined" color="inherit" size="large">
         Book a demo
       </ButtonLink>
-    )}
-    {TRIAL_URL === '/demo' ? (
+    ) : (
       <ButtonLink href={more.href} place={place} variant="outlined" color="inherit" size="large">
         {more.name}
       </ButtonLink>
-    ) : null}
+    )}
   </Box>
 );

@@ -19,6 +19,12 @@ type Values = typeof EMPTY;
 /** What changes with the page the form stands on. */
 const WORDS: Record<Enquiry['form'], { message: string; rows: number; button: string; thanks: string }> = {
   demo: { message: 'Anything to add? (optional)', rows: 2, button: 'Book a demo', thanks: ' to fix a time' },
+  trial: {
+    message: 'Anything to add? (optional)',
+    rows: 2,
+    button: 'Ask for a free trial',
+    thanks: ' to help you start',
+  },
   pricing: { message: 'Anything else? (optional)', rows: 2, button: 'Ask for prices', thanks: ' about prices' },
   contact: { message: 'Your message', rows: 4, button: 'Send message', thanks: '' },
 };
@@ -48,6 +54,8 @@ export const EnquiryForm = ({
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+  /** Whether a confirmation is on its way to the visitor’s mailbox. */
+  const [confirmed, setConfirmed] = useState(false);
   const thanks = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (state === 'sent') thanks.current?.focus();
@@ -77,6 +85,7 @@ export const EnquiryForm = ({
         body: JSON.stringify({ ...parsed.data, website }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      setConfirmed((await res.json()).confirmed === true);
       setState('sent');
       onSent?.();
       track('generate_lead', { form_id: form });
@@ -106,6 +115,8 @@ export const EnquiryForm = ({
   );
   const wide = { gridColumn: '1 / -1' };
   const words = WORDS[form];
+  // They get a confirmation by email. The rule itself is in lib/enquiry.ts, which is fetched only when the form is sent.
+  const needsEmail = form === 'demo' || form === 'trial';
 
   if (state === 'sent')
     return (
@@ -141,6 +152,11 @@ export const EnquiryForm = ({
           We have your details and will contact you on {values.phone.trim()}
           {words.thanks}.
         </Typography>
+        {confirmed ? (
+          <Typography sx={{ mt: 1.5, color: 'text.secondary', overflowWrap: 'anywhere' }}>
+            We’ve also sent a confirmation to {values.email.trim()}. If you don’t see it, look in your spam folder.
+          </Typography>
+        ) : null}
       </Box>
     );
   return (
@@ -169,7 +185,11 @@ export const EnquiryForm = ({
         },
       })}
       {field('business', 'Business name (optional)', { autoComplete: 'organization' })}
-      {field('email', 'Email (optional)', { autoComplete: 'email', type: 'email' })}
+      {field('email', needsEmail ? 'Email' : 'Email (optional)', {
+        required: needsEmail,
+        autoComplete: 'email',
+        type: 'email',
+      })}
       {field('message', words.message, { multiline: true, minRows: words.rows, sx: wide })}
       {under ? <Box sx={wide}>{under}</Box> : null}
       <Box aria-hidden sx={{ position: 'absolute', left: -9999 }}>

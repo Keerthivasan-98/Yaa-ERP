@@ -50,10 +50,10 @@ export const pageData = (name: string, description: string, path: string) => ({
 
 const appUrl = (process.env.NEXT_PUBLIC_APP_URL || '').replace(/\/$/, '');
 
-/** Until the app address is configured, the trial button leads to the demo form and the log-in link is hidden. */
+/** Until the app address is configured, the trial button leads to the demo page, with its form set to the trial, and the log-in link is hidden. */
 export const LOGIN_URL = appUrl ? `${appUrl}/login` : '';
 
-export const TRIAL_URL = LOGIN_URL || '/demo';
+export const TRIAL_URL = LOGIN_URL || '/demo?for=trial';
 
 export const pageMeta = (title: string, description: string, path: string, noindex = false): Metadata => ({
   title,
