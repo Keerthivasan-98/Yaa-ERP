@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography';
 import { PriceAsk } from '@/components/pricing/PriceAsk';
 import { SmallPrint } from '@/components/pricing/SmallPrint';
 import { TrialWeek } from '@/components/pricing/TrialWeek';
-import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { TrailData } from '@/components/seo/TrailData';
 import { CtaBand } from '@/components/ui/CtaBand';
 import { FaqList } from '@/components/ui/FaqList';
 import { Heading } from '@/components/ui/Heading';
@@ -28,7 +28,7 @@ export default function Page() {
     <>
       <Box sx={{ pt: { xs: 4, md: 5 }, pb: { xs: 7, md: 10 } }}>
         <Container>
-          <Breadcrumbs trail={[{ name: 'Pricing' }]} />
+          <TrailData trail={[{ name: 'Pricing' }]} />
           <PriceAsk>
             <Typography variant="h1" sx={{ ...H1_BESIDE, maxWidth: '11em', '& .unit': { display: 'inline-block' } }}>
               <Headline text="Start free." marked="Pay when it fits." />

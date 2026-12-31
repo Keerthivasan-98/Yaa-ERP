@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { Reveal } from '@/components/motion/Reveal';
 import { TextLink } from '@/components/ui/links';
@@ -85,18 +84,9 @@ const ART: Record<string, ReactNode> = {
       <span>Not for GST filing</span>
     </div>
   ),
-  '/contact': (
-    <div className={s.post}>
-      <span>
-        Hello,
-        <br />a question about
-      </span>
-      <Image src="/logo-icon.png" alt="" width={34} height={34} />
-    </div>
-  ),
 };
 
-/** Everything under Resources, each with a look at what is inside. The first tile is wide, which makes the rows come out even. */
+/** Everything under Resources, each with a look at what is inside. The first and last tiles are wide, which makes the rows come out even. */
 export const ResourceTiles = () => (
   <Reveal component="ul" className={s.tiles}>
     {RESOURCES.flatMap((g) =>

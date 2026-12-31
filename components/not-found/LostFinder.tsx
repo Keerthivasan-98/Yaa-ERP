@@ -53,6 +53,13 @@ const PAGES: Entry[] = [
     more: 'Open the demo page',
   },
   {
+    name: 'Talk to us',
+    text: 'Send us a question, or write to us by email.',
+    also: 'contact support help email phone',
+    href: '/contact',
+    more: 'Open Talk to us',
+  },
+  {
     name: 'Privacy policy',
     text: 'What this website collects, and what it doesn’t.',
     also: 'data cookies',

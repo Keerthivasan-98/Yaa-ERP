@@ -8,36 +8,17 @@
   display: grid;
   gap: 2.5rem;
 }
+/* The logo has dark letters, so it stands on a white plate */
 .brand .logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  color: #fff;
-  font-size: 2rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  display: inline-block;
+  padding: 0.6rem 0.9rem;
+  border-radius: 4px;
+  background: #fff;
 }
-.logo b {
-  padding: 0.12em 0.22em;
-  border-radius: 2px;
-  background: var(--mui-palette-brand-gold);
-  color: var(--mui-palette-brand-ink);
-}
-.bird {
-  position: relative;
-  width: 3.25rem;
-  height: 3.25rem;
-  margin: -0.5rem 0 -0.5rem -0.35rem;
-}
-.bird img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.bird :global(.bird__wing) {
-  animation: none;
+.logo img {
+  display: block;
+  width: auto;
+  height: 2.625rem;
 }
 .brand p {
   max-width: 24rem;

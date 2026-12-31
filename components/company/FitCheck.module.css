@@ -91,6 +91,75 @@
   color: var(--mui-palette-brand-tintStrong);
 }
 
+/* The shop: the inside lies behind three slats, and an answer of “No” rolls one up */
+.shop {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  min-height: 11rem;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--mui-palette-brand-goldSoft);
+  color: var(--mui-palette-brand-ink);
+}
+.shop:last-child {
+  margin-bottom: 0;
+}
+/* What shows behind one lifted slat, until all three are up */
+.passed {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  align-items: center;
+  padding-inline: 1.1rem;
+  font-weight: 700;
+  color: var(--mui-palette-brand-good);
+}
+.inside {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: var(--mui-palette-brand-goldSoft);
+  transition: opacity 0.35s 0.3s;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  font-size: clamp(1.8rem, 1.5rem + 1vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.inside[data-open] {
+  opacity: 1;
+}
+.slat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  background: repeating-linear-gradient(#2b5a70 0 0.7rem, #265165 0.7rem 0.8rem);
+  box-shadow: inset 0 -3px var(--mui-palette-brand-inkDark);
+  transform-origin: top;
+  transition:
+    transform 0.5s cubic-bezier(0.5, 0, 0.2, 1),
+    opacity 0.15s 0.4s;
+}
+.slat[data-said='no'] {
+  transform: scaleY(0);
+  opacity: 0;
+}
+.slat[data-said='yes'] {
+  background: var(--mui-palette-brand-bad);
+}
+
 @media (min-width: 600px) {
   .asks li {
     padding: 1.5rem 1.75rem;
@@ -107,7 +176,9 @@
   .verdict {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+  }
+  .shop {
+    flex: 1;
   }
   /* The question and its two buttons share a line, and the text keeps clear of the buttons */
   .asks li {
@@ -128,7 +199,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .asks li {
+  .asks li,
+  .slat,
+  .inside {
     transition: none;
   }
 }

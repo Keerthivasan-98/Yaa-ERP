@@ -32,7 +32,7 @@ const ZONES: Zone[] = [
     to: 4,
     title: 'Three or four: talk to us',
     text: 'Tell us which tests failed. Some are a setting. Some are things we don’t do, and we’ll say so.',
-    name: 'Contact us',
+    name: 'Talk to us',
     href: '/contact',
   },
   {

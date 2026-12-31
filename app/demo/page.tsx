@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import { DemoPlanner } from '@/components/enquiry/DemoPlanner';
-import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { TrailData } from '@/components/seo/TrailData';
 import { FaqItem } from '@/components/ui/FaqItem';
 import { H1_BESIDE, Headline } from '@/components/ui/Headline';
 import { HowTo } from '@/components/ui/HowTo';
@@ -27,7 +27,7 @@ export default function Page() {
     <>
       <Box sx={{ pt: { xs: 4, md: 5 }, pb: { xs: 7, md: 10 } }}>
         <Container>
-          <Breadcrumbs trail={[{ name: 'Book a demo' }]} />
+          <TrailData trail={[{ name: 'Book a demo' }]} />
           <DemoPlanner topics={DEMO_TOPICS.map(({ slug, ...t }) => ({ ...t, icon: <SlugIcon slug={slug} /> }))}>
             <Typography variant="h1" sx={{ ...H1_BESIDE, '& .unit': { display: 'inline-block' } }}>
               <Headline text="Bring a real bill." marked="We’ll show you the rest." />

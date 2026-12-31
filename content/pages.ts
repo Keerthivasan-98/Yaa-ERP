@@ -411,7 +411,7 @@ export const INDUSTRIES = [
 export const GENERAL_FAQS: Faq[] = [
   {
     q: 'What is YAA ERP?',
-    a: 'YAA ERP is browser-based business software from YAA Creations. It brings GST billing, inventory, purchases, collections, leads and client subscriptions together in one login for Indian businesses.',
+    a: 'YAA ERP is browser-based business software made in Tamil Nadu. It brings GST billing, inventory, purchases, collections, leads and client subscriptions together in one login for Indian businesses.',
   },
   {
     q: 'Who is YAA ERP for?',
@@ -454,6 +454,20 @@ export const COMPARISON = {
     ['Works without internet', 'Sometimes', 'Yes', 'Rarely', 'No'],
     ['Files GST returns', 'Sometimes', 'Often', 'No', 'No, it prepares the figures'],
   ],
+  /** What YAA ERP does about each row, by its name. */
+  notes: {
+    'GST invoices': 'CGST, SGST or IGST worked out on the bill.',
+    'Inventory with batch and expiry': 'Every sale takes from a batch, and low stock is marked.',
+    'Purchases and expenses': 'Purchases add stock. Expenses are kept beside them.',
+    'Leads and follow-ups': 'Each lead has a next step and a date.',
+    'Client subscriptions': 'See which plans end soon, before they do.',
+    'Collections by sales rep': 'See what each person collected.',
+    'Organization and branch levels': 'The owner sees every branch. A branch sees its own.',
+    'AI assistant on your data': 'Ask in plain words. It checks with you before it acts.',
+    'Runs in a browser': 'Nothing to install, and nothing to update.',
+    'Works without internet': 'YAA ERP needs a connection. If yours drops often, choose desktop software.',
+    'Files GST returns': 'YAA ERP prepares the figures. You or your accountant file on the portal.',
+  } as Record<string, string>,
 };
 
 /** What many small businesses juggle today, and where each job lives in YAA ERP. */

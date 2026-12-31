@@ -22,7 +22,7 @@ export const Reply = ({
       <img src={`/yaa-assistant/${pose}.webp`} alt="" width={400} height={400} draggable={false} />
       <div className={s.head}>
         <p>
-          <b>YAA</b>
+          <b>YAA Assistant</b>
           {at ? <time dateTime={new Date(at).toISOString()}>{clock(at)}</time> : null}
         </p>
         {day ? (

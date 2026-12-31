@@ -32,10 +32,10 @@ export type Shot =
 export type Proof = Shot | { ask: string; of: Record<string, Shot> };
 
 const TRADERS: Shot = {
-  letter: 'Sample Traders',
+  letter: 'YAA Traders',
   place: 'Salem, Tamil Nadu 636001',
   gstin: '33AAAFS0000S1ZG',
-  no: 'ST-0042',
+  no: 'YT-0042',
 };
 
 const AGENCIES: Shot = {
@@ -236,16 +236,16 @@ export const MODULE_PROOFS: Record<string, [Proof, Proof, Proof, Proof]> = {
         },
       },
     },
-    { ask: 'Whose bill is it?', of: { 'Sample Traders': TRADERS, 'Sample Agencies': AGENCIES } },
+    { ask: 'Whose bill is it?', of: { 'YAA Traders': TRADERS, 'Sample Agencies': AGENCIES } },
     {
       ask: 'Which firm?',
       of: {
-        'Sample Traders': {
+        'YAA Traders': {
           screen: 'Next numbers',
           lines: [
-            ['Tax invoice', 'Prefix ST-', 'ST-0043'],
-            ['Estimate', 'Prefix ST-EST-', 'ST-EST-0019'],
-            ['Receipt', 'Prefix ST-R-', 'ST-R-0032'],
+            ['Tax invoice', 'Prefix YT-', 'YT-0043'],
+            ['Estimate', 'Prefix YT-EST-', 'YT-EST-0019'],
+            ['Receipt', 'Prefix YT-R-', 'YT-R-0032'],
           ],
         },
         'Sample Agencies': {
@@ -638,14 +638,14 @@ export const MODULE_PROOFS: Record<string, [Proof, Proof, Proof, Proof]> = {
       form: 'New firm',
       fields: [
         ['GSTIN', '33AAAFS0000S1ZG'],
-        ['Business name', 'Sample Traders'],
+        ['Business name', 'YAA Traders'],
         ['Address', '12 Main Road, Salem'],
         ['State', 'Tamil Nadu'],
         ['PIN code', '636001'],
       ],
       typed: 1,
     },
-    { ask: 'Pick the firm on the bill', of: { 'Sample Traders': TRADERS, 'Sample Agencies': AGENCIES } },
+    { ask: 'Pick the firm on the bill', of: { 'YAA Traders': TRADERS, 'Sample Agencies': AGENCIES } },
     {
       ask: 'Who is looking?',
       of: {
@@ -668,10 +668,10 @@ export const MODULE_PROOFS: Record<string, [Proof, Proof, Proof, Proof]> = {
     {
       screen: 'New invoice',
       lines: [
-        ['Sample Traders', 'Your default firm', '', 'good:Selected', true],
+        ['YAA Traders', 'Your default firm', '', 'good:Selected', true],
         ['Sample Agencies', 'One tap away', ''],
       ],
-      total: ['Next number', 'ST-0043'],
+      total: ['Next number', 'YT-0043'],
     },
   ],
   'leads-and-clients': [

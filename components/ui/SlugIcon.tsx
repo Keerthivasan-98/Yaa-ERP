@@ -1,5 +1,6 @@
 import AccountBalance from '@mui/icons-material/AccountBalanceOutlined';
 import AdminPanelSettings from '@mui/icons-material/AdminPanelSettingsOutlined';
+import Apps from '@mui/icons-material/AppsOutlined';
 import Assessment from '@mui/icons-material/AssessmentOutlined';
 import AutoAwesome from '@mui/icons-material/AutoAwesomeOutlined';
 import Autorenew from '@mui/icons-material/Autorenew';
@@ -12,6 +13,7 @@ import Dashboard from '@mui/icons-material/DashboardOutlined';
 import Description from '@mui/icons-material/DescriptionOutlined';
 import EventAvailable from '@mui/icons-material/EventAvailableOutlined';
 import FactCheck from '@mui/icons-material/FactCheckOutlined';
+import Groups from '@mui/icons-material/GroupsOutlined';
 import Help from '@mui/icons-material/HelpOutlined';
 import HourglassBottom from '@mui/icons-material/HourglassBottom';
 import Info from '@mui/icons-material/InfoOutlined';
@@ -23,6 +25,7 @@ import Mail from '@mui/icons-material/MailOutlined';
 import MenuBook from '@mui/icons-material/MenuBookOutlined';
 import Payments from '@mui/icons-material/PaymentsOutlined';
 import PersonSearch from '@mui/icons-material/PersonSearchOutlined';
+import PointOfSale from '@mui/icons-material/PointOfSaleOutlined';
 import ReceiptLong from '@mui/icons-material/ReceiptLongOutlined';
 import RequestQuote from '@mui/icons-material/RequestQuoteOutlined';
 import Rule from '@mui/icons-material/RuleOutlined';
@@ -36,8 +39,11 @@ import WhatsApp from '@mui/icons-material/WhatsApp';
 import Box from '@mui/material/Box';
 import { COLOR } from '@/lib/tokens';
 
-/** One icon per module, industry and resource, by slug. A slug without an entry shows no icon. */
+/** One icon per suite, module, industry and resource, by slug. A slug without an entry shows no icon. */
 const ICONS: Record<string, typeof Store> = {
+  features: Apps,
+  'sale-management': PointOfSale,
+  'client-management': Groups,
   'billing-and-invoicing': ReceiptLong,
   'sales-workflow': SyncAlt,
   'customers-and-collections': Payments,
@@ -75,6 +81,9 @@ const ICONS: Record<string, typeof Store> = {
   pharmacy: LocalPharmacy,
   'agencies-services': BusinessCenter,
 };
+
+/** The icon of a page, by the last part of its address. */
+export const slugOf = (href: string) => href.slice(href.lastIndexOf('/') + 1);
 
 export const SlugIcon = ({ slug, onInk, size = '1.5rem' }: { slug: string; onInk?: boolean; size?: string }) => {
   const Icon = ICONS[slug];

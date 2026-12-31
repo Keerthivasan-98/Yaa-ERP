@@ -2,10 +2,8 @@ import type { Metadata } from 'next';
 
 export const SITE = {
   name: 'YAA ERP',
-  company: 'YAA Creations',
-  companyUrl: 'https://yaacreations.com',
   tagline: 'Plan • Manage • Grow',
-  email: 'support@yaacreations.com',
+  email: 'support@yaaerp.com',
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3100').replace(/\/$/, ''),
   /** Home page search description. */
   metaDescription:
@@ -15,7 +13,7 @@ export const SITE = {
 };
 
 /** Change this when page content changes, so search engines and visitors get a true date. */
-export const UPDATED = '2026-12-29';
+export const UPDATED = '2026-12-31';
 
 /** Written out by hand, because the browser’s date formatter is slow to start and this file is part of every page. */
 const MONTHS = [

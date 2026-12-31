@@ -10,7 +10,7 @@ npm run dev        # http://localhost:3100
 npm run build && npm start
 ```
 
-Copy `.env.example` to `.env.local` and fill in the site address, app address, Google Analytics ID and the address that receives form submissions. Restart (and rebuild for production) after changing it.
+Copy `.env.example` to `.env.local` and fill in the site address, app address, Google Analytics ID and the mail account that sends the forms. Restart (and rebuild for production) after changing it.
 
 ## How the code is arranged
 
@@ -93,6 +93,13 @@ A new entry in `MODULES`, `INDUSTRIES` or `POSTS` creates its page and sitemap e
 
 Search for `TODO(client)`: prices, privacy policy, terms and the AI crawler decision are still open. The privacy policy and terms are in `content/legal.ts`. They are hidden from search engines until the blanks in `LEGAL` are filled in, a lawyer has read them and `approved` is `true`. The Tamil and Hindi messages need a native speaker’s check.
 
+## Forms by email
+
+The contact, demo and price forms go through `app/api/enquiry/route.ts` to `lib/mail.ts`, which emails them to the address in `lib/site.ts`. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` in `.env.local`, and in the host’s environment variables for the live site. Then deploy again and send a test message.
+
+- “Reply” in the mailbox writes to the visitor, if they left an email address.
+- If the mail server refuses a message, the visitor is told that it was not sent, and the reason is in the server log.
+
 ## When GST rules change
 
 - Rates offered in the calculator: `components/tools/GstCalculator.tsx`. Rates in the ready reckoner: `TABLES` in `components/tools/tables.tsx`.
@@ -105,7 +112,7 @@ The boxes at the top of Common questions, GST and billing terms, and All feature
 
 ## The chat
 
-“Ask YAA” (`components/chat/`) looks like the assistant in the app, but it is not an AI: it finds answers that are already on the site. A question or answer you add to `content/` is in the chat after the next build.
+“YAA Assistant” (`components/chat/`) looks like the assistant in the app, but it is not an AI: it finds answers that are already on the site. A question or answer you add to `content/` is in the chat after the next build.
 
 - `lib/chatAnswers.ts` collects the answers into `/chat-answers.json`, which is fetched when someone opens the chat. `lib/match.ts` finds the one that fits, in the visitor’s browser. Nothing a visitor types is sent or kept.
 - When it isn’t sure, it offers up to three questions. When it finds nothing, it says so and opens an email with the question in it.

@@ -24,7 +24,7 @@ const OURS = { yes: 'Yes', part: 'Partly', no: 'No' };
 export const GET = () =>
   new Response(
     [
-      `# ${SITE.name}\n\n> ${SITE.description} Made by ${SITE.company}. Updated ${UPDATED}.`,
+      `# ${SITE.name}\n\n> ${SITE.description} Updated ${UPDATED}.`,
       'YAA ERP does not file GST returns, generate e-way bills, connect to bank accounts or work offline.',
       `## General questions\n\n${faqs([...GENERAL_FAQS, ...FEATURE_FAQS])}`,
       ...(['sale-management', 'client-management'] as const).map(

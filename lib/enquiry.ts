@@ -3,10 +3,7 @@ import { z } from 'zod';
 export const enquirySchema = z.object({
   form: z.enum(['demo', 'contact', 'pricing']),
   name: z.string().trim().min(2, 'Enter your name').max(100),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^\+?[0-9 ]{10,15}$/, 'Enter a phone number with at least 10 digits'),
+  phone: z.string().regex(/^[0-9]{10}$/, 'Enter a 10-digit phone number'),
   email: z.union([z.literal(''), z.email('Enter an email like name@example.com')]),
   business: z.string().trim().max(150),
   message: z.string().trim().max(2000),

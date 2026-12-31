@@ -685,8 +685,8 @@ export const MODULES: ModuleContent[] = [
     example: {
       title: 'Two firms, one owner',
       rows: [
-        ['Sample Traders, Tamil Nadu', 'GSTIN starts with 33'],
-        ['Its invoice numbers', 'ST-0042, ST-0043'],
+        ['YAA Traders, Tamil Nadu', 'GSTIN starts with 33'],
+        ['Its invoice numbers', 'YT-0042, YT-0043'],
         ['Sample Agencies, Karnataka', 'GSTIN starts with 29'],
         ['Its invoice numbers', 'SA-0007, SA-0008'],
         ['Logins needed', '1'],

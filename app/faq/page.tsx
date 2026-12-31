@@ -73,7 +73,7 @@ export default function Page() {
         trail={[{ name: 'Resources', href: '/resources' }, { name: 'Common questions' }]}
         heading="Ask us anything."
         marked="Yes, that too."
-        answer="Short answers about what YAA ERP does and doesn’t do. If yours isn’t here, send us a message from the contact page."
+        answer="Short answers about what YAA ERP does and doesn’t do. If yours isn’t here, send us a message from the Talk to us page."
         visual={
           <Finder
             tool="find-an-answer"

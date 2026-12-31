@@ -78,7 +78,7 @@ export const Message = ({
           </a>
           {path === '/contact' ? null : (
             <ButtonLink href="/contact" place="chat" variant="outlined" size="small" onClickCapture={onLeave}>
-              Contact page
+              Talk to us
             </ButtonLink>
           )}
         </div>

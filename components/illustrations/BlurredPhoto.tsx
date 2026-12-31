@@ -22,7 +22,7 @@ export const BlurredPhoto = ({ name }: { name: string }) => (
         filter: 'blur(2.2px) brightness(0.8) sepia(0.25)',
       }}
     >
-      <Letterhead name="Sample Traders" place="Salem, Tamil Nadu 636001" gstin="33AAAFS0000S1ZG" no="ST-0042" />
+      <Letterhead name="YAA Traders" place="Salem, Tamil Nadu 636001" gstin="33AAAFS0000S1ZG" no="YT-0042" />
     </Box>
     <Box
       aria-hidden

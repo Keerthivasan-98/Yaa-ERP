@@ -33,8 +33,10 @@
   }
 }
 .link {
-  display: block;
-  padding: 0.6rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 1.35rem 0.45rem 1.1rem;
   color: var(--mui-palette-brand-text);
   line-height: 1.5;
   text-decoration: none;
@@ -47,6 +49,13 @@
   background: var(--mui-palette-brand-panel);
   box-shadow: inset 4px 0 var(--mui-palette-brand-gold);
 }
+.link :global(.ico) {
+  padding: 0.4rem;
+  transition: background-color 0.15s;
+}
+.link:is(:hover, :focus-visible, [aria-current]) :global(.ico) {
+  background: var(--mui-palette-brand-gold);
+}
 .link[aria-current] {
   font-weight: 700;
 }
@@ -57,26 +66,28 @@
 .wide {
   display: grid;
   grid-template-columns: repeat(3, auto);
-  padding-bottom: 0;
+  padding-block: 0;
 }
+/* The headings sit side by side, so together they make one dark band */
 .wide p {
-  margin: 0;
-  padding: 0.6rem 1.1rem 0.4rem;
-  color: var(--mui-palette-brand-caption);
-  font-size: 0.92rem;
+  margin: 0 0 0.5rem;
+  padding: 0.75rem 1.35rem 0.75rem 1.1rem;
+  background: var(--mui-palette-brand-ink);
+  color: var(--mui-palette-brand-gold);
   font-weight: 700;
+  white-space: nowrap;
 }
 .all {
   grid-column: 1 / -1;
   margin-top: 0.5rem;
   padding-block: 0.85rem;
-  border-top: 1px solid #ddd;
-  background: var(--mui-palette-brand-panel);
+  background: var(--mui-palette-brand-gold);
   color: var(--mui-palette-brand-ink);
   font-weight: 700;
 }
 .all:hover {
-  background: var(--mui-palette-brand-tintStrong);
+  box-shadow: none;
+  background: var(--mui-palette-brand-goldDark);
 }
 @media (prefers-reduced-motion: reduce) {
   .sheet {

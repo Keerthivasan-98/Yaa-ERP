@@ -6,7 +6,10 @@ import clsx from 'clsx';
 import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
 import { type KeyboardEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { GoArrow } from '@/components/ui/GoArrow';
+import { SlugIcon, slugOf } from '@/components/ui/SlugIcon';
 import { NAV, type NavLink } from '@/content/nav';
+import { FULL_MENU } from '@/lib/tokens';
 import s from './MainNav.module.css';
 
 const look = {
@@ -14,6 +17,7 @@ const look = {
   fontSize: { md: '0.94rem', lg: '1rem' },
   fontWeight: 600,
   whiteSpace: 'nowrap',
+  '& .MuiButton-endIcon': { ml: { md: 0.25, lg: 1 }, mr: { md: 0, lg: -0.5 } },
 } as const;
 
 /** The menus of wide screens. They open under the mouse, and with a click, a tap or the keyboard. One is open at a time. */
@@ -83,15 +87,17 @@ export const MainNav = () => {
     });
   };
 
-  const link = (l: NavLink, className?: string) => (
+  const link = (l: NavLink, all?: boolean) => (
     <NextLink
       key={l.href}
       href={l.href}
       onClick={() => now('')}
       aria-current={path === l.href ? 'page' : undefined}
-      className={clsx(s.link, className)}
+      className={clsx(s.link, all && s.all)}
     >
+      {all ? null : <SlugIcon slug={slugOf(l.href)} size="1.15rem" />}
       {l.name}
+      {all ? <GoArrow /> : null}
     </NextLink>
   );
 
@@ -100,7 +106,7 @@ export const MainNav = () => {
       component="nav"
       ref={nav}
       aria-label="Main"
-      sx={{ display: { xs: 'none', md: 'flex' }, ml: { md: 1, lg: 3 }, flex: 1 }}
+      sx={{ display: 'none', [FULL_MENU]: { display: 'flex' }, ml: { md: 1, lg: 3 }, flex: 1 }}
     >
       {NAV.map((n) => {
         if (!n.items && !n.groups)
@@ -158,7 +164,7 @@ export const MainNav = () => {
                     {g.items.map((l) => link(l))}
                   </div>
                 ))}
-                {n.groups && n.href ? link({ name: `All ${n.name.toLowerCase()}`, href: n.href }, s.all) : null}
+                {n.groups && n.href ? link({ name: `All ${n.name.toLowerCase()}`, href: n.href }, true) : null}
               </div>
             </div>
           </div>

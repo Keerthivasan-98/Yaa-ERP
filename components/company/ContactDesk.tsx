@@ -1,7 +1,7 @@
 'use client';
 import clsx from 'clsx';
 import Image from 'next/image';
-import { type ReactNode, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { EnquiryForm } from '@/components/enquiry/EnquiryForm';
 import { Choice } from '@/components/ui/Choice';
 import { TextLink } from '@/components/ui/links';
@@ -18,7 +18,15 @@ const wordsOf = (text: string) =>
     .split(/\s+/)
     .flatMap((w) => [w.replace(/[^a-z0-9]/g, ''), ...w.split(/[^a-z0-9]+/)]);
 
-/** Pick a subject, get a tip on what to write, and see the message on a postcard. If the message asks something with a known answer, the answer appears under it. `children` are the words at the top of the page. */
+/** The lines under the message on the postcard, and what stands there until they are filled in. */
+const SENDER = [
+  ['name', 'Your name'],
+  ['business', 'Business name'],
+  ['phone', 'Phone number'],
+  ['email', 'Email'],
+] as const;
+
+/** Pick a subject, get a tip on what to write, and see everything you type on a postcard. If the message asks something with a known answer, the answer appears under it. `children` are the words at the top of the page. */
 export const ContactDesk = ({
   topics,
   answers,
@@ -29,7 +37,7 @@ export const ContactDesk = ({
   children: ReactNode;
 }) => {
   const [topic, setTopic] = useState(0);
-  const [card, setCard] = useState({ name: '', business: '', message: '' });
+  const [card, setCard] = useState({ name: '', business: '', phone: '', email: '', message: '' });
   const [posted, setPosted] = useState('');
   const told = useRef('');
   const typed = wordsOf(card.message);
@@ -38,7 +46,11 @@ export const ContactDesk = ({
     told.current = answer.q;
     track('quick_answer', { question: answer.q });
   }
-  const from = [card.name.trim(), card.business.trim()].filter(Boolean).join(', ');
+  // A long message scrolls inside the card, so the words just typed stay in view.
+  const written = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (written.current) written.current.scrollTop = written.current.scrollHeight;
+  }, [card.message]);
 
   return (
     <div className={s.desk}>
@@ -98,10 +110,16 @@ export const ContactDesk = ({
       <section aria-label="Your message as a postcard" className={s.card}>
         <div className={s.note}>
           <b>{topics[topic].name}</b>
-          <p className={clsx(!card.message.trim() && s.empty)}>
+          <p ref={written} className={clsx(!card.message.trim() && s.empty)}>
             {card.message.trim() || 'What you write appears here.'}
           </p>
-          <span>{from || 'Your name'}</span>
+          <ul>
+            {SENDER.map(([field, blank]) => (
+              <li key={field} className={clsx(!card[field].trim() && s.empty)}>
+                {card[field].trim() || blank}
+              </li>
+            ))}
+          </ul>
         </div>
         <div className={s.side}>
           <div className={s.stamp}>
@@ -122,8 +140,6 @@ export const ContactDesk = ({
           ) : null}
           <address>
             {SITE.name} team
-            <br />
-            {SITE.company}
             <br />
             <span>
               {SITE.email.split('@')[0]}@<wbr />

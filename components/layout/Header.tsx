@@ -11,7 +11,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ButtonLink } from '@/components/ui/links';
 import { LOGIN_URL, TRIAL_URL } from '@/lib/site';
-import { COLOR } from '@/lib/tokens';
+import { COLOR, FULL_MENU } from '@/lib/tokens';
 import { MainNav } from './MainNav';
 
 const fetchMenu = () => import('./MobileMenu').then((m) => m.MobileMenu);
@@ -46,7 +46,7 @@ export const Header = () => {
       <Container sx={{ display: 'flex', alignItems: 'center', minHeight: '4.375rem', gap: 1 }}>
         {logo}
         <MainNav />
-        <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 1 }}>
+        <Box sx={{ display: 'none', [FULL_MENU]: { display: 'flex' }, gap: 1 }}>
           {LOGIN_URL ? (
             <ButtonLink href={LOGIN_URL} place="header" color="inherit" sx={{ whiteSpace: 'nowrap' }}>
               Log in
@@ -72,7 +72,7 @@ export const Header = () => {
             setWanted(true);
             setOpen(true);
           }}
-          sx={{ display: { md: 'none' }, ml: 'auto', color: 'primary.main' }}
+          sx={{ [FULL_MENU]: { display: 'none' }, ml: 'auto', color: 'primary.main' }}
         >
           <MenuIcon />
         </IconButton>

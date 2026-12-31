@@ -224,7 +224,7 @@ export const ChatPanel = ({
     <dialog
       ref={box}
       className={`${s.panel} no-print`}
-      aria-label="Ask YAA"
+      aria-label="YAA Assistant"
       onCancel={(e) => {
         e.preventDefault();
         onClose();
@@ -239,7 +239,7 @@ export const ChatPanel = ({
       <header className={s.bar}>
         {talk.length ? <ChatBird mood={mood} className={s.bird} /> : null}
         <div className={s.name}>
-          <h2>Ask YAA</h2>
+          <h2>YAA Assistant</h2>
           <p role="status">{MOOD_LABEL[mood]}</p>
         </div>
         {talk.length ? (

@@ -115,19 +115,29 @@
   flex: 1;
   margin: 0.35rem 0 0.75rem;
   min-height: calc(var(--rule) * 4);
-  max-height: calc(var(--rule) * 7);
-  overflow: hidden;
+  max-height: calc(var(--rule) * 10);
+  overflow: hidden auto;
+  scrollbar-width: thin;
   line-height: var(--rule);
   overflow-wrap: anywhere;
   white-space: pre-line;
-  background: repeating-linear-gradient(#0000 0 calc(var(--rule) - 1px), #d8d0b9 0 var(--rule));
+  background: repeating-linear-gradient(#0000 0 calc(var(--rule) - 1px), #d8d0b9 0 var(--rule)) local;
 }
 .note .empty {
   color: var(--mui-palette-brand-caption);
 }
-.note span {
-  font-weight: 700;
+.note ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  line-height: 1.55;
+}
+.note li {
+  font-weight: 500;
   overflow-wrap: anywhere;
+}
+.note li:first-child {
+  font-weight: 700;
 }
 .side {
   position: relative;

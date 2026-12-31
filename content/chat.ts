@@ -139,7 +139,7 @@ const TALK: [RegExp, string][] = [
   [/^(bye|goodbye|see you|good night)\b/, 'Goodbye! I’ll be here in the corner if you need me.'],
   [
     /^((who|what) are you|are you (a |an )?(human|real|robot|bot|ai|person)|how are you|your name)\b/,
-    'I’m YAA, the bird from the logo. I’m not a person: I find answers that are written on this website. For anything else, I’ll point you to our team.',
+    'I’m YAA Assistant, the bird from the logo. I’m not a person: I find answers that are written on this website. For anything else, I’ll point you to our team.',
   ],
 ];
 

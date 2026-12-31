@@ -6,6 +6,7 @@ import Drawer from '@mui/material/Drawer';
 import IconButton from '@mui/material/IconButton';
 import NextLink from 'next/link';
 import type { ReactNode } from 'react';
+import { SlugIcon, slugOf } from '@/components/ui/SlugIcon';
 import { ButtonLink } from '@/components/ui/links';
 import { NAV, type NavLink } from '@/content/nav';
 import { LOGIN_URL, TRIAL_URL } from '@/lib/site';
@@ -27,8 +28,19 @@ export const MobileMenu = ({
       component={NextLink}
       href={i.href}
       onClick={() => setOpen(false)}
-      sx={{ display: 'block', py: 1.2, pl: 1.5, color: 'text.secondary', textDecoration: 'none' }}
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 1.5,
+        minHeight: '2.75rem',
+        py: 0.6,
+        pl: 1.5,
+        color: 'text.primary',
+        textDecoration: 'none',
+        '& .ico': { p: 0.8 },
+      }}
     >
+      <SlugIcon slug={slugOf(i.href)} size="1.15rem" />
       {i.name}
     </Box>
   );
@@ -73,7 +85,17 @@ export const MobileMenu = ({
                 {(n.groups ?? [{ name: '', items: n.items! }]).map((g) => (
                   <Box key={g.name} sx={{ pb: 1 }}>
                     {g.name ? (
-                      <Box sx={{ pl: 1.5, pt: 0.5, fontSize: '0.92rem', fontWeight: 600, color: COLOR.caption }}>
+                      <Box
+                        sx={{
+                          px: 1.5,
+                          py: 0.9,
+                          mb: 0.75,
+                          borderRadius: '4px',
+                          fontWeight: 700,
+                          bgcolor: COLOR.ink,
+                          color: COLOR.gold,
+                        }}
+                      >
                         {g.name}
                       </Box>
                     ) : null}

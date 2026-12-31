@@ -30,7 +30,7 @@
 .side h4 {
   margin: 0.9rem 0 0.5rem;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--mui-palette-brand-textSoft);
 }
 .side ul {
@@ -58,7 +58,7 @@
   background: var(--mui-palette-brand-panel);
   color: var(--mui-palette-brand-ink);
   font: inherit;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.2;
   text-align: left;
   cursor: pointer;

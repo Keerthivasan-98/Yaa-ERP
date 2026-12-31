@@ -18,10 +18,7 @@ const part = (m: ModuleContent): CounterPart => ({
   words: (
     <>
       <Typography sx={{ lineHeight: 1.45 }}>{m.summary}</Typography>
-      <TextLink
-        href={modulePath(m)}
-        sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, py: 0.5, fontWeight: 700 }}
-      >
+      <TextLink href={modulePath(m)} sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, py: 0.5 }}>
         {m.name}
         <ArrowForward aria-hidden sx={{ fontSize: '1.15rem' }} />
       </TextLink>

@@ -22,6 +22,7 @@ export const ROUTES: { path: string; name: string; note: string; date?: string }
   ...RESOURCES.flatMap((g) => g.items).map((i) => ({ path: i.href, name: i.name, note: i.note })),
   ...TOOLS.map((t) => ({ path: toolPath(t.slug), name: t.name, note: t.summary })),
   ...POSTS.map((p) => ({ path: `/blog/${p.slug}`, name: p.title, note: p.description, date: p.date })),
+  { path: '/contact', name: 'Talk to us', note: 'Contact the YAA ERP team by form or email' },
   { path: '/demo', name: 'Book a demo', note: 'Request form' },
   ...(LEGAL.approved
     ? [

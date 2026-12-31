@@ -3,7 +3,7 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import type { ReactNode } from 'react';
 import { whole } from '@/lib/text';
-import { Breadcrumbs } from './Breadcrumbs';
+import { TrailData } from '@/components/seo/TrailData';
 import { H1_BESIDE, Headline } from './Headline';
 import { ModuleIcon } from './ModuleIcon';
 
@@ -69,7 +69,7 @@ export const PageIntro = ({
   return (
     <Box sx={{ pt: { xs: 4, md: 5 }, pb: { xs: 6, md: 9 } }}>
       <Container>
-        <Breadcrumbs trail={trail} />
+        <TrailData trail={trail} />
         {visual ? (
           <Box
             sx={{

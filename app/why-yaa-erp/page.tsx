@@ -41,7 +41,7 @@ export default function Page() {
           title="What would change for you?"
           text="This compares types of software, not named products. Individual products vary, so check the ones you are considering."
         />
-        <Compare columns={COMPARISON.columns} rows={COMPARISON.rows} />
+        <Compare {...COMPARISON} />
       </Section>
       <Section tone="white">
         <Heading

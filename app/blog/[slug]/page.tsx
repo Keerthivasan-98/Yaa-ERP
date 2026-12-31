@@ -5,7 +5,7 @@ import { GuideCard } from '@/components/guides/GuideCard';
 import { ShortAnswer } from '@/components/guides/ShortAnswer';
 import { Reveal } from '@/components/motion/Reveal';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { TrailData } from '@/components/seo/TrailData';
 import { CtaBand } from '@/components/ui/CtaBand';
 import { FaqList } from '@/components/ui/FaqList';
 import { Heading } from '@/components/ui/Heading';
@@ -49,14 +49,14 @@ export default async function Page(props: Props) {
     <>
       <div aria-hidden className={s.read} />
       <Container sx={{ pt: { xs: 4, md: 5 } }}>
-        <Breadcrumbs
+        <TrailData
           trail={[{ name: 'Resources', href: '/resources' }, { name: 'Guides', href: '/blog' }, { name: p.title }]}
         />
         <Typography variant="h1" sx={{ maxWidth: '62rem', textWrap: 'balance' }}>
           {title(p.title)}
         </Typography>
         <Typography sx={{ mt: 2, mb: { xs: 3.5, md: 5 }, color: 'text.secondary' }}>
-          By {SITE.company}, <time dateTime={p.date}>{longDate(p.date)}</time>. Updated{' '}
+          By {SITE.name}, <time dateTime={p.date}>{longDate(p.date)}</time>. Updated{' '}
           <time dateTime={UPDATED}>{updatedLabel}</time>
         </Typography>
         <ShortAnswer post={p} />
@@ -121,7 +121,7 @@ export default async function Page(props: Props) {
           dateModified: UPDATED,
           inLanguage: 'en-IN',
           mainEntityOfPage: `${SITE.url}/blog/${p.slug}`,
-          author: { '@type': 'Organization', name: SITE.company },
+          author: { '@type': 'Organization', name: SITE.name },
           publisher: { '@id': `${SITE.url}/#org` },
         }}
       />

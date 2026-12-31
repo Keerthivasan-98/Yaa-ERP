@@ -5,22 +5,21 @@ import { Tally } from '@/components/company/Tally';
 import { CtaBand } from '@/components/ui/CtaBand';
 import { FaqList } from '@/components/ui/FaqList';
 import { Heading } from '@/components/ui/Heading';
-import { TextLink } from '@/components/ui/links';
 import { PageIntro } from '@/components/ui/PageIntro';
 import { Section } from '@/components/ui/Section';
 import { GENERAL_FAQS } from '@/content/pages';
 import { REPORT_COUNT } from '@/content/reports';
-import { pageMeta, SITE } from '@/lib/site';
+import { pageMeta } from '@/lib/site';
 
 export const metadata = pageMeta(
-  'About YAA Creations: Facts and Limits',
-  'What YAA ERP is, who makes it, who it is for, what it does and what it does not do today. A plain fact sheet from YAA Creations.',
+  'About Us: Facts and Limits',
+  'What YAA ERP is, who it is for, what it does and what it does not do today. A plain fact sheet, with the limits written down too.',
   '/about',
 );
 
 const FACTS: [string, string][] = [
   ['Product', 'Business software that runs in a web browser'],
-  ['Made by', SITE.company],
+  ['Made in', 'Tamil Nadu, India'],
   ['Made for', 'Traders, retailers, distributors, agencies and service businesses in India'],
   ['Suites', 'Sale Management and Client Management, in one login'],
   [
@@ -42,8 +41,8 @@ export default function Page() {
         marked="Grow."
         answer={
           <>
-            YAA ERP is made by <TextLink href={SITE.companyUrl}>{SITE.company}</TextLink>. It gives Indian businesses
-            one place to bill, buy, track stock, collect dues and look after clients.
+            YAA ERP is business software made in Tamil Nadu. It gives Indian businesses one place to bill, buy, track
+            stock, collect dues and look after clients.
           </>
         }
         visual={

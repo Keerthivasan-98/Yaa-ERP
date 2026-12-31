@@ -40,7 +40,7 @@ export const Bill = () => {
             }}
           >
             <Box>
-              <Box sx={{ fontWeight: 800, fontSize: '1.15em' }}>Sample Traders</Box>
+              <Box sx={{ fontWeight: 800, fontSize: '1.15em' }}>YAA Traders</Box>
               <Box sx={{ color: COLOR.textSoft }}>Salem, Tamil Nadu 636001</Box>
             </Box>
             <Box sx={{ textAlign: 'right' }}>

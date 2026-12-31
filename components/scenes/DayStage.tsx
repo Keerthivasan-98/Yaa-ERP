@@ -1,4 +1,5 @@
 'use client';
+import ArrowDownward from '@mui/icons-material/ArrowDownward';
 import Container from '@mui/material/Container';
 import clsx from 'clsx';
 import Image from 'next/image';
@@ -10,7 +11,15 @@ import s from './ShopDay.module.css';
 /** Must match the media queries in ShopDay.module.css: wide screens, or upright phones and tablets. */
 const MOVES = '(prefers-reduced-motion: no-preference) and (scripting: enabled)';
 
-const SCENE = `${MOVES} and (min-width: 900px) and (min-height: 560px), ${MOVES} and (min-width: 340px) and (max-width: 899.95px) and (min-height: 500px) and (orientation: portrait)`;
+const WIDE = `${MOVES} and (min-width: 900px) and (min-height: 560px)`;
+const SMALL = `${MOVES} and (min-width: 340px) and (max-width: 899.95px) and (min-height: 500px) and (orientation: portrait)`;
+const SCENE = `${WIDE}, ${SMALL}`;
+
+/** Scrolling before the first moment, in moments, while the shop stands still: the shutter waits with its sign, then goes up. Only small screens have it (`--opening` in the stylesheet). */
+const opening = (day: HTMLElement) => parseFloat(getComputedStyle(day).getPropertyValue('--opening')) || 0;
+
+/** The part of the opening in which the shutter only waits. */
+const WAIT = 0.35;
 
 /** Scrolling after the last moment, in moments: time for the shutter to come down. */
 const CLOSING = 0.7;
@@ -60,48 +69,65 @@ export const DayStage = ({
   const length = times.length + CLOSING;
 
   const root = useScene<HTMLElement>(SCENE, ({ gsap }, day) => {
-    // Where the stage stops. On small screens this is above the screen, because the heading scrolls away first; the shutter then waits until the shop is in view.
     const top = () => parseFloat(getComputedStyle(day.firstElementChild!).top);
-    gsap.fromTo(
-      day,
-      { '--shut': 1 },
-      {
-        '--shut': 0,
-        ease: 'power1.inOut',
-        scrollTrigger: {
-          trigger: day,
-          start: () => (top() < 0 ? 'top 12%' : 'top 60%'),
-          end: () => `top ${top()}`,
-          scrub: 0.5,
-        },
-      },
-    );
-    gsap
-      .timeline({
+    const play = () => {
+      const before = opening(day);
+      if (!before)
+        gsap.fromTo(
+          day,
+          { '--shut': 1 },
+          {
+            '--shut': 0,
+            ease: 'power1.inOut',
+            scrollTrigger: { trigger: day, start: 'top 60%', end: () => `top ${top()}`, scrub: 0.5 },
+          },
+        );
+      const scenes = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: day,
           start: () => `top ${top()}`,
           end: 'bottom bottom',
           scrub: 0.5,
-          onUpdate: (scroll) => go(Math.min(Math.floor(scroll.progress * length), times.length - 1)),
+          onUpdate: (scroll) => {
+            const at = Math.floor(scroll.progress * (before + length) - before);
+            go(Math.max(0, Math.min(at, times.length - 1)));
+          },
         },
-      })
-      .fromTo(day, { '--day': 0 }, { '--day': 1, duration: times.length }, 0)
-      .fromTo(
-        day,
-        { '--shut': 0 },
-        { '--shut': 1, duration: CLOSING * 0.7, ease: 'power1.in', immediateRender: false },
-        times.length,
-      );
+      });
+      if (before)
+        scenes.fromTo(
+          day,
+          { '--shut': 1 },
+          { '--shut': 0, duration: before * (1 - WAIT), ease: 'power1.inOut' },
+          before * WAIT,
+        );
+      scenes
+        .fromTo(day, { '--day': 0 }, { '--day': 1, duration: times.length }, before)
+        .fromTo(
+          day,
+          { '--shut': 0 },
+          { '--shut': 1, duration: CLOSING * 0.7, ease: 'power1.in', immediateRender: false },
+          before + times.length,
+        )
+        .to({}, { duration: CLOSING * 0.3 });
+    };
+    // A tablet that is turned goes from one kind to the other.
+    const kinds = gsap.matchMedia();
+    kinds.add(WIDE, play);
+    kinds.add(SMALL, play);
+    return () => kinds.revert();
   });
 
   /** Scrolls to the middle of a moment. */
   const jump = (i: number) => {
     const day = root.current!;
     const stage = day.firstElementChild!;
+    const before = opening(day);
     const start = day.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(stage).top);
-    window.scrollTo({ top: start + ((day.offsetHeight - stage.clientHeight) * (i + 0.5)) / length });
+    window.scrollTo({
+      top: start + ((day.offsetHeight - stage.clientHeight) * (before + i + 0.5)) / (before + length),
+    });
   };
   /** With the Tab key a visitor reaches the links of moments that are not showing. Go there. */
   const onFocus = (e: FocusEvent) => {
@@ -131,7 +157,7 @@ export const DayStage = ({
             {children}
           </div>
           <div className={s.shop} aria-hidden>
-            <div className={s.sign}>Sample Traders</div>
+            <div className={s.sign}>YAA Traders</div>
             <div className={s.awning} />
             <div className={s.front}>
               {GOODS.map((shelf, i) => (
@@ -155,7 +181,19 @@ export const DayStage = ({
                 {pictures[now]}
               </div>
               <div className={s.shutter}>
-                <Image src="/logo-full.png" alt="" width={720} height={187} />
+                <div className={s.plate}>
+                  <Image src="/logo-full.png" alt="" width={720} height={187} />
+                  <p>
+                    {now ? (
+                      'Closed for today'
+                    ) : (
+                      <>
+                        Scroll to open the shop
+                        <ArrowDownward />
+                      </>
+                    )}
+                  </p>
+                </div>
               </div>
             </div>
           </div>

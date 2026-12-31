@@ -1,16 +1,17 @@
 'use client';
 import clsx from 'clsx';
+import Image from 'next/image';
 import { type ReactNode, useId, useState } from 'react';
 import { Choice } from '@/components/ui/Choice';
 import { useToolUse } from '@/hooks/useToolUse';
 import { whole } from '@/lib/text';
 import s from './FitCheck.module.css';
 
-type Question = { q: string; name: string; yes: string; no: string };
+type Question = { q: string; name: string; short: string; fine: string; yes: string; no: string };
 
 const list = (names: string[]) => new Intl.ListFormat('en-IN').format(names);
 
-/** Three questions that would rule YAA ERP out. `go` is shown when nothing does, and `stop` when something does. */
+/** Three questions that would rule YAA ERP out. Each “No” lifts one slat of the shop’s shutter. `go` is shown when nothing does, and `stop` when something does. */
 export const FitCheck = ({ questions, go, stop }: { questions: Question[]; go: ReactNode; stop: ReactNode }) => {
   const id = useId();
   const [said, setSaid] = useState<(boolean | null)[]>(() => questions.map(() => null));
@@ -67,6 +68,23 @@ export const FitCheck = ({ questions, go, stop }: { questions: Question[]; go: R
                 ? 'One yes is enough to rule us out. Better now than on day six of the trial.'
                 : 'Try it with your own bills. That’s the only test that counts.'}
           </p>
+        </div>
+        <div className={s.shop} aria-hidden>
+          <div className={s.passed}>
+            {questions.map((x) => (
+              <span key={x.q}>{x.fine}</span>
+            ))}
+          </div>
+          <div className={s.inside} data-open={(!left && !against.length) || undefined}>
+            <Image src="/logo-icon.png" alt="" width={72} height={72} />
+            <span>Come in</span>
+          </div>
+          {questions.map((x, i) => (
+            <div key={x.q} className={s.slat} data-said={said[i] === null ? undefined : said[i] ? 'yes' : 'no'}>
+              <span>{x.short}</span>
+              <span>{said[i] ? 'Stays shut' : '?'}</span>
+            </div>
+          ))}
         </div>
         {against.length ? stop : left ? null : go}
       </div>

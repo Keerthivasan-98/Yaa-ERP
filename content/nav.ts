@@ -57,7 +57,6 @@ export const RESOURCES: { name: string; items: Required<NavLink>[] }[] = [
         note: 'Twelve questions for any software company, with our own answers, including the noes',
       },
       { name: 'About', href: '/about', note: 'A fact sheet, with the limits' },
-      { name: 'Contact', href: '/contact', note: 'Send us a question' },
     ],
   },
 ];
@@ -86,4 +85,5 @@ export const NAV: { name: string; href?: string; items?: NavLink[]; groups?: typ
   { name: 'Why YAA ERP', href: '/why-yaa-erp' },
   { name: 'Pricing', href: '/pricing' },
   { name: 'Resources', href: '/resources', groups: RESOURCES },
+  { name: 'Talk to us', href: '/contact' },
 ];

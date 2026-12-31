@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { enquirySchema } from '@/lib/enquiry';
+import { type Enquiry, enquirySchema } from '@/lib/enquiry';
+import { mailEnquiry, mailReady } from '@/lib/mail';
 
 const WINDOW_MS = 10 * 60 * 1000;
 
@@ -17,6 +18,18 @@ const limited = (ip: string) => {
   return recent.length > LIMIT;
 };
 
+const webhook = process.env.ENQUIRY_WEBHOOK_URL;
+
+const postEnquiry = async (url: string, enquiry: Enquiry) => {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...enquiry, receivedAt: new Date().toISOString() }),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!res.ok) throw new Error(`status ${res.status}`);
+};
+
 export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   if (body?.website) return NextResponse.json({ ok: true }); // hidden field filled in: a bot
@@ -25,19 +38,13 @@ export async function POST(req: Request) {
   if (limited(req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'))
     return NextResponse.json({ error: 'too_many' }, { status: 429 });
 
-  const target = process.env.ENQUIRY_WEBHOOK_URL;
-  if (!target) {
-    console.error('Enquiry not delivered: ENQUIRY_WEBHOOK_URL is not set.');
+  if (!mailReady && !webhook) {
+    console.error('Enquiry not delivered: set SMTP_HOST, SMTP_USER and SMTP_PASS.');
     return NextResponse.json({ error: 'not_configured' }, { status: 503 });
   }
   try {
-    const res = await fetch(target, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...parsed.data, receivedAt: new Date().toISOString() }),
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!res.ok) throw new Error(`status ${res.status}`);
+    if (mailReady) await mailEnquiry(parsed.data);
+    else await postEnquiry(webhook!, parsed.data);
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error('Enquiry delivery failed:', e);

@@ -76,8 +76,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               {
                 '@type': 'Organization',
                 '@id': `${SITE.url}/#org`,
-                name: SITE.company,
-                url: SITE.companyUrl,
+                name: SITE.name,
+                url: SITE.url,
                 logo: `${SITE.url}/logo-full.png`,
                 email: SITE.email,
                 areaServed: 'IN',

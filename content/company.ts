@@ -266,22 +266,35 @@ export const WHY_PROOFS: Proof[] = [
 ];
 
 /** `yes` is shown before anyone answers, because it is what a careful buyer wants to read. */
-export const FIT: { q: string; name: string; yes: string; no: string }[] = [
+export const FIT: {
+  q: string;
+  name: string;
+  /** On the shutter. */ short: string;
+  fine: string;
+  yes: string;
+  no: string;
+}[] = [
   {
     q: 'Do you need to file GST returns or make e-way bills inside the same software?',
     name: 'GST filing or e-way bills in the same software',
-    yes: 'YAA ERP doesn’t do either today. It prepares the GST summaries, and you or your accountant file on the government portal. If filing has to happen in the same software, choose one that does it.',
+    short: 'GST filing',
+    fine: 'You don’t need GST filing',
+    yes: 'YAA ERP doesn’t do either today. It prepares the summaries, and the filing happens on the government portal. If it all has to be in one place, choose software that files.',
     no: 'Then the summaries are enough. Export them, and you or your accountant file on the portal.',
   },
   {
     q: 'Does your internet often stop working?',
     name: 'working without internet',
+    short: 'Weak internet',
+    fine: 'Your internet is steady',
     yes: 'YAA ERP runs in the browser and needs a connection. Desktop accounting software is a safer choice where the network drops often.',
     no: 'Then a browser will do. There’s nothing to install, and nothing to update.',
   },
   {
     q: 'Do you want bank entries to come in by themselves?',
     name: 'a bank connection',
+    short: 'Bank entries',
+    fine: 'You don’t need bank entries',
     yes: 'YAA ERP doesn’t connect to your bank. You record each payment and compare the balance with your statement.',
     no: 'Then you record each payment as it arrives, and compare the balance with your statement.',
   },

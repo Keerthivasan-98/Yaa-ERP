@@ -7,7 +7,7 @@ import { SITE } from '@/lib/site';
 export const LEGAL = {
   approved: false,
   updated: '2026-12-28',
-  /** Registered name, for example “YAA Creations Private Limited”. */
+  /** Registered name of the business behind the software. While it is empty, both texts say “YAA ERP”. */
   company: '',
   /** Full postal address. */
   address: '',
@@ -16,7 +16,7 @@ export const LEGAL = {
   phone: '',
 };
 
-const company = LEGAL.company || SITE.company;
+const company = LEGAL.company || SITE.name;
 
 const mail = `[${SITE.email}](mailto:${SITE.email})`;
 
@@ -46,7 +46,7 @@ export const PRIVACY: Clause[] = [
   {
     id: 'who',
     title: 'Who we are and what this covers',
-    short: `${SITE.name} is made by ${SITE.company} in Tamil Nadu, India.`,
+    short: `${SITE.name} is made in Tamil Nadu, India.`,
     body: [
       `“We” means ${company}. This policy covers this website and the ${SITE.name} software.`,
       `For the details you give us about yourself, we decide how they’re used, and this policy explains it. For the records you keep in ${SITE.name}, such as your customers, staff and suppliers, your business decides. We handle those records only to run the service for you.`,

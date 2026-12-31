@@ -106,7 +106,7 @@ These bring in people who aren’t looking for software yet.
 | `/blog/delivery-challan-explained` | delivery challan |
 | `/blog/batch-and-expiry-tracking` | FEFO, batch and expiry tracking |
 
-`/about` and `/contact` are for people who already know the name: “YAA Creations” and “YAA ERP contact”.
+`/about` and `/contact` are for people who already know the name: “About YAA ERP” and “YAA ERP contact”.
 
 ## Write so that it can be quoted
 

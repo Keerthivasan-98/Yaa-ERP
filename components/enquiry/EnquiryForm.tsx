@@ -2,6 +2,7 @@
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import InputAdornment from '@mui/material/InputAdornment';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { Check } from 'lucide-react';
@@ -20,6 +21,12 @@ const WORDS: Record<Enquiry['form'], { message: string; rows: number; button: st
   demo: { message: 'Anything to add? (optional)', rows: 2, button: 'Book a demo', thanks: ' to fix a time' },
   pricing: { message: 'Anything else? (optional)', rows: 2, button: 'Ask for prices', thanks: ' about prices' },
   contact: { message: 'Your message', rows: 4, button: 'Send message', thanks: '' },
+};
+
+/** Ten digits and nothing else. A number that is pasted or filled in by the browser may bring +91 or a 0, which stand in front of its last ten. */
+const tenDigits = (value: string, before: string) => {
+  const digits = value.replace(/\D/g, '').replace(/^0+/, '');
+  return value.length > before.length + 1 ? digits.slice(-10) : digits.slice(0, 10);
 };
 
 /** `children` stand above the fields, inside the form, and `under` stands below the message. `topics` are sent along with them. */
@@ -90,7 +97,7 @@ export const EnquiryForm = ({
       name={name}
       label={label}
       value={values[name]}
-      onChange={(e) => type(name, e.target.value)}
+      onChange={(e) => type(name, name === 'phone' ? tenDigits(e.target.value, values.phone) : e.target.value)}
       error={!!errors[name]}
       helperText={errors[name]}
       fullWidth
@@ -152,7 +159,15 @@ export const EnquiryForm = ({
     >
       {children ? <Box sx={wide}>{children}</Box> : null}
       {field('name', 'Your name', { required: true, autoComplete: 'name' })}
-      {field('phone', 'Phone number', { required: true, autoComplete: 'tel', type: 'tel' })}
+      {field('phone', 'Phone number', {
+        required: true,
+        autoComplete: 'tel',
+        type: 'tel',
+        slotProps: {
+          htmlInput: { inputMode: 'numeric' },
+          input: { startAdornment: <InputAdornment position="start">+91</InputAdornment> },
+        },
+      })}
       {field('business', 'Business name (optional)', { autoComplete: 'organization' })}
       {field('email', 'Email (optional)', { autoComplete: 'email', type: 'email' })}
       {field('message', words.message, { multiline: true, minRows: words.rows, sx: wide })}

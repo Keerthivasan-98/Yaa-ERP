@@ -1,6 +1,6 @@
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
-import { BirdParts } from '@/components/illustrations/Bird';
+import Image from 'next/image';
 import { TextLink } from '@/components/ui/links';
 import { NAV, type NavLink, RESOURCES } from '@/content/nav';
 import { SITE } from '@/lib/site';
@@ -28,7 +28,7 @@ const GROUPS: { name: string; links: NavLink[] }[] = [
       { name: 'Why YAA ERP', href: '/why-yaa-erp' },
       { name: 'Pricing', href: '/pricing' },
       { name: 'About', href: '/about' },
-      { name: 'Contact', href: '/contact' },
+      { name: 'Talk to us', href: '/contact' },
     ],
   },
 ];
@@ -39,11 +39,7 @@ export const Footer = () => (
       <div className={s.top}>
         <div className={s.brand}>
           <TextLink href="/" underline="none" color="inherit" aria-label="YAA ERP home" className={s.logo}>
-            <span className={s.bird} aria-hidden>
-              <BirdParts />
-            </span>
-            <span>YAA</span>
-            <b>ERP</b>
+            <Image src="/logo-full.png" alt="YAA ERP" width={720} height={187} />
           </TextLink>
           <p>GST billing and client management for Indian businesses.</p>
           <TextLink href={`mailto:${SITE.email}`} color="inherit" className={s.mail}>
@@ -73,7 +69,7 @@ export const Footer = () => (
         </p>
       </div>
       <div className={s.end}>
-        <span>© 2026 {SITE.company}</span>
+        <span>© 2026 {SITE.name}</span>
         <TextLink href="/privacy" underline="hover" color="inherit">
           Privacy
         </TextLink>

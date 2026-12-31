@@ -17,19 +17,21 @@
   }
 }
 
-/* The scene, for wide screens and for upright phones and tablets. The conditions must match SCENE in DayStage.tsx.
+/* The scene, for wide screens and for upright phones and tablets. The conditions must match WIDE and SMALL in DayStage.tsx.
    --now is the moment (0, 1, 2…), --day runs from 0 to 1 over the day, --shut is 1 when the shutter is down.
-   --intro is the height of a heading that stands above the shop and scrolls away first (small screens only). */
+   --intro is the height of a heading that stands above the shop and scrolls away first (small screens only).
+   --opening is how long the shop then stands still while the shutter waits and goes up, in moments (small screens only). */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   @media (min-width: 900px) and (min-height: 560px),
     (min-width: 340px) and (max-width: 899.95px) and (min-height: 500px) and (orientation: portrait) {
     .day {
       --head: calc(4.375rem + 1px);
       --intro: 0rem;
+      --opening: 0;
       --ground: clamp(4rem, 10svh, 5.5rem);
       --step: 46svh;
       padding: 0;
-      height: calc(100svh + var(--intro) + var(--steps) * var(--step));
+      height: calc(100svh + var(--intro) + (var(--opening) + var(--steps)) * var(--step));
     }
     .stage {
       --sky: #dbe7ec;
@@ -213,12 +215,42 @@
       border-radius: 2px;
       background: #35454e;
     }
-    .shutter img {
-      width: 58%;
+    /* The sign on the shutter: the logo, and what to do */
+    .plate {
+      width: min(74%, 22rem);
+      overflow: hidden;
+      border-radius: 4px;
+      background: #fff;
+      box-shadow: 0 0.6rem 1.2rem -0.5rem rgba(14, 42, 56, 0.45);
+    }
+    .plate img {
+      display: block;
+      width: 100%;
       height: auto;
       padding: 1rem 1.25rem;
-      background: #fff;
-      border-radius: 4px;
+    }
+    .plate p {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0.7rem 0.75rem;
+      background: var(--mui-palette-brand-gold);
+      color: var(--mui-palette-brand-ink);
+      font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+    }
+    .plate svg {
+      flex-shrink: 0;
+      font-size: 1.35rem;
+      animation: down 1.4s ease-in-out infinite;
+    }
+    /* Before the shop opens, the shutter tries to go up now and then */
+    .day[data-now='0'] .shutter {
+      animation: nudge 3.2s ease-in-out infinite;
     }
 
     .times {
@@ -435,6 +467,7 @@
   @media (min-width: 340px) and (max-width: 899.95px) and (min-height: 500px) and (orientation: portrait) {
     .day {
       --intro: 15.5rem;
+      --opening: 1.3;
       --ground: 3.25rem;
       --step: 40svh;
       --clock: min(21vw, 13svh);
@@ -600,6 +633,27 @@
       background: var(--mui-palette-brand-gold);
       scale: 1.35;
     }
+  }
+}
+@keyframes down {
+  50% {
+    transform: translateY(0.3rem);
+  }
+}
+@keyframes nudge {
+  0%,
+  70%,
+  100% {
+    transform: none;
+  }
+  80% {
+    transform: translateY(-0.9rem);
+  }
+  88% {
+    transform: none;
+  }
+  93% {
+    transform: translateY(-0.3rem);
   }
 }
 @keyframes arrive {

@@ -179,7 +179,7 @@ export default function Page() {
           dateModified: INVOICE_CHECKED,
           inLanguage: 'en-IN',
           mainEntityOfPage: `${SITE.url}/gst-invoice-format`,
-          author: { '@type': 'Organization', name: SITE.company },
+          author: { '@type': 'Organization', name: SITE.name },
           publisher: { '@id': `${SITE.url}/#org` },
           citation: INVOICE_SOURCES.map((s) => s.href),
         }}

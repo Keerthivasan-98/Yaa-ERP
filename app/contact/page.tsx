@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography';
 import { ContactDesk } from '@/components/company/ContactDesk';
 import { LobbyBoard } from '@/components/company/LobbyBoard';
 import { SupportSlip } from '@/components/company/SupportSlip';
-import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { TrailData } from '@/components/seo/TrailData';
 import { FaqList } from '@/components/ui/FaqList';
 import { H1_BESIDE, Headline } from '@/components/ui/Headline';
 import { Section } from '@/components/ui/Section';
@@ -12,7 +12,7 @@ import { CONTACT_TOPICS, QUICK_ANSWERS } from '@/content/company';
 import { pageMeta } from '@/lib/site';
 
 export const metadata = pageMeta(
-  'Contact Sales and Support',
+  'Talk to Us: Contact Sales and Support',
   'Ask the YAA ERP team about prices, setup or whether it fits the way you work. Send a message, or write to us by email.',
   '/contact',
 );
@@ -22,7 +22,7 @@ export default function Page() {
     <>
       <Box sx={{ pt: { xs: 4, md: 5 }, pb: { xs: 7, md: 10 } }}>
         <Container>
-          <Breadcrumbs trail={[{ name: 'Contact' }]} />
+          <TrailData trail={[{ name: 'Talk to us' }]} />
           <ContactDesk topics={CONTACT_TOPICS} answers={QUICK_ANSWERS}>
             <Typography variant="h1" sx={H1_BESIDE}>
               <Headline text="Tell us how you work." marked="We’ll tell you if it fits." />

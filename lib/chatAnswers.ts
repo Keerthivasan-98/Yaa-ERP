@@ -14,10 +14,10 @@ import { LOGIN_URL, SITE, TRIAL_URL } from './site';
 const OWN: ChatEntry[] = [
   {
     q: 'How do I talk to a person?',
-    a: `Email ${SITE.email}, or send a message from the contact page. If you’d like to see the software first, book a demo and we’ll call to fix a time.`,
+    a: `Email ${SITE.email}, or send a message from the Talk to us page. If you’d like to see the software first, book a demo and we’ll call to fix a time.`,
     also: 'contact call phone number email support human agent customer care whatsapp reach talk speak address office someone executive',
     href: '/contact',
-    more: 'Contact us',
+    more: 'Talk to us',
   },
   {
     q: 'How do I book a demo?',
@@ -35,8 +35,8 @@ const OWN: ChatEntry[] = [
   },
   {
     q: 'Who makes YAA ERP?',
-    a: `YAA ERP is made by ${SITE.company}. You can reach the team at ${SITE.email}.`,
-    also: 'company behind owner developer made built developed creations',
+    a: `YAA ERP is made by our own team in Tamil Nadu, India. You can reach us at ${SITE.email}.`,
+    also: 'company behind owner developer made built developed',
     href: '/about',
     more: 'About us',
   },

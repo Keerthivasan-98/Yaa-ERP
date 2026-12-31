@@ -47,3 +47,6 @@ export const COLOR = {
   bad: '#c0262d',
   badSoft: '#f9e3e3',
 } as const;
+
+/** From this width the whole menu fits in the header. Narrower screens get the menu button. */
+export const FULL_MENU = '@media (min-width: 1024px)';

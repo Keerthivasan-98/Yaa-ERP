@@ -91,7 +91,7 @@ export const SampleInvoice = () => {
           }}
         >
           <Part n={1}>
-            <Box sx={{ fontWeight: 800, fontSize: '1.2em' }}>Sample Traders</Box>
+            <Box sx={{ fontWeight: 800, fontSize: '1.2em' }}>YAA Traders</Box>
             <Box sx={soft}>12 Bazaar Street, Salem, Tamil Nadu 636001</Box>
             <Box sx={mono}>33AAAFS0000S1ZG</Box>
           </Part>
@@ -275,7 +275,7 @@ export const SampleInvoice = () => {
           <Box sx={{ display: 'flex', gap: 1.25, alignItems: 'center', justifySelf: { sm: 'end' } }}>
             <Mark n={15} />
             <Box>
-              <Box sx={{ fontWeight: 600 }}>For Sample Traders</Box>
+              <Box sx={{ fontWeight: 600 }}>For YAA Traders</Box>
               <Box sx={{ mt: 3, borderTop: `1px solid ${COLOR.text}`, pt: 0.5 }}>Authorised signatory</Box>
             </Box>
           </Box>

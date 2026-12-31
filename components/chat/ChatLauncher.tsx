@@ -78,7 +78,7 @@ export const ChatLauncher = () => {
         hidden={open}
         className={`${s.launch} no-print`}
         data-open={greeting}
-        aria-label="Ask YAA, the website’s chat"
+        aria-label="YAA Assistant, the website’s chat"
         aria-haspopup="dialog"
         onPointerEnter={reach}
         onFocus={reach}
@@ -90,7 +90,7 @@ export const ChatLauncher = () => {
         </span>
         {bird ? <img src="/yaa-assistant/hello.webp" alt="" width={400} height={400} className={s.bird} /> : null}
         <span className={s.text}>
-          <strong>{greeting ? 'Hi! I’m YAA' : 'Ask YAA'}</strong>
+          <strong>{greeting ? 'Hi! I’m YAA Assistant' : 'YAA Assistant'}</strong>
           <span key={ask}>{whole(`“${ask}”`)}</span>
         </span>
       </button>
