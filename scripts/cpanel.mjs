@@ -8,7 +8,8 @@ import { CHOSEN, CONFIRM, SUBJECT, TODO } from '../content/mail.ts';
 import { DEMO_TOPICS } from '../content/demo.ts';
 import { SITE } from '../lib/site.ts';
 import { COLOR } from '../lib/tokens.ts';
-import { LAUNCH_AT, launchPage } from './launch.mjs';
+import { LAUNCH_AT } from '../lib/launch.ts';
+import { launchPage } from './launch.mjs';
 
 // The address goes into the search links, the sitemap, the emails and .htaccess, so it is asked for and never guessed.
 if (existsSync('.env.local')) process.loadEnvFile('.env.local');
@@ -52,8 +53,7 @@ const php = (value) => `json_decode(<<<'JSON'\n${JSON.stringify(value)}\nJSON\n,
 // A new key for every build, so it is never in Git.
 const key = process.argv[3] === 'launch' ? randomBytes(6).toString('hex') : '';
 if (key) {
-  for (const file of ['gate.php', 'guest-1.webp', 'guest-2.webp'])
-    cpSync(`hosting/launch/${file}`, `out/launch/${file}`);
+  cpSync('hosting/launch/gate.php', 'out/launch/gate.php');
   const settings = { at: LAUNCH_AT / 1000, key, page: launchPage(url) };
   writeFileSync('out/launch/settings.php', `<?php\n// Made by scripts/cpanel.mjs.\nreturn ${php(settings)};\n`);
   const put = (before, added) => {

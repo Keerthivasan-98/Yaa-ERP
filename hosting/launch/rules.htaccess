@@ -1,5 +1,8 @@
 # The launch. Until the first visit after it, pages are answered by launch/gate.php: with the countdown before, with the website after.
 # Pictures, styles and scripts are not pages, and the forms and the certificate check go their own way.
+# Visitors can’t open anything in the folder of the launch itself, before or after it.
+RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+launch/ [NC]
+RewriteRule ^launch/ - [NC,R=404,L]
 RewriteCond %{DOCUMENT_ROOT}/launch/open !-f
 RewriteCond %{REQUEST_URI} !^/(\.well-known/|api/|404\.html$|opengraph-image$)
 RewriteRule ^([^.]*|.*\.html)$ launch/gate.php [L]

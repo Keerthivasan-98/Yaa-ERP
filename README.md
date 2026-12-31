@@ -118,12 +118,12 @@ The contact, demo, trial and price forms go through `app/api/enquiry/route.node.
 
 ## The launch at New Year
 
-Until 1 January 2027, 12:00 am India time (`LAUNCH_AT` in `scripts/launch.mjs`), a countdown can stand in front of the website on cPanel.
+Until 1 January 2027, 12:00 am India time (`LAUNCH_AT` in `lib/launch.ts`), a countdown stands in front of the website: on Vercel’s live address by itself (`proxy.node.ts`), and on cPanel when it is built with `launch`.
 
 - `npm run launch:try` shows it on this computer with 10 seconds, at `http://localhost:3200`. `/again` starts it again, `/again/60` with 60 seconds.
 - `npm run build:cpanel https://your-domain launch` makes the zip with the countdown. It prints two private links: one opens the website early for the team, the other shows a rehearsal. The key in them is new in every build and is not in Git.
-- The clock of the server decides (`hosting/launch/gate.php`). After the launch the countdown never comes back, also if the clock is wrong later.
-- After the launch, build without `launch`, upload that zip, and delete the folder `launch` on the host.
+- The clock of the server decides (`hosting/launch/gate.php`). After the launch the countdown never comes back, also if the clock is wrong later. Visitors can’t open anything in the folder `launch`, and the photos are inside the countdown page.
+- After the launch, build without `launch`, upload that zip, and delete the folder `launch` on the host. For Vercel, delete `proxy.node.ts`.
 
 ## When GST rules change
 

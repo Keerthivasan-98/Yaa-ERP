@@ -47,7 +47,6 @@ createServer((request, response) => {
     }
   }
   let file = join('out', path === '/' ? 'index.html' : isPage ? `${path.replace(/\/$/, '')}.html` : path);
-  if (path.startsWith('/launch/')) file = join('hosting', path);
   const found = !path.includes('..') && existsSync(file) && statSync(file).isFile();
   if (!found) file = 'out/404.html';
   const type = path === '/opengraph-image' ? 'image/png' : TYPES[extname(file)] || 'application/octet-stream';
