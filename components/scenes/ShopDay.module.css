@@ -18,20 +18,20 @@
 }
 
 /* The scene, for wide screens and for upright phones and tablets. The conditions must match WIDE and SMALL in DayStage.tsx.
-   --now is the moment (0, 1, 2…), --day runs from 0 to 1 over the day, --shut is 1 when the shutter is down.
-   --intro is the height of a heading that stands above the shop and scrolls away first (small screens only).
-   --opening is how long the shop then stands still while the shutter waits and goes up, in moments (small screens only). */
+   --now is the moment (0, 1, 2…), --day runs from 0 to 1 over the day, --shut is 1 when the shutter is down, as it is until the scene has loaded.
+   --steps is how long the scene is, in moments: the shutter waits and goes up, the day passes, the shutter comes down.
+   --intro is the height of a heading that stands above the shop and scrolls away first (small screens only). */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   @media (min-width: 900px) and (min-height: 560px),
     (min-width: 340px) and (max-width: 899.95px) and (min-height: 500px) and (orientation: portrait) {
     .day {
       --head: calc(4.375rem + 1px);
       --intro: 0rem;
-      --opening: 0;
+      --shut: 1;
       --ground: clamp(4rem, 10svh, 5.5rem);
       --step: 46svh;
       padding: 0;
-      height: calc(100svh + var(--intro) + (var(--opening) + var(--steps)) * var(--step));
+      height: calc(100svh + var(--intro) + var(--steps) * var(--step));
     }
     .stage {
       --sky: #dbe7ec;
@@ -200,7 +200,7 @@
       z-index: 4;
       display: grid;
       place-items: center;
-      translate: 0 calc((var(--shut, 0) - 1) * 102%);
+      translate: 0 calc((var(--shut) - 1) * 102%);
       background: repeating-linear-gradient(#b4c2c9 0, #dde5e8 0.4rem, #b9c6cc 1rem, #8798a0 1.1rem);
       border-bottom: 0.8rem solid var(--mui-palette-brand-note);
     }
@@ -467,7 +467,6 @@
   @media (min-width: 340px) and (max-width: 899.95px) and (min-height: 500px) and (orientation: portrait) {
     .day {
       --intro: 15.5rem;
-      --opening: 1.3;
       --ground: 3.25rem;
       --step: 40svh;
       --clock: min(21vw, 13svh);

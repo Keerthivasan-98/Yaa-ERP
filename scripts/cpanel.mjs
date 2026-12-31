@@ -19,6 +19,8 @@ if (!address || address.pathname !== '/') {
   process.exit(1);
 }
 const url = address.origin;
+/** A build for this computer only. Uploaded, its links and share picture would point to localhost. */
+const preview = address.hostname === 'localhost';
 const ZIP = 'yaa-erp-cpanel.zip';
 
 rmSync('out', { recursive: true, force: true });
@@ -56,6 +58,11 @@ writeFileSync(
   'out/api/words.php',
   `<?php\n// Made by scripts/cpanel.mjs from content/mail.ts. Change it there.\nreturn json_decode(<<<'WORDS'\n${JSON.stringify(words)}\nWORDS\n, true);\n`,
 );
+
+if (preview) {
+  console.log(`\nA preview for ${url}, in out. Don’t upload it: build again with the address of the website.`);
+  process.exit();
+}
 
 // Windows has a tar that writes zip files with the slashes that Linux expects.
 try {

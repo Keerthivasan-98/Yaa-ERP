@@ -15,8 +15,8 @@ const WIDE = `${MOVES} and (min-width: 900px) and (min-height: 560px)`;
 const SMALL = `${MOVES} and (min-width: 340px) and (max-width: 899.95px) and (min-height: 500px) and (orientation: portrait)`;
 const SCENE = `${WIDE}, ${SMALL}`;
 
-/** Scrolling before the first moment, in moments, while the shop stands still: the shutter waits with its sign, then goes up. Only small screens have it (`--opening` in the stylesheet). */
-const opening = (day: HTMLElement) => parseFloat(getComputedStyle(day).getPropertyValue('--opening')) || 0;
+/** Scrolling before the first moment, in moments, while the shop stands still: the shutter waits with its sign, then goes up. */
+const OPENING = 1.3;
 
 /** The part of the opening in which the shutter only waits. */
 const WAIT = 0.35;
@@ -66,22 +66,11 @@ export const DayStage = ({
   // `last` is the picture that is just leaving.
   const [{ now, last }, setMoment] = useState({ now: 0, last: -1 });
   const go = (next: number) => setMoment((m) => (m.now === next ? m : { now: next, last: m.now }));
-  const length = times.length + CLOSING;
+  const length = OPENING + times.length + CLOSING;
 
   const root = useScene<HTMLElement>(SCENE, ({ gsap }, day) => {
     const top = () => parseFloat(getComputedStyle(day.firstElementChild!).top);
     const play = () => {
-      const before = opening(day);
-      if (!before)
-        gsap.fromTo(
-          day,
-          { '--shut': 1 },
-          {
-            '--shut': 0,
-            ease: 'power1.inOut',
-            scrollTrigger: { trigger: day, start: 'top 60%', end: () => `top ${top()}`, scrub: 0.5 },
-          },
-        );
       const scenes = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
@@ -90,25 +79,24 @@ export const DayStage = ({
           end: 'bottom bottom',
           scrub: 0.5,
           onUpdate: (scroll) => {
-            const at = Math.floor(scroll.progress * (before + length) - before);
+            const at = Math.floor(scroll.progress * length - OPENING);
             go(Math.max(0, Math.min(at, times.length - 1)));
           },
         },
       });
-      if (before)
-        scenes.fromTo(
+      scenes
+        .fromTo(
           day,
           { '--shut': 1 },
-          { '--shut': 0, duration: before * (1 - WAIT), ease: 'power1.inOut' },
-          before * WAIT,
-        );
-      scenes
-        .fromTo(day, { '--day': 0 }, { '--day': 1, duration: times.length }, before)
+          { '--shut': 0, duration: OPENING * (1 - WAIT), ease: 'power1.inOut' },
+          OPENING * WAIT,
+        )
+        .fromTo(day, { '--day': 0 }, { '--day': 1, duration: times.length }, OPENING)
         .fromTo(
           day,
           { '--shut': 0 },
           { '--shut': 1, duration: CLOSING * 0.7, ease: 'power1.in', immediateRender: false },
-          before + times.length,
+          OPENING + times.length,
         )
         .to({}, { duration: CLOSING * 0.3 });
     };
@@ -123,10 +111,9 @@ export const DayStage = ({
   const jump = (i: number) => {
     const day = root.current!;
     const stage = day.firstElementChild!;
-    const before = opening(day);
     const start = day.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(stage).top);
     window.scrollTo({
-      top: start + ((day.offsetHeight - stage.clientHeight) * (before + i + 0.5)) / (before + length),
+      top: start + ((day.offsetHeight - stage.clientHeight) * (OPENING + i + 0.5)) / length,
     });
   };
   /** With the Tab key a visitor reaches the links of moments that are not showing. Go there. */

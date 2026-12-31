@@ -108,7 +108,8 @@ The contact, demo, trial and price forms go through `app/api/enquiry/route.node.
 
 1. In cPanel, open File Manager and the folder of the domain. Upload the zip there and extract it. The files must lie in that folder itself, not in a folder called `out`. Turn on “Show hidden files”, because `.htaccess` is needed.
 2. The mailbox in `lib/site.ts` must exist on the same host. The forms are sent by `hosting/cpanel/api/enquiry.php` through the host’s own mail program, so there is no password to set. It needs PHP 7.4 or newer.
-3. When the SSL certificate works, remove the `#` from the four redirect lines in `.htaccess` on the host, and in `hosting/cpanel/.htaccess` for the next build.
+3. `.htaccess` sends everyone to https, so the SSL certificate must work. If it doesn’t yet, put a `#` before the four redirect lines in `hosting/cpanel/.htaccess` and build again.
+4. Share a link in a chat to check its picture. A build for `http://localhost:3000` is only a preview, gets no zip, and must not be uploaded.
 
 - The address is needed for the search links, the sitemap, the emails and the redirect. Instead of typing it each time, you can set `NEXT_PUBLIC_SITE_URL` in `.env.local`. Without an address the build stops. For another domain, build again.
 - The words of the emails are in `content/mail.ts` for both kinds of host. Their look is in `lib/mailLayout.ts` and again in `enquiry.php`, so change both.
